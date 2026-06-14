@@ -38,7 +38,7 @@ These are the forks from master-plan §8. Locking them now prevents rework:
 - [ ] **Validation thresholds** — target macro-F1 and Krippendorff's α for "good enough" (proposed: F1 ≥ 0.80, α ≥ 0.67/0.80).
 - [ ] **Engagement metric + exact 99% rule** — which NewsWhip metric (total vs. platform composite); confirm the per-day cumulative-cutoff definition (T4).
 - [ ] **Second coder** — can Diamond or a labmate double-code a small overlap set, to establish a human inter-coder ceiling? (Otherwise we can't separate "model wrong" from "task ambiguous.")
-- [ ] **(Raise, can defer)** rights-RES denominator; v1 paragraph-only chunking.
+- [ ] **(Raise, can defer)** rights-RES denominator — all paragraphs vs. rights-positive paragraphs. *(Chunking was dropped 2026-06-14, so the paragraph is the counting unit; see master plan §8.4.)*
 
 ---
 
