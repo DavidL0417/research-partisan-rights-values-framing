@@ -28,7 +28,7 @@ Stand up the repo, schema, and the **data-independent** machinery (Track A) so t
 - **Form (b):** **NewsWhip subscription/API access** to pull them ourselves.
 - **Coverage:** ① full **2023–2025** dates · ② the specific **policy-controversy topics** in our issue set (T2) · ③ **engagement fields present** (needed for the 99% cutoff).
 
-> Action: send this as one consolidated email to Nisbet early in the week (combine with the decisions in §3). Do **not** raise compute/API billing — that's handled.
+> ✅ **Data ask emailed to Nisbet — 2026-06-14 (David).** Awaiting reply on form (files vs. access) + coverage; carry any §3 decisions into the Check-in #1 follow-up. (Compute/API billing intentionally not raised — handled.)
 
 ## 3. Decisions to confirm with Nisbet this week (Check-in #1) ✅
 
@@ -72,12 +72,12 @@ Format per task: **Build → Produces → Feeds · Acceptance · Depends-on**. C
 - **Depends-on:** none for the code; T6 pilot for the cross-check.
 - **Early finding to carry forward:** bins are **imbalanced** (right = 319 is smallest, least.biased/left.center dominate) → note for sampling/analysis design.
 
-### ☐ T4 — `engagement_filter.py`
-- **Build:** the 99%-daily-engagement cutoff — *per day, sort articles by the engagement metric descending, take the cumulative sum, keep the smallest set whose cumulative ≥ 99% of that day's total*. Metric param = TBD-Nisbet.
-- **Produces:** the filter function (the analysis-corpus selector).
+### ☐ T4 — `engagement_filter.py` — ⚠️ data-gated, deferred to Track B
+- **Why it's different from T3/T5:** the cutoff *algorithm* is trivial, but its real inputs are defined by the NewsWhip schema we don't have yet — **which** engagement field is canonical (a single total vs. per-platform FB/X/Reddit vs. a NewsWhip velocity/predicted score), what "**daily** engagement" actually means in their export (a per-day value vs. one lifetime number bucketed by publish date), and the **article-vs-domain** level from the methodology. Unlike MBFC (we hold the exact file) and the issue filter (runs on text + keywords we control), this filter's contract can't be finalized until the data reveals it; building it against assumed columns risks rework.
+- **Do now (small, optional):** write + unit-test the **pure math only** — `cumulative_cutoff(values, frac=0.99)` returning the index set accounting for ≥99% of a day's total — on synthetic data. Reusable, makes no schema assumptions.
+- **Defer to Track B (when data lands):** map the real engagement column(s), lock the "daily" definition + article/domain level against the actual schema, then finalize the filter.
+- **Surface to Nisbet now:** which engagement metric is canonical + confirm the per-day cumulative-99% rule (already in §3).
 - **Feeds:** corpus construction → scraper input (Track B).
-- **Acceptance:** on **synthetic** engagement data (no real data needed), correctly keeps the top set accounting for 99%; handles edge cases (single-article days, ties, all-zero-engagement days).
-- **Depends-on:** none (tested on synthetic rows).
 
 ### ☐ T5 — `issue_filter.py`
 - **Build:** keyword tagging on headline/lead → issue tag (or drop if none); supports multi-issue logging.
@@ -124,7 +124,7 @@ Format per task: **Build → Produces → Feeds · Acceptance · Depends-on**. C
 - [ ] `scope.md` drafted; issue set + keyword lists sent to Nisbet.
 - [ ] Pilot corpus (~40 URLs, 15 cells) committed.
 - [ ] `rights_codebook.md` v0.1 (4 families) + `changelog.md` committed.
-- [ ] Nisbet email sent (data ask + decisions); Check-in #1 held; decisions recorded here.
+- [x] Nisbet **data ask** emailed (2026-06-14). ☐ Check-in #1 held + §3 decisions recorded here.
 
 ## 7. What this unblocks for Week 2
 

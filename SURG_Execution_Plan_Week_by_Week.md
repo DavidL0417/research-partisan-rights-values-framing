@@ -133,7 +133,7 @@ surg/
 - Finalize **scope doc**: the 2–3 controversies + precise **inclusion/exclusion criteria** + **keyword lists** per issue (headline/lead matching, e.g. immigration → `immigration, deportation, asylum, border, ICE…`). → defines what counts as in-corpus → feeds B and sampling.
 - `config.py` + schema (§4) → the shared data contract → feeds every program.
 - Build & unit-test `mbfc_label.py` **now** (the MBFC 6,000-domain file is already in hand): domain extraction → normalization (strip `www`, subdomains, paths) → join to MBFC → ideology bin. → produces the labeling logic → feeds A on real data later.
-- Build `engagement_filter.py` with a **precise** 99%-rule (see §8) and `issue_filter.py`; unit-test on synthetic/pilot rows.
+- Build `issue_filter.py` (keyword tagging; test on the pilot). **Engagement filter is data-gated** — only the cutoff math is written now; its column mapping / "daily" definition / article-vs-domain level wait for the NewsWhip schema (Track B, see §8).
 - **Hand-assemble the pilot corpus (~40 URLs)** across 3 issues × 5 bins. → the test bed that lets Track A run without NewsWhip → feeds scraper/PVD/classifier dev in Weeks 2–4.
 - Start **`rights_codebook.md` v0.1**: for each of the 4 families — definition anchored in CIRIGHTS, positive inclusion (sub-rights in family), negative exclusion (sub-rights in other families), 2–3 worked examples. → the long pole; everything classification-related depends on it.
 
