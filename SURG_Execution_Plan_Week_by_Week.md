@@ -4,6 +4,8 @@
 
 **Grant period:** Jun 15 – Aug 9, 2026 · **Mentor:** Prof. Erik Nisbet (Diamond Jones co-mentor) · **Compute:** Google Cloud + ChatGPT API (self-funded from grant)
 
+> 📌 **This is a living document.** Update it as the project evolves — when a §8 design decision gets locked, when the validation loop changes the pipeline, or when week boundaries shift. The repo is under git; commit changes so the project's evolution is tracked. Each active week is expanded in its own detailed plan (e.g. [Week_1_Execution_Plan.md](Week_1_Execution_Plan.md)).
+
 ---
 
 ## 0. How to read this document
