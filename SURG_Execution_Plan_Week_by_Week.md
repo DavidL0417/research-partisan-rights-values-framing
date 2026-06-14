@@ -37,6 +37,8 @@ A reproducible pipeline that turns a raw list of news-article URLs into an **art
 
 …plus metadata: outlet, **MBFC ideology bin**, date, **issue/controversy**, engagement, URL, title, full text.
 
+> **Why values are scored whole-article but rights per-paragraph.** Values are a true *count*: the PVD dictionary tallies value-words over the full article, and because counts are additive, whole-article scoring is *identical* to summing paragraph scores — no granularity is lost, so we score the whole text directly (same result, cheaper). Rights have **no dictionary**, so we manufacture a comparable count-like signal by asking the LLM yes/no per family on each **paragraph** (full article supplied as context; positive evidence must come from the paragraph itself) and aggregating to a proportion — *rights-positive chunks ÷ total chunks*, a "semi-count." That paragraph granularity is also what yields the per-paragraph **evidence/justification**; collapsing rights to a single whole-article yes/no would forfeit both the intensity and the evidence. *Caveat for analysis:* a value *rate-of-words* and a rights *proportion-of-paragraphs* are different constructions — RES mean-centering puts both on a within-article **relative** footing for the value↔rights comparison, but they remain different units; state this in the methods.
+
 **The research payoff** is the cross-tab: *ideology bin × issue × (values, rights, affected parties)*, with the headline question being whether ideological camps emphasize **different rights families on the same issue**, and whether those rights patterns travel with **value** patterns.
 
 ---
