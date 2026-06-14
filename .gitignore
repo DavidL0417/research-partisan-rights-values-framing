@@ -16,11 +16,9 @@ env/
 *-credentials.json
 service-account*.json
 
-# Large data — keep the corpus OUT of git (NewsWhip exports, scraped text)
-data/raw/
-data/interim/
-data/scraped/
-data/clean/
-data/final/
+# Large data — keep the corpus OUT of git (NewsWhip exports, scraped text),
+# but KEEP the hand-assembled pilot corpus (data/pilot/) tracked.
+data/*
+!data/pilot/
 *_scraped.xlsx
 *_scraped.csv

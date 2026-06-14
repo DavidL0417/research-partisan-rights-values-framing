@@ -1,0 +1,15 @@
+# Core data handling
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1          # read the MBFC .xlsx reference file
+
+# URL / domain normalization (mbfc_label.py)
+tldextract>=5.0
+
+# --- added in later weeks ---
+# trafilatura          # scraper (W2)
+# readability-lxml     # scraper fallback (W2)
+# newspaper3k          # scraper primary (W2)
+# openai               # rights / affected-party classification (W3)
+# scikit-learn         # P/R/F1 in validate.py (W3)
+# krippendorff         # inter-coder agreement (W3)
