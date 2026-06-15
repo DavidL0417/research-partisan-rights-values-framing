@@ -334,6 +334,13 @@ class MbfcLabeler:
         labels = pd.DataFrame([self.label(u) for u in df[url_col]], index=df.index)
         keep = ["domain", "mbfc_bin", "credibility_flags", "source", "matched_website",
                 "mbfc_match", "match_level", "ambiguous"]
+        df = df.copy()
+        # Avoid duplicate columns when the input already carries label fields (e.g. a
+        # schema-conforming URL table, or a pilot with a hand-assigned bin). Preserve a
+        # hand-assigned bin as mbfc_bin_hand so predicted-vs-hand can be compared.
+        if "mbfc_bin" in df.columns:
+            df = df.rename(columns={"mbfc_bin": "mbfc_bin_hand"})
+        df = df.drop(columns=[c for c in keep if c in df.columns])
         return pd.concat([df, labels[keep]], axis=1)
 
     # ----- reporting -----
