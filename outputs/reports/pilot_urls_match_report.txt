@@ -1,0 +1,22 @@
+MBFC match-rate report for pilot_urls.csv
+============================================================
+rows: 30
+matched: 30 (100.0%)
+unmatched: 0
+ambiguous (registrable collisions): 0
+
+by source:
+source
+idiap    30
+
+by match level:
+match_level
+host    30
+
+by mbfc_bin:
+mbfc_bin
+L     6
+LC    6
+LB    6
+RC    6
+R     6
