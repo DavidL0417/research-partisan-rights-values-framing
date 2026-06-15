@@ -34,15 +34,19 @@ scraper, cleaner, PVD scorer, rights classifier, validation harness — be built
 Real, indexed articles found via domain-restricted web search (queried per outlet + issue, biased to
 2025). **No URLs were hand-invented.** Articles were chosen to be clearly on-issue and recent.
 
-## Paid platforms & Northwestern access
-Northwestern Libraries provides the access that makes paywalled outlets usable for this pilot:
-- **NYT** — direct online access (nytimes.com) via NU email registration.
-- **WSJ** — free WSJ.com membership via NU email (re-register quarterly).
-- **Databases** — Factiva (6,000+ pubs incl. WSJ), Nexis Uni, ProQuest (NYT/WaPo/WSJ/LAT/Chicago
-  Tribune/USA Today…), Access World News (12,000+ sources) → essentially any major paper's full text.
+## Paid platforms & Northwestern access (verified 2026-06-15)
+- **Reading access (manual — fine for this tiny pilot):** NYT direct pass, WSJ direct pass, and the
+  Factiva / Nexis Uni / ProQuest / Access World News databases. David can open and copy a handful of
+  articles legitimately.
+- **Bulk / TDM access (the corpus-scale path):** **ProQuest TDM Studio is confirmed at NU** (NetID
+  account; Python/R Workbench by request; exportable datasets — `libguides.northwestern.edu/tdm`). It
+  covers WSJ / WaPo / LA Times / USA Today / Chicago Tribune (NYT partial). **No confirmed bulk/TDM
+  path for Reuters/AP wires** — data-librarian consult or descope.
+- **Never** use credential/user-agent spoofing to scrape paywalled sites — violates publisher ToS and
+  NU library licenses (can revoke the institution's access).
 
 Three paid flagships are already in the corpus (`access=nu`): **The Nation** (L), **The Dispatch** (RC),
-**National Review** (R).
+**National Review** (R) — these are crawlable open-web reads; the print flagships below are the TDM ones.
 
 ### Still to add by hand (crawler can't reach these — David has direct NU access)
 Anthropic's search crawler is blocked by several paywalled flagships, so their article URLs cannot be
@@ -53,9 +57,10 @@ and add **WSJ/NY Post** to RC, paste a few real article URLs on the three issues
 and bin-verified the same way. (Their bins in our reference are already confirmed: NYT/WaPo/Atlantic/
 LAT = LC, WSJ/NYPost = RC, Reuters/FT/Economist = LB.)
 
-> **Track-B note:** at scale, paywalled outlets are retrievable via the NU **databases** (Factiva/Nexis/
-> ProQuest/Access World News), *not* by scraping the live URL. This affects the W2 scraper design — open
-> outlets scrape from the URL; `nu` outlets need a database-backed retrieval path.
+> **Track-B note:** at scale, paywalled *print flagships* come from **ProQuest TDM Studio** (by query —
+> publication+date+keyword — not by NewsWhip URL), not from scraping; this needs a NewsWhip↔ProQuest
+> match step. Wire services (Reuters/AP) have **no confirmed licensed bulk path** at NU. Open-web outlets
+> still scrape from the URL. (See master plan W2 `scrape.py` — the three retrieval buckets.)
 
 ## Caveats
 - The pilot is intentionally **less outlet-diverse** than the eventual corpus; open outlets dominate
