@@ -1,33 +1,38 @@
-MBFC FILE QC REPORT
-============================================================
-Rows: 6391  |  unique hosts: 6219
+MBFC LABELER QC — merged (Idiap primary + edit_ecn fallback)
+================================================================
+MERGE SUMMARY
+  final unique hosts:        6554
+    from Idiap (primary):    4435
+    from edit_ecn fallback:  2119
+  RECOVERED (edit_ecn had NO bin, Idiap supplies one): 1107  <-- the fix
+    e.g. 100percentfedup.com, 2020conservative.com, 21stcenturywire.com, 24jours.com, 79days.news, 911truth.org
 
-Raw ideology column sums (vs. plan-documented expectations):
-  L     426   ok
-  LC   1301   ok
-  LB   1413   ok
-  RC    671   ok
-  R     319   ok
-  ---  total ideology rows: 4130 (plan: 4130)
+IDIAP BIAS NORMALIZATION AUDIT (free-text -> canonical bin)
+  L       328
+  LC      766
+  LB      981
+  RC      976
+  R       754
+  none    685
+  unmapped bias strings (none-bin, not a known category): 0
 
-Credibility flag column sums:
-  conspiracy.pseudoscience     424
-  questionable                1522
-  pro.science                  236
-  satire                        79
-  ---  total flag rows: 2261 (plan: 2261)
-
-PARTITION CHECK (key finding):
-  ideology-binned rows + flag rows = 4130 + 2261 = 6391 of 6391
-  => the file is a strict partition: NO row has both a bin and a flag.
-  => 2261 credibility-flagged outlets (incl. Fox News, Breitbart,
-     Gateway Pundit under 'questionable') have NO ideology bin. Default-
-     excluding 'questionable' would thin RIGHT-leaning coverage. -> Nisbet.
-
-Duplicate Website strings (raw): 50 distinct (51 extra rows)  [plan: 50]
-Duplicate hosts after normalization — benign (identical): 56
-Duplicate hosts after normalization — CONFLICTING:        4
-    ! mlive.com: LB/- | RC/-
-    ! sasktoday.ca: LC/- | LB/-
-    ! somdnews.com: LC/- | LB/-
-    ! spokesman.com: LB/- | RC/-
+FALLBACK FILE (edit_ecn) integrity
+  rows: 6391  | ideology column sums (vs. documented):
+    L     426  ok
+    LC   1301  ok
+    LB   1413  ok
+    RC    671  ok
+    R     319  ok
+    total bins 4130 (exp 4130) | total flags 2261 (exp 2261) | partition: 4130+2261=6391 of 6391, no overlap
+    duplicate Website strings: 50 (exp 50)
+  dup hosts — benign: 88 | conflicting: 22
+      ! mlive.com [edit_ecn]: LB/- | RC/-
+      ! sasktoday.ca [edit_ecn]: LC/- | LB/-
+      ! somdnews.com [edit_ecn]: LC/- | LB/-
+      ! spokesman.com [edit_ecn]: LB/- | RC/-
+      ! mlive.com [idiap]: LB/- | LB/- | RC/-
+      ! auburnpub.com [idiap]: LB/- | none/-
+      ! somdnews.com [idiap]: LB/- | LC/-
+      ! cbslocal.com [idiap]: LB/- | LC/-
+      ! myeasternshoremd.com [idiap]: LC/- | LB/-
+      ! cecildaily.com [idiap]: LB/- | LC/-

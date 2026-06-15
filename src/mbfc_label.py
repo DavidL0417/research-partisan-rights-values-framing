@@ -1,33 +1,35 @@
 """
 mbfc_label.py  — Week 1, T3  (master plan program A)
 
-URL -> registrable domain -> MBFC ideology bin (one-hot decode) + credibility flags.
+URL -> registrable domain -> MBFC ideology bin (L/LC/LB/RC/R) + credibility flags.
 
-Produces a reusable labeler plus, when run on a URL table, a match-rate report and an
-unmatched-domain log. Run `python src/mbfc_label.py --self-test` for the QC report +
-well-known-domain spot check (no pilot corpus required).
+**Merged reference (decided 2026-06-14):**
+  - PRIMARY = the Idiap MBFC table (`data/reference/mbfc_idiap_raw.csv`), which keeps **bias and
+    credibility on separate axes**, so major outlets get a correct ideology bin *and* a credibility
+    rating. Its free-text `bias` column is normalized onto our 5 canonical bins here.
+  - FALLBACK = the one-hot `edit_ecn` file (`mbfc_05.30_edit_ecn.xlsx`), used only for domains the
+    Idiap table lacks. Its limitation — every domain is *either* a bin *or* a credibility flag, never
+    both (strict partition) — is why it is the fallback, not the primary (see master plan §8.8).
+  Merge rule: **Idiap wins**; edit_ecn fills gaps. The QC report audits the bias normalization and
+  reports how many previously-unbinned domains (e.g. Fox News, Breitbart) the Idiap source recovers.
+  Provenance: `data/reference/SOURCES.md`.
 
-MBFC file reality (verified on mbfc_05.30_edit_ecn.xlsx, sheet "in"):
-  6,391 rows x 11 cols. Each row is EITHER one ideology bin (left/left.center/least.biased/
-  right.center/right) OR one credibility flag (conspiracy.pseudoscience/questionable/
-  pro.science/satire) — never both. Some rows are keyed at the SUBDOMAIN level
-  (e.g. "1010wins.radio.com"), so we match host-first, then fall back to the registrable
-  domain, and report any collisions rather than silently collapsing them.
+Run `python src/mbfc_label.py --self-test` for the QC report + well-known-domain spot check.
 
 Matching rule (documented):
-  1. Normalize the URL to (host, registrable_domain). "www." is treated as the apex;
-     other subdomains are preserved.
-  2. Try an exact HOST match first (most specific).
-  3. Else fall back to the REGISTRABLE-domain match.
-  4. If a key maps to several rows with conflicting labels, prefer the row whose own
-     host equals the registrable domain (the apex entry); otherwise mark it ambiguous.
+  1. Normalize the URL to (host, registrable_domain). "www." is treated as the apex; other
+     subdomains are preserved.
+  2. Try an exact HOST match first (most specific); else fall back to the REGISTRABLE-domain match.
+  3. If a registrable key maps to several rows with conflicting labels, prefer the apex entry;
+     otherwise mark it ambiguous.
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -40,6 +42,8 @@ import config  # noqa: E402
 
 # Use the bundled public-suffix snapshot (no network, deterministic across runs).
 _EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
+
+_NONE = config.MBFC_BIN_NONE
 
 
 # --------------------------------------------------------------------------- #
@@ -69,39 +73,103 @@ def normalize(value: str) -> tuple[str | None, str | None]:
     if not sub or sub == "www":
         host = reg
     else:
-        # Drop a leading "www." on multi-level subdomains (www.edition.cnn.com).
-        sub = sub[4:] if sub.startswith("www.") else sub
+        sub = sub[4:] if sub.startswith("www.") else sub  # drop leading www. on www.edition.cnn.com
         host = f"{sub}.{reg}" if sub else reg
     return host, reg
 
 
 # --------------------------------------------------------------------------- #
-# A single decoded MBFC record
+# Bias-string normalization (Idiap free-text `bias` -> canonical bin + flags)
+# --------------------------------------------------------------------------- #
+_NON_IDEOLOGY = {"", "nan", "none", "not rated", "unrated", "no rating"}
+
+
+def normalize_bias(raw) -> tuple[str, tuple[str, ...]]:
+    """
+    Map a messy MBFC bias string to (canonical_bin, flags). The bias field sometimes encodes a
+    credibility category (conspiracy/pseudoscience/pro-science/satire) alongside the lean, so we
+    extract those as flags and the L/R lean as the bin.
+
+      "extreme right"                 -> ("R",  ())
+      "right-center"                  -> ("RC", ())
+      "right conspiracy-pseudoscience"-> ("R",  ("conspiracy.pseudoscience",))
+      "least biased"                  -> ("LB", ())
+      "pro-science (left-leaning)"    -> ("L",  ("pro.science",))
+      "conspiracy-pseudoscience"      -> ("none", ("conspiracy.pseudoscience",))
+    """
+    if raw is None:
+        return _NONE, ()
+    s = str(raw).strip().lower()
+    if s in _NON_IDEOLOGY:
+        return _NONE, ()
+
+    flags: list[str] = []
+    if "satire" in s:
+        flags.append("satire")
+    if "pseudoscience" in s or "psuedoscience" in s or "pseusdoscience" in s or "quackery" in s:
+        flags.append("conspiracy.pseudoscience")
+    elif "conspiracy" in s:
+        flags.append("conspiracy.pseudoscience")
+    if "pro-science" in s or "pro science" in s or "pro- science" in s:
+        flags.append("pro.science")
+    if "junk" in s:
+        flags.append("questionable")
+
+    norm = re.sub(r"[-/–=()]", " ", s)
+    norm = re.sub(r"\s+", " ", norm)
+    has_left = "left" in norm
+    has_right = "right" in norm  # "alt right" also contains "right"
+    has_center = "center" in norm or "centre" in norm
+
+    if has_left and not has_right:
+        bin_ = "LC" if has_center else "L"
+    elif has_right and not has_left:
+        bin_ = "RC" if has_center else "R"
+    elif "least" in norm:
+        bin_ = "LB"
+    else:
+        bin_ = _NONE  # pure pro-science / conspiracy / unparsed combo -> no lean
+
+    return bin_, tuple(dict.fromkeys(flags))
+
+
+def _credibility_flags(cred_rating, factual) -> tuple[str, ...]:
+    """Derive a 'questionable'-equivalent flag from the Idiap credibility/factual columns."""
+    cred = str(cred_rating or "").strip().lower()
+    fact = str(factual or "").strip().lower()
+    if cred == "low credibility" or fact in {"very low", "low"}:
+        return ("questionable",)
+    return ()
+
+
+# --------------------------------------------------------------------------- #
+# A single decoded reference record
 # --------------------------------------------------------------------------- #
 @dataclass
 class MbfcRecord:
-    website: str          # original Website cell
-    host: str             # normalized host
-    reg_domain: str       # registrable domain
-    mbfc_bin: str         # canonical bin (L/LC/LB/RC/R) or config.MBFC_BIN_NONE
-    flags: tuple[str, ...]  # credibility flags present on the row
+    website: str            # original source/Website string
+    host: str               # normalized host
+    reg_domain: str         # registrable domain
+    mbfc_bin: str           # canonical bin (L/LC/LB/RC/R) or "none"
+    flags: tuple[str, ...]  # credibility flags
+    source: str             # "idiap" | "edit_ecn"
 
     def label(self) -> dict:
         return {
             "mbfc_bin": self.mbfc_bin,
             "credibility_flags": ";".join(self.flags),
             "matched_website": self.website,
+            "source": self.source,
         }
 
 
 def _decode_bin(row: pd.Series) -> str:
-    """Among the 5 one-hot ideology columns, return the canonical code of the one == 1."""
+    """edit_ecn: among the 5 one-hot ideology columns, return the code of the one == 1."""
     hits = [code for col, code in config.MBFC_BIN_COLUMNS.items() if int(row.get(col, 0)) == 1]
     if len(hits) == 1:
         return hits[0]
     if not hits:
-        return config.MBFC_BIN_NONE
-    # >1 ideology bin on a single row violates the file's stated structure; surface it.
+        return _NONE
     return "CONFLICT:" + "+".join(hits)
 
 
@@ -116,38 +184,73 @@ def _decode_flags(row: pd.Series) -> tuple[str, ...]:
 class MbfcLabeler:
     by_host: dict[str, MbfcRecord] = field(default_factory=dict)
     by_reg: dict[str, list[MbfcRecord]] = field(default_factory=lambda: defaultdict(list))
-    # QC bookkeeping
-    raw_bin_counts: dict[str, int] = field(default_factory=dict)
-    raw_flag_counts: dict[str, int] = field(default_factory=dict)
-    n_rows: int = 0
-    raw_dupe_websites: int = 0       # duplicate Website strings (extra rows beyond first)
-    distinct_dupe_websites: int = 0  # distinct Website strings that are duplicated
+    # within-source dup bookkeeping
     benign_dupes: list[str] = field(default_factory=list)
     conflict_dupes: list[str] = field(default_factory=list)
+    # edit_ecn integrity
+    edit_bin_counts: dict[str, int] = field(default_factory=dict)
+    edit_flag_counts: dict[str, int] = field(default_factory=dict)
+    edit_n_rows: int = 0
+    edit_distinct_dupes: int = 0
     bin_conflict_rows: list[str] = field(default_factory=list)
+    # idiap / merge
+    merged: bool = False
+    idiap_n_rows: int = 0
+    idiap_bias_audit: Counter = field(default_factory=Counter)
+    idiap_unmapped_bias: list[str] = field(default_factory=list)
+    recovered: list[str] = field(default_factory=list)
+    n_from_idiap: int = 0
+    n_from_edit: int = 0
 
     # ----- construction -----
     @classmethod
-    def from_file(cls, path: Path | None = None, sheet: str | None = None) -> "MbfcLabeler":
-        path = path or config.MBFC_FILE
-        sheet = sheet or config.MBFC_SHEET
-        df = pd.read_excel(path, sheet_name=sheet)
-        return cls.from_frame(df)
+    def build(cls, idiap_path: Path | None = None, edit_path: Path | None = None) -> "MbfcLabeler":
+        """The default constructor: Idiap primary + edit_ecn fallback, merged."""
+        self = cls()
+        self.merged = True
+        edit_df = pd.read_excel(edit_path or config.MBFC_FILE, sheet_name=config.MBFC_SHEET)
+        edit_hosts = self._edit_host_rows(edit_df)
+        idiap_hosts = self._idiap_host_rows(idiap_path or config.MBFC_IDIAP_FILE)
+
+        edit_res = {h: self._resolve(h, r) for h, r in edit_hosts.items()}
+        idiap_res = {h: self._resolve(h, r) for h, r in idiap_hosts.items()}
+
+        merged = dict(edit_res)
+        merged.update(idiap_res)  # Idiap precedence
+        self.recovered = sorted(
+            h for h, rec in merged.items()
+            if rec.source == "idiap" and rec.mbfc_bin != _NONE
+            and h in edit_res and edit_res[h].mbfc_bin == _NONE
+        )
+        self.n_from_idiap = sum(1 for r in merged.values() if r.source == "idiap")
+        self.n_from_edit = sum(1 for r in merged.values() if r.source == "edit_ecn")
+        self._finalize(merged)
+        return self
 
     @classmethod
     def from_frame(cls, df: pd.DataFrame) -> "MbfcLabeler":
+        """edit_ecn-only labeler (fallback source in isolation; used for QC/testing)."""
         self = cls()
-        self.n_rows = len(df)
-        self.raw_bin_counts = {
+        hosts = self._edit_host_rows(df)
+        self._finalize({h: self._resolve(h, r) for h, r in hosts.items()})
+        return self
+
+    @classmethod
+    def from_file(cls, path: Path | None = None, sheet: str | None = None) -> "MbfcLabeler":
+        df = pd.read_excel(path or config.MBFC_FILE, sheet_name=sheet or config.MBFC_SHEET)
+        return cls.from_frame(df)
+
+    # ----- source loaders -----
+    def _edit_host_rows(self, df: pd.DataFrame) -> dict[str, list[MbfcRecord]]:
+        self.edit_n_rows = len(df)
+        self.edit_bin_counts = {
             code: int(df[col].sum()) for col, code in config.MBFC_BIN_COLUMNS.items()
         }
-        self.raw_flag_counts = {f: int(df[f].sum()) for f in config.MBFC_FLAG_COLUMNS}
-
+        self.edit_flag_counts = {f: int(df[f].sum()) for f in config.MBFC_FLAG_COLUMNS}
         w = df[config.MBFC_WEBSITE_COLUMN].astype(str).str.strip().str.lower()
-        self.raw_dupe_websites = int(w.duplicated().sum())
-        self.distinct_dupe_websites = int(w[w.duplicated(keep=False)].nunique())
+        self.edit_distinct_dupes = int(w[w.duplicated(keep=False)].nunique())
 
-        host_rows: dict[str, list[MbfcRecord]] = defaultdict(list)
+        hosts: dict[str, list[MbfcRecord]] = defaultdict(list)
         for _, row in df.iterrows():
             website = str(row[config.MBFC_WEBSITE_COLUMN])
             host, reg = normalize(website)
@@ -156,186 +259,180 @@ class MbfcLabeler:
             mbfc_bin = _decode_bin(row)
             if mbfc_bin.startswith("CONFLICT:"):
                 self.bin_conflict_rows.append(f"{website} -> {mbfc_bin}")
-            rec = MbfcRecord(website=website, host=host, reg_domain=reg,
-                             mbfc_bin=mbfc_bin, flags=_decode_flags(row))
-            host_rows[host].append(rec)
+                mbfc_bin = _NONE
+            hosts[host].append(MbfcRecord(website, host, reg, mbfc_bin,
+                                          _decode_flags(row), "edit_ecn"))
+        return hosts
 
-        # Resolve duplicate hosts (the ~50 duplicate Website rows the plan flags).
-        for host, recs in host_rows.items():
-            chosen = self._resolve(host, recs)
-            self.by_host[host] = chosen
-            self.by_reg[chosen.reg_domain].append(chosen)
-        return self
+    def _idiap_host_rows(self, path: Path) -> dict[str, list[MbfcRecord]]:
+        df = pd.read_csv(path)
+        self.idiap_n_rows = len(df)
+        hosts: dict[str, list[MbfcRecord]] = defaultdict(list)
+        for _, row in df.iterrows():
+            host, reg = normalize(row.get("source"))
+            if host is None:
+                continue
+            bin_, bflags = normalize_bias(row.get("bias"))
+            flags = tuple(dict.fromkeys(
+                bflags + _credibility_flags(row.get("mbfc_credibility_rating"),
+                                            row.get("factual_reporting"))))
+            self.idiap_bias_audit[bin_] += 1
+            raw = str(row.get("bias")).strip().lower()
+            if bin_ == _NONE and raw not in _NON_IDEOLOGY and not any(
+                    k in raw for k in ("pseudoscience", "psuedoscience", "conspiracy",
+                                       "pro-science", "pro science", "pro- science",
+                                       "satire", "quackery", "junk")):
+                self.idiap_unmapped_bias.append(raw)
+            hosts[host].append(MbfcRecord(str(row.get("source")), host, reg, bin_, flags, "idiap"))
+        return hosts
 
     def _resolve(self, host: str, recs: list[MbfcRecord]) -> MbfcRecord:
-        """Collapse duplicate rows for one host. Rule: identical -> benign; else prefer a
-        row carrying an ideology bin over a flag-only row, then the first; log conflicts."""
+        """Collapse duplicate rows for one host: identical -> benign; else prefer a binned row."""
         if len(recs) == 1:
             return recs[0]
-        sigs = {(r.mbfc_bin, r.flags) for r in recs}
-        if len(sigs) == 1:
+        if len({(r.mbfc_bin, r.flags) for r in recs}) == 1:
             self.benign_dupes.append(host)
             return recs[0]
         self.conflict_dupes.append(
-            f"{host}: " + " | ".join(f"{r.mbfc_bin}/{','.join(r.flags) or '-'}" for r in recs)
-        )
-        with_bin = [r for r in recs if r.mbfc_bin != config.MBFC_BIN_NONE]
+            f"{host} [{recs[0].source}]: "
+            + " | ".join(f"{r.mbfc_bin}/{','.join(r.flags) or '-'}" for r in recs))
+        with_bin = [r for r in recs if r.mbfc_bin != _NONE]
         return (with_bin or recs)[0]
+
+    def _finalize(self, merged: dict[str, MbfcRecord]) -> None:
+        self.by_host = merged
+        self.by_reg = defaultdict(list)
+        for rec in merged.values():
+            self.by_reg[rec.reg_domain].append(rec)
 
     # ----- labeling -----
     def label(self, url: str) -> dict:
-        """Label a single URL/domain. Returns domain, mbfc_bin, flags, match level, ambiguity."""
         host, reg = normalize(url)
         base = {
-            "input": url, "domain": reg, "mbfc_bin": config.MBFC_BIN_NONE,
-            "credibility_flags": "", "matched_website": "",
-            "mbfc_match": False, "match_level": "none", "ambiguous": False,
+            "input": url, "domain": reg, "mbfc_bin": _NONE, "credibility_flags": "",
+            "matched_website": "", "source": "", "mbfc_match": False,
+            "match_level": "none", "ambiguous": False,
         }
         if host is None:
             base["match_level"] = "unparseable"
             return base
-
-        # 1) exact host
-        if host in self.by_host:
-            rec = self.by_host[host]
-            base.update(rec.label(), mbfc_match=True, match_level="host")
+        if host in self.by_host:                                  # 1) exact host
+            base.update(self.by_host[host].label(), mbfc_match=True, match_level="host")
             return base
-
-        # 2) registrable-domain fallback
-        recs = self.by_reg.get(reg, [])
+        recs = self.by_reg.get(reg, [])                           # 2) registrable fallback
         if not recs:
-            return base  # unmatched
-        distinct = {(r.mbfc_bin, r.flags) for r in recs}
-        if len(distinct) == 1:
-            rec = recs[0]
-            base.update(rec.label(), mbfc_match=True, match_level="registrable")
             return base
-        # collision: several subdomain rows disagree -> prefer the apex entry if present
-        apex = next((r for r in recs if r.host == reg), None)
-        rec = apex or sorted(recs, key=lambda r: r.mbfc_bin == config.MBFC_BIN_NONE)[0]
-        base.update(rec.label(), mbfc_match=True, match_level="registrable",
-                    ambiguous=True)
+        if len({(r.mbfc_bin, r.flags) for r in recs}) == 1:
+            base.update(recs[0].label(), mbfc_match=True, match_level="registrable")
+            return base
+        apex = next((r for r in recs if r.host == reg), None)     # collision -> prefer apex
+        rec = apex or sorted(recs, key=lambda r: r.mbfc_bin == _NONE)[0]
+        base.update(rec.label(), mbfc_match=True, match_level="registrable", ambiguous=True)
         return base
 
     def label_frame(self, df: pd.DataFrame, url_col: str = "url") -> pd.DataFrame:
-        """Add domain / mbfc_bin / credibility_flags / match columns to a URL table."""
         labels = pd.DataFrame([self.label(u) for u in df[url_col]], index=df.index)
-        keep = ["domain", "mbfc_bin", "credibility_flags", "matched_website",
+        keep = ["domain", "mbfc_bin", "credibility_flags", "source", "matched_website",
                 "mbfc_match", "match_level", "ambiguous"]
         return pd.concat([df, labels[keep]], axis=1)
 
     # ----- reporting -----
     def qc_report(self) -> str:
-        expected = {"L": 426, "LC": 1301, "LB": 1413, "RC": 671, "R": 319}
-        lines = ["MBFC FILE QC REPORT", "=" * 60,
-                 f"Rows: {self.n_rows}  |  unique hosts: {len(self.by_host)}",
-                 "",
-                 "Raw ideology column sums (vs. plan-documented expectations):"]
+        L = []
+        if self.merged:
+            L += ["MBFC LABELER QC — merged (Idiap primary + edit_ecn fallback)", "=" * 64,
+                  "MERGE SUMMARY",
+                  f"  final unique hosts:        {len(self.by_host)}",
+                  f"    from Idiap (primary):    {self.n_from_idiap}",
+                  f"    from edit_ecn fallback:  {self.n_from_edit}",
+                  f"  RECOVERED (edit_ecn had NO bin, Idiap supplies one): {len(self.recovered)}  <-- the fix",
+                  f"    e.g. {', '.join(self.recovered[:6])}",
+                  "",
+                  "IDIAP BIAS NORMALIZATION AUDIT (free-text -> canonical bin)"]
+            for b in config.IDEOLOGY_BINS + [_NONE]:
+                L.append(f"  {b:5} {self.idiap_bias_audit.get(b, 0):5}")
+            L.append(f"  unmapped bias strings (none-bin, not a known category): "
+                     f"{len(self.idiap_unmapped_bias)}")
+            if self.idiap_unmapped_bias:
+                L.append(f"    e.g. {sorted(set(self.idiap_unmapped_bias))[:8]}")
+            L += ["", "FALLBACK FILE (edit_ecn) integrity"]
+
+        exp = {"L": 426, "LC": 1301, "LB": 1413, "RC": 671, "R": 319}
+        L.append(f"  rows: {self.edit_n_rows}  | ideology column sums (vs. documented):")
         for code in config.IDEOLOGY_BINS:
-            got, exp = self.raw_bin_counts.get(code, 0), expected.get(code)
-            flag = "ok" if got == exp else f"DIFF (expected {exp})"
-            lines.append(f"  {code:3} {got:5}   {flag}")
-        total_bins = sum(self.raw_bin_counts.values())
-        lines.append(f"  ---  total ideology rows: {total_bins} (plan: 4130)")
-        lines.append("")
-        lines.append("Credibility flag column sums:")
-        for f in config.MBFC_FLAG_COLUMNS:
-            lines.append(f"  {f:26} {self.raw_flag_counts.get(f, 0):5}")
-        total_flags = sum(self.raw_flag_counts.values())
-        lines.append(f"  ---  total flag rows: {total_flags} (plan: 2261)")
-        lines.append("")
-        lines.append("PARTITION CHECK (key finding):")
-        lines.append(f"  ideology-binned rows + flag rows = {total_bins} + {total_flags} = "
-                     f"{total_bins + total_flags} of {self.n_rows}")
-        lines.append(f"  => the file is a strict partition: NO row has both a bin and a flag.")
-        lines.append(f"  => {total_flags} credibility-flagged outlets (incl. Fox News, Breitbart,")
-        lines.append(f"     Gateway Pundit under 'questionable') have NO ideology bin. Default-")
-        lines.append(f"     excluding 'questionable' would thin RIGHT-leaning coverage. -> Nisbet.")
-        lines.append("")
-        lines.append(f"Duplicate Website strings (raw): {self.distinct_dupe_websites} distinct "
-                     f"({self.raw_dupe_websites} extra rows)  [plan: 50]")
-        lines.append(f"Duplicate hosts after normalization — benign (identical): {len(self.benign_dupes)}")
-        lines.append(f"Duplicate hosts after normalization — CONFLICTING:        {len(self.conflict_dupes)}")
-        for c in self.conflict_dupes:
-            lines.append(f"    ! {c}")
-        if self.bin_conflict_rows:
-            lines.append(f"Rows with >1 ideology bin (structure violation): {len(self.bin_conflict_rows)}")
-            for c in self.bin_conflict_rows:
-                lines.append(f"    ! {c}")
-        return "\n".join(lines)
+            got = self.edit_bin_counts.get(code, 0)
+            L.append(f"    {code:3} {got:5}  {'ok' if got == exp[code] else f'DIFF exp {exp[code]}'}")
+        tb = sum(self.edit_bin_counts.values())
+        tf = sum(self.edit_flag_counts.values())
+        L.append(f"    total bins {tb} (exp 4130) | total flags {tf} (exp 2261) | "
+                 f"partition: {tb}+{tf}={tb + tf} of {self.edit_n_rows}, no overlap")
+        L.append(f"    duplicate Website strings: {self.edit_distinct_dupes} (exp 50)")
+        L.append(f"  dup hosts — benign: {len(self.benign_dupes)} | conflicting: "
+                 f"{len(self.conflict_dupes)}")
+        for c in self.conflict_dupes[:10]:
+            L.append(f"      ! {c}")
+        return "\n".join(L)
 
 
 # --------------------------------------------------------------------------- #
 # Self-test / QC entry point
 # --------------------------------------------------------------------------- #
-# High-confidence MBFC leans (stable ratings) — assert the decoded bin is in the set.
+# High-confidence MBFC leans. Fox/Breitbart/Gateway now expect a real bin (the merge fix).
 _SPOT_BIN = {
-    "dailywire.com": {"R", "RC"},
-    "nypost.com": {"R", "RC"},
-    "wsj.com": {"RC", "R"},
-    "cnn.com": {"L", "LC"},
-    "msnbc.com": {"L", "LC"},
-    "nytimes.com": {"L", "LC"},
-    "motherjones.com": {"L", "LC"},
-    "reuters.com": {"LB"},
-    "https://edition.cnn.com/2024/01/01/politics/story.html": {"L", "LC"},  # subdomain+path
+    "dailywire.com": {"R", "RC"}, "nypost.com": {"R", "RC"}, "wsj.com": {"RC", "R"},
+    "foxnews.com": {"R", "RC"}, "breitbart.com": {"R"}, "thegatewaypundit.com": {"R"},
+    "cnn.com": {"L", "LC"}, "msnbc.com": {"L", "LC"}, "nytimes.com": {"L", "LC"},
+    "motherjones.com": {"L", "LC"}, "reuters.com": {"LB"},
+    "https://edition.cnn.com/2024/01/01/politics/story.html": {"L", "LC"},
 }
-# Flag-only majors: this file gives them NO ideology bin, only a credibility flag.
-# (Asserting this guards the "partition" finding against silent regressions.)
-_SPOT_FLAG = {
-    "foxnews.com": "questionable",
-    "breitbart.com": "questionable",
-    "thegatewaypundit.com": "questionable",
-}
+# Dual-axis check: the recovered majors must carry a bin AND a credibility flag.
+_SPOT_DUAL = {"foxnews.com": "questionable", "breitbart.com": "questionable"}
 
 
 def _self_test(labeler: MbfcLabeler) -> int:
     print(labeler.qc_report())
     print("\nSPOT CHECK — well-known domains")
-    print("-" * 60)
-    print(f"{'input':45} {'domain':22} {'lvl':12} bin   flags")
+    print("-" * 78)
+    print(f"{'input':43} {'domain':20} {'src':9} {'lvl':12} bin  flags")
     failures, unmatched = [], []
 
     for dom, expect in _SPOT_BIN.items():
         r = labeler.label(dom)
         ok = r["mbfc_match"] and r["mbfc_bin"] in expect
-        mark = "OK " if ok else "BAD"
         amb = " (ambiguous)" if r["ambiguous"] else ""
-        print(f"[{mark}] {dom[:41]:41} {str(r['domain']):22} {r['match_level']:12} "
-              f"{r['mbfc_bin']:5} {r['credibility_flags']}{amb}")
+        print(f"[{'OK ' if ok else 'BAD'}] {dom[:39]:39} {str(r['domain']):20} "
+              f"{r['source']:9} {r['match_level']:12} {r['mbfc_bin']:4} {r['credibility_flags']}{amb}")
         if not r["mbfc_match"]:
             unmatched.append(dom)
         elif not ok:
             failures.append(f"{dom}: got bin {r['mbfc_bin']}, expected one of {sorted(expect)}")
 
-    for dom, flag in _SPOT_FLAG.items():
+    print("dual-axis (bin AND credibility flag):")
+    for dom, flag in _SPOT_DUAL.items():
         r = labeler.label(dom)
-        ok = (r["mbfc_bin"] == config.MBFC_BIN_NONE) and (flag in r["credibility_flags"])
-        mark = "OK " if ok else "BAD"
-        print(f"[{mark}] {dom:41} {str(r['domain']):22} {r['match_level']:12} "
-              f"{r['mbfc_bin']:5} {r['credibility_flags']}  (expect flag-only)")
+        ok = r["mbfc_bin"] in {"R", "RC"} and flag in r["credibility_flags"]
+        print(f"[{'OK ' if ok else 'BAD'}] {dom:39} bin={r['mbfc_bin']} flags='{r['credibility_flags']}'")
         if not ok:
-            failures.append(f"{dom}: expected bin=none + flag '{flag}', "
-                            f"got bin {r['mbfc_bin']} / flags '{r['credibility_flags']}'")
+            failures.append(f"{dom}: expected a right bin + '{flag}' flag, "
+                            f"got {r['mbfc_bin']} / '{r['credibility_flags']}'")
 
-    # Persist the QC report.
     config.OUTPUTS_REPORTS.mkdir(parents=True, exist_ok=True)
     (config.OUTPUTS_REPORTS / "mbfc_qc_report.txt").write_text(labeler.qc_report() + "\n")
 
-    print("-" * 60)
+    print("-" * 78)
     if unmatched:
-        print(f"UNMATCHED well-known inputs (check normalization or file coverage): {unmatched}")
+        print(f"UNMATCHED well-known inputs: {unmatched}")
     if failures:
         print("ASSERTION FAILURES:")
         for f in failures:
             print(f"  - {f}")
         return 1
-    print("Self-test passed: all high-confidence spot checks correct.")
+    print("Self-test passed: all spot checks correct (incl. recovered right-leaning majors).")
     return 0
 
 
 def _label_file(args) -> int:
-    labeler = MbfcLabeler.from_file()
+    labeler = MbfcLabeler.build()
     in_path = Path(args.input)
     df = (pd.read_excel(in_path) if in_path.suffix in {".xlsx", ".xls"}
           else pd.read_csv(in_path))
@@ -355,26 +452,23 @@ def _label_file(args) -> int:
         f"rows: {n}", f"matched: {matched} ({matched / n:.1%})" if n else "matched: 0",
         f"unmatched: {n - matched}",
         f"ambiguous (registrable collisions): {int(out['ambiguous'].sum())}",
-        "", "by match level:",
-        out["match_level"].value_counts().to_string(),
-        "", "by mbfc_bin:",
-        out["mbfc_bin"].value_counts().to_string(),
+        "", "by source:", out["source"].value_counts().to_string(),
+        "", "by match level:", out["match_level"].value_counts().to_string(),
+        "", "by mbfc_bin:", out["mbfc_bin"].value_counts().to_string(),
     ]
     (config.OUTPUTS_REPORTS / f"{in_path.stem}_match_report.txt").write_text("\n".join(report) + "\n")
-
-    unmatched = out.loc[~out["mbfc_match"], [args.url_col, "domain"]]
-    unmatched.to_csv(config.OUTPUTS_REPORTS / f"{in_path.stem}_unmatched.csv", index=False)
+    out.loc[~out["mbfc_match"], [args.url_col, "domain"]].to_csv(
+        config.OUTPUTS_REPORTS / f"{in_path.stem}_unmatched.csv", index=False)
 
     print("\n".join(report))
-    print(f"\nWrote: {out_path}")
-    print(f"Reports in: {config.OUTPUTS_REPORTS}")
+    print(f"\nWrote: {out_path}\nReports in: {config.OUTPUTS_REPORTS}")
     return 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Label URLs with MBFC ideology bins.")
+    ap = argparse.ArgumentParser(description="Label URLs with MBFC ideology bins (Idiap + fallback).")
     ap.add_argument("--self-test", action="store_true",
-                    help="QC the MBFC file + spot-check well-known domains (default).")
+                    help="QC the merged reference + spot-check well-known domains (default).")
     ap.add_argument("--input", help="CSV/XLSX of URLs to label.")
     ap.add_argument("--url-col", default="url", help="URL column name (default: url).")
     ap.add_argument("--output", help="Output CSV path (default: <input>_labeled.csv).")
@@ -382,7 +476,7 @@ def main() -> int:
 
     if args.input:
         return _label_file(args)
-    return _self_test(MbfcLabeler.from_file())
+    return _self_test(MbfcLabeler.build())
 
 
 if __name__ == "__main__":

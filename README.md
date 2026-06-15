@@ -37,7 +37,9 @@ python -c "import config"        # sanity check; also creates runtime data dirs
 
 ## Programs (Track A, data-independent)
 
-- `src/mbfc_label.py` — URL → registrable domain → MBFC ideology bin (one-hot decode) + credibility flags,
-  with a match-rate report and an unmatched-domain log. Run `python src/mbfc_label.py --self-test`.
+- `src/mbfc_label.py` — URL → registrable domain → MBFC ideology bin + credibility flags. Uses a
+  **merged reference**: the dual-axis Idiap table (`data/reference/mbfc_idiap_raw.csv`) as primary +
+  the one-hot `edit_ecn` file as a coverage fallback (provenance: `data/reference/SOURCES.md`). Emits
+  a match-rate report and an unmatched-domain log. Run `python src/mbfc_label.py --self-test`.
 
 Everything is under git; the methodology and execution plans are kept current as the project evolves.

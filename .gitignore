@@ -1,6 +1,9 @@
 # macOS
 .DS_Store
 
+# Office temp lock files (e.g. ~$mbfc_05.30_edit_ecn.xlsx)
+~$*
+
 # Python
 __pycache__/
 *.py[cod]
@@ -17,8 +20,9 @@ env/
 service-account*.json
 
 # Large data — keep the corpus OUT of git (NewsWhip exports, scraped text),
-# but KEEP the hand-assembled pilot corpus (data/pilot/) tracked.
+# but KEEP the hand-assembled pilot corpus and reference tables tracked.
 data/*
 !data/pilot/
+!data/reference/
 *_scraped.xlsx
 *_scraped.csv

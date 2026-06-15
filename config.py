@@ -35,6 +35,7 @@ DATA_SCRAPED = DATA / "scraped"   # gitignored
 DATA_CLEAN = DATA / "clean"       # gitignored
 DATA_FINAL = DATA / "final"       # gitignored
 DATA_PILOT = DATA / "pilot"       # hand-assembled pilot corpus; TRACKED in git
+DATA_REFERENCE = DATA / "reference"  # MBFC reference tables; TRACKED in git
 
 CODEBOOK = REPO_ROOT / "codebook"
 PROMPTS = REPO_ROOT / "prompts"
@@ -44,7 +45,10 @@ OUTPUTS_REPORTS = OUTPUTS / "reports"
 OUTPUTS_FIGURES = OUTPUTS / "figures"
 OUTPUTS_TABLES = OUTPUTS / "tables"
 
-# Reference files in hand
+# Reference files.
+# PRIMARY (dual-axis: bias + credibility on separate axes; correct for major outlets).
+MBFC_IDIAP_FILE = DATA_REFERENCE / "mbfc_idiap_raw.csv"
+# FALLBACK (one-hot edit_ecn export from Nisbet; used only for domains Idiap lacks).
 MBFC_FILE = REPO_ROOT / "mbfc_05.30_edit_ecn.xlsx"
 MBFC_SHEET = "in"
 
