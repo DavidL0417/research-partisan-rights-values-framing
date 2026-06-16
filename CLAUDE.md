@@ -39,6 +39,13 @@ ideologically different U.S. news outlets frame the same policy controversies th
 
 ## Status
 
-- **Open blocker:** NewsWhip 2023–2025 corpus — requesting from Prof. Nisbet (export files and/or
-  NewsWhip access). Nothing in Week 1 depends on it.
-- **Active:** Week 1 — data-independent foundation work (Track A). See the Week 1 plan.
+- **Blocker RESOLVED (Jun 16):** NewsWhip corpus delivered. Fatima Gaw shared a Google Drive folder —
+  **2021–2025**, three subfolders each collected with a different engagement filter (Erik: ~9M articles
+  across 5–6 years). Methodology window stays **2023–2025**, so the 2023–25 subset is the analysis target;
+  Erik wants metadata-level filtering *before* scraping. No new text-scraper code arrived — Erik's
+  "FW: python scraper" is the same ~2-yr-old `TextScraper.ipynb` already in the repo (Fatima only had
+  Ayse's NewsWhip + image code, not text).
+- **Open items with Nisbet:** (1) Friday kickoff Zoom, 9am–12pm CT — confirm a time; (2) Quest (NU HPC)
+  account offered for scraping if volume warrants.
+- **Active:** pivot from Track-A foundation work to data ingestion — inventory the Drive folders
+  (formats, columns, date coverage, outlet mix) to drive the filtering strategy.
