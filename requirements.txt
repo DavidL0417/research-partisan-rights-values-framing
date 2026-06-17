@@ -7,17 +7,22 @@ pyarrow>=14.0          # parquet cache for the issue-filtered corpus (build_corp
 # URL / domain normalization (mbfc_label.py)
 tldextract>=5.0
 
-# --- scraper (step 5; pilot validated 2026-06-17) ---
-# Pilot finding: the bottleneck is FETCHING, not parsing. curl_cffi (browser TLS
-# impersonation) beat plain requests by +10.6pts (70.7% -> 81.3%); trafilatura
-# extracted clean text every time HTML was obtained. newspaper3k/readability were
-# NOT needed (bs4 floor sufficed). See methodology doc §7.
-trafilatura>=2.0       # primary article-text extractor
+# --- scraper (step 5; two-tier, pilot-validated 2026-06-17) ---
+# Pilot finding: the bottleneck is FETCHING, not parsing. trafilatura extracts clean
+# text every time HTML is obtained; the whole game is getting past bot walls.
+#   Tier 1 (~81%): curl_cffi (chrome TLS impersonation) beat plain requests +10.6pts.
+#   Tier 2 (hard residual): patchright (undetected Playwright) + real Chrome + HEADED +
+#     persistent profile. Vanilla Playwright is blocked by Akamai even headed; patchright
+#     -headed defeats it (king5 0w->612w) AND, on a logged-in profile, gets paywalled
+#     flagships (NYT/WSJ/WaPo/Bloomberg). Replaces ProQuest TDM. See methodology doc §7.
+trafilatura>=2.0       # article-text extractor (both tiers)
 curl_cffi>=0.7         # Tier-1 fetcher (impersonate=chrome; defeats TLS-fingerprint WAFs)
 requests>=2.31         # Tier-1 fetch fallback
 beautifulsoup4>=4.12   # extraction floor fallback
 lxml>=5.0              # bs4 parser backend
-# playwright           # Tier-3 fallback for JS-rendered pages (full-run build, not yet)
+patchright>=1.60       # Tier-2 undetected browser (uses system Chrome via channel="chrome")
+playwright>=1.60       # patchright's base API
+# NOTE: Tier-2 must run HEADED. On a headless server (GCloud/Quest): xvfb-run -a python3 ...
 
 # --- analysis / validation (later weeks) ---
 # openai               # rights / affected-party classification (W3)
