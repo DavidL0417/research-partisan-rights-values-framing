@@ -14,6 +14,12 @@ URL -> registrable domain -> MBFC ideology bin (L/LC/LB/RC/R) + credibility flag
   reports how many previously-unbinned domains (e.g. Fox News, Breitbart) the Idiap source recovers.
   Provenance: `data/reference/SOURCES.md`.
 
+**Working file vs. provenance.** The merge is run ONCE to produce the combined reference
+  (`data/reference/mbfc_merged_reference.csv`, via `--dump`). That combined CSV is the working file:
+  all labeling loads it directly (`from_reference`, the default). The two raw sources above are
+  archive/provenance — the receipts behind the CSV — only re-read to regenerate it (`--dump`) or when
+  explicitly forced (`--from-raw`). Labeling from the CSV is verified label-identical to the raw merge.
+
 Run `python src/mbfc_label.py --self-test` for the QC report + well-known-domain spot check.
 
 Matching rule (documented):
@@ -482,11 +488,21 @@ def _self_test(labeler: MbfcLabeler) -> int:
 
 
 def _label_file(args) -> int:
-    if getattr(args, "from_reference", None):
-        labeler = MbfcLabeler.from_reference(Path(args.from_reference))
-        print(f"Labeling from combined reference: {args.from_reference}")
-    else:
+    # Default: label off the combined reference CSV (the working file). The two raw
+    # sources are archive/provenance — only touched to regenerate the CSV (--dump) or
+    # when explicitly forced (--from-raw).
+    if getattr(args, "from_raw", False):
         labeler = MbfcLabeler.build()
+        print("Labeling from raw sources (re-merging Idiap + edit_ecn).")
+    else:
+        ref_path = Path(getattr(args, "from_reference", None) or config.MBFC_MERGED_FILE)
+        if ref_path.exists():
+            labeler = MbfcLabeler.from_reference(ref_path)
+            print(f"Labeling from combined reference: {ref_path}")
+        else:
+            labeler = MbfcLabeler.build()
+            print(f"NOTE: combined reference not found at {ref_path}; labeling from raw "
+                  f"sources instead. Run `--dump` to generate the combined CSV.")
     in_path = Path(args.input)
     df = (pd.read_excel(in_path) if in_path.suffix in {".xlsx", ".xls"}
           else pd.read_csv(in_path))
@@ -529,9 +545,12 @@ def main() -> int:
     ap.add_argument("--dump", nargs="?", const=str(config.MBFC_MERGED_FILE),
                     help="Write the full merged reference table (one row per host) to this CSV "
                          "and exit. Default path: data/reference/mbfc_merged_reference.csv.")
-    ap.add_argument("--from-reference", nargs="?", const=str(config.MBFC_MERGED_FILE),
-                    help="Label --input using the pre-merged combined CSV instead of re-merging "
-                         "the two raw sources. Default: data/reference/mbfc_merged_reference.csv.")
+    ap.add_argument("--from-reference", metavar="PATH", default=None,
+                    help="Override the combined-reference CSV path used for labeling "
+                         "(default: data/reference/mbfc_merged_reference.csv).")
+    ap.add_argument("--from-raw", action="store_true",
+                    help="Force re-merging the two raw sources (Idiap + edit_ecn) instead of "
+                         "using the combined CSV. Rarely needed — the CSV is the working file.")
     args = ap.parse_args()
 
     if args.dump:
