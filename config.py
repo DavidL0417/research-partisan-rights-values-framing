@@ -51,6 +51,9 @@ MBFC_IDIAP_FILE = DATA_REFERENCE / "mbfc_idiap_raw.csv"
 # FALLBACK (one-hot edit_ecn export from Nisbet; used only for domains Idiap lacks).
 MBFC_FILE = REPO_ROOT / "mbfc_05.30_edit_ecn.xlsx"
 MBFC_SHEET = "in"
+# COMBINED (the pre-merged, resolved reference: output of `mbfc_label.py --dump`).
+# One row per host; label off this for a frozen, reproducible snapshot.
+MBFC_MERGED_FILE = DATA_REFERENCE / "mbfc_merged_reference.csv"
 
 # Runtime-created data dirs (the gitignored ones). data/pilot/ is tracked, not here.
 _RUNTIME_DIRS = [DATA_RAW, DATA_INTERIM, DATA_SCRAPED, DATA_CLEAN, DATA_FINAL,

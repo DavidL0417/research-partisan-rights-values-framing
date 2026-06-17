@@ -240,6 +240,29 @@ class MbfcLabeler:
         df = pd.read_excel(path or config.MBFC_FILE, sheet_name=sheet or config.MBFC_SHEET)
         return cls.from_frame(df)
 
+    @classmethod
+    def from_reference(cls, path: Path | None = None) -> "MbfcLabeler":
+        """Load the pre-merged combined reference CSV (the `--dump` output) directly.
+
+        Skips re-merging the two raw sources — the combined table is already resolved,
+        so this is the same lookup, loaded from one file. Labels identically to build().
+        Use it to label off a frozen snapshot (reproducible paper runs). No QC audit is
+        produced here (that needs the raw sources); run build()/--self-test for the audit.
+        """
+        self = cls()
+        df = pd.read_csv(path or config.MBFC_MERGED_FILE).fillna("")
+        merged: dict[str, MbfcRecord] = {}
+        for _, row in df.iterrows():
+            host = str(row["host"])
+            flags = tuple(f for f in str(row["credibility_flags"]).split(";") if f)
+            merged[host] = MbfcRecord(str(row["matched_website"]), host,
+                                      str(row["reg_domain"]), str(row["mbfc_bin"]),
+                                      flags, str(row["source"]))
+        self.n_from_idiap = sum(1 for r in merged.values() if r.source == "idiap")
+        self.n_from_edit = sum(1 for r in merged.values() if r.source == "edit_ecn")
+        self._finalize(merged)
+        return self
+
     # ----- source loaders -----
     def _edit_host_rows(self, df: pd.DataFrame) -> dict[str, list[MbfcRecord]]:
         self.edit_n_rows = len(df)
@@ -459,7 +482,11 @@ def _self_test(labeler: MbfcLabeler) -> int:
 
 
 def _label_file(args) -> int:
-    labeler = MbfcLabeler.build()
+    if getattr(args, "from_reference", None):
+        labeler = MbfcLabeler.from_reference(Path(args.from_reference))
+        print(f"Labeling from combined reference: {args.from_reference}")
+    else:
+        labeler = MbfcLabeler.build()
     in_path = Path(args.input)
     df = (pd.read_excel(in_path) if in_path.suffix in {".xlsx", ".xls"}
           else pd.read_csv(in_path))
@@ -499,9 +526,12 @@ def main() -> int:
     ap.add_argument("--input", help="CSV/XLSX of URLs to label.")
     ap.add_argument("--url-col", default="url", help="URL column name (default: url).")
     ap.add_argument("--output", help="Output CSV path (default: <input>_labeled.csv).")
-    ap.add_argument("--dump", nargs="?", const=str(config.DATA_REFERENCE / "mbfc_merged_reference.csv"),
+    ap.add_argument("--dump", nargs="?", const=str(config.MBFC_MERGED_FILE),
                     help="Write the full merged reference table (one row per host) to this CSV "
                          "and exit. Default path: data/reference/mbfc_merged_reference.csv.")
+    ap.add_argument("--from-reference", nargs="?", const=str(config.MBFC_MERGED_FILE),
+                    help="Label --input using the pre-merged combined CSV instead of re-merging "
+                         "the two raw sources. Default: data/reference/mbfc_merged_reference.csv.")
     args = ap.parse_args()
 
     if args.dump:
