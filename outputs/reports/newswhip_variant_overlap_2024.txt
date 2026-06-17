@@ -1,0 +1,30 @@
+NewsWhip variant-overlap report (link-keyed, MBFC-binned)
+years=['2024']
+
+===== WHOLE BINNED CORPUS =====
+fb_total_engagement : 1,151,078
+nw_max_score        : 1,140,343
+tw_count            : 1,065,641
+union (all 3)       : 2,178,426
+fb ∩ nw             : 683,282
+fb ∩ tw             : 383,544
+nw ∩ tw             : 382,038
+nw NOT in fb        : 457,061
+tw NOT in fb        : 682,097
+(nw ∪ tw) NOT in fb : 1,027,348
+>> nw+tw add 1,027,348 unique beyond fb = +89.3% over fb
+>> fb covers 52.8% of the 3-variant union
+
+===== ISSUE-MATCHED SUBSET (the decision number) =====
+fb_total_engagement : 45,938
+nw_max_score        : 41,630
+tw_count            : 57,632
+union (all 3)       : 86,594
+fb ∩ nw             : 28,445
+fb ∩ tw             : 24,571
+nw ∩ tw             : 22,332
+nw NOT in fb        : 13,185
+tw NOT in fb        : 33,061
+(nw ∪ tw) NOT in fb : 40,656
+>> nw+tw add 40,656 unique beyond fb = +88.5% over fb
+>> fb covers 53.0% of the 3-variant union

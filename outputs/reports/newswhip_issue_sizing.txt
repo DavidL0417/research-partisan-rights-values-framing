@@ -1,0 +1,37 @@
+Issue sizing  |  variant=fb_total_engagement  (MBFC-binned rows only)
+First-pass KEYWORD estimate -- over/under-counts; tune terms.
+
+
+===== 2023 =====
+issue                 L       LC       LB       RC        R      TOTAL
+immigration         949    3,015    1,510    1,227    5,096     11,797
+reproductive      1,613    2,612      756      257    2,050      7,288
+lgbtq             2,261    3,594    2,367    1,292    5,718     15,232
+ANY issue         4,696    9,045    4,588    2,762   12,725     33,816
+(binned rows)    97,195  308,247  423,318  107,319  127,397  1,063,476
+
+===== 2024 =====
+issue                 L       LC       LB       RC        R      TOTAL
+immigration       2,081    5,670    4,074    3,065    9,300     24,190
+reproductive      1,867    3,139    1,910      603    2,540     10,059
+lgbtq             1,820    2,887    3,055    1,294    3,620     12,676
+ANY issue         5,644   11,442    8,844    4,891   15,231     46,052
+(binned rows)    98,053  320,663  490,962  105,892  135,508  1,151,078
+
+===== 2025 =====
+issue                 L       LC       LB       RC        R      TOTAL
+immigration       6,385   19,414   29,437   11,471   14,016     80,723
+reproductive        670    1,325    1,988      527    2,247      6,757
+lgbtq             1,752    4,092    7,171    2,624    4,176     19,815
+ANY issue         8,682   24,570   38,243   14,458   20,189    106,142
+(binned rows)   101,860  305,856  511,056  144,973  141,947  1,205,692
+
+===== 2023-2025 TOTAL =====
+issue                 L       LC       LB       RC        R      TOTAL
+immigration       9,415   28,099   35,021   15,763   28,412    116,710
+reproductive      4,150    7,076    4,654    1,387    6,837     24,104
+lgbtq             5,833   10,573   12,593    5,210   13,514     47,723
+ANY issue        19,022   45,057   51,675   22,111   48,145    186,010
+(binned rows)   297,108  934,766 1,425,336  358,184  404,852  3,420,246
+
+ANY-issue share of binned corpus: 186,010 / 3,420,246 = 5.4%

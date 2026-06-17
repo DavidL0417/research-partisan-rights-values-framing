@@ -5,6 +5,23 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## issue keyword screen (Stage 1) — v1 · 2026-06-16 + corpus build (steps 1–4)
+
+**Stage-1 recall keyword instrument locked (v1)** in `src/issue_probe.py` and the
+**corpus-construction pipeline (steps 1–4) built + run** in `src/build_corpus.py`.
+
+- **Keyword list v1** (immigration / reproductive / lgbtq): added oblique proxies (Title 42,
+  Dobbs/Roe, gender-affirming, birthright citizenship, …) and trimmed high-noise bare tokens (visa,
+  citizenship, "the border", fetal). **Recall-first by design** — precision is deferred to the
+  Stage-2 full-text LLM confirm, so Stage 1 over-includes on purpose.
+- **Pipeline** (fb ∪ tw × 2023–2025; nw dropped; MBFC-bin keep L/LC/LB/RC/R; 99%-of-daily engagement
+  cut per variant on its own *real* metric; uuid dedup): **9,400,685 scanned → 253,888 unique
+  scrape-ready articles** (`data/processed/corpus_scrape_list.csv`).
+- Full design, locked decisions, and realized funnel in
+  [6.16 - Corpus Filtering & Pipeline Methodology.md](<../6.16 - Corpus Filtering & Pipeline Methodology.md>).
+
+---
+
 ## rights_codebook.md — v0.1 · 2026-06-14
 
 **First draft.** Stands up all four CIRIGHTS families as a *framing/invocation* coding instrument

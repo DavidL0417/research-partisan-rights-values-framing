@@ -1,0 +1,95 @@
+NewsWhip EDA  |  variant=fb_total_engagement  kind=clean
+MBFC ref: 6,588 ideology-binned domains
+
+==============================================================================
+data/NewsWhip 2021-2025/NewsWhip data (fb_total_engagement)/2023/US_news_2023_01_01_2023_12_31_NewswhipCollection_clean.csv
+==============================================================================
+rows                : 1,676,433
+date range          : 2023-01-01 -> 2024-01-01  (366 distinct days)
+articles/day        : mean 4580  median 4577  min 888  max 5653
+language            : {'en': 1676433}
+country_code        : {'us': 1676433}
+distinct domains    : 14,308
+MBFC ideology match : 1,126,613 / 1,676,433 rows  (67.2%)
+  bin distribution  : {'LB': 423318, 'LC': 308247, 'R': 127390, 'RC': 107319, 'L': 97195, 'none': 63144}
+  top 15 domains    :
+         16,959  cbsnews.com
+         16,734  people.com
+         16,112  foxnews.com
+         16,084  cnn.com
+         15,061  nytimes.com
+         14,390  washingtonpost.com
+         14,050  nypost.com
+         11,522  breitbart.com
+          9,604  comicbook.com
+          9,167  nbcnews.com
+          9,130  247sports.com
+          8,972  westernjournal.com
+          8,581  huffpost.com
+          8,525  thehill.com
+          8,432  usatoday.com
+fb_engagement       : min 30  median 811  p90 3,581  p99 16,602  max 941,210
+  zero-engagement   : 0 rows
+  total engagement  : 3,039,675,201
+
+==============================================================================
+data/NewsWhip 2021-2025/NewsWhip data (fb_total_engagement)/2024/US_news_2024_01_01_2024_12_31_NewswhipCollection_clean.csv
+==============================================================================
+rows                : 1,659,018
+date range          : 2024-01-01 -> 2025-01-01  (367 distinct days)
+articles/day        : mean 4520  median 4533  min 651  max 5488
+language            : {'en': 1659018}
+country_code        : {'us': 1659018}
+distinct domains    : 14,666
+MBFC ideology match : 1,205,708 / 1,659,018 rows  (72.7%)
+  bin distribution  : {'LB': 490962, 'LC': 320663, 'R': 135504, 'RC': 105892, 'L': 98053, 'none': 54634}
+  top 15 domains    :
+         19,913  nytimes.com
+         19,274  foxnews.com
+         19,245  cbsnews.com
+         19,229  cnn.com
+         17,776  nypost.com
+         15,301  people.com
+         14,089  breitbart.com
+         13,896  usatoday.com
+         13,404  washingtonpost.com
+         12,050  thehill.com
+         11,487  newsmax.com
+         10,905  247sports.com
+         10,844  bloomberg.com
+          9,400  abcnews.go.com
+          9,361  apnews.com
+fb_engagement       : min 24  median 391  p90 1,664  p99 15,749  max 1,936,410
+  zero-engagement   : 0 rows
+  total engagement  : 1,693,811,447
+
+==============================================================================
+data/NewsWhip 2021-2025/NewsWhip data (fb_total_engagement)/2025/US_news_2025_01_01_2025_12_31_NewswhipCollection_clean.csv
+==============================================================================
+rows                : 1,599,747
+date range          : 2025-01-01 -> 2026-01-01  (366 distinct days)
+articles/day        : mean 4371  median 4368  min 659  max 5326
+language            : {'en': 1599747}
+country_code        : {'us': 1599747}
+distinct domains    : 15,483
+MBFC ideology match : 1,253,009 / 1,599,747 rows  (78.3%)
+  bin distribution  : {'LB': 511055, 'LC': 305855, 'RC': 144972, 'R': 141947, 'L': 101860, 'none': 47320}
+  top 15 domains    :
+         21,632  nytimes.com
+         21,092  cbsnews.com
+         19,626  foxnews.com
+         15,171  breitbart.com
+         14,570  cnn.com
+         14,135  people.com
+         13,694  nypost.com
+         13,225  reuters.com
+         13,090  thehill.com
+         12,024  yahoo.com
+         11,558  newsmax.com
+         11,285  huffpost.com
+         11,173  apnews.com
+         10,641  washingtonpost.com
+         10,373  thegatewaypundit.com
+fb_engagement       : min 1  median 367  p90 1,560  p99 8,435  max 495,348
+  zero-engagement   : 0 rows
+  total engagement  : 1,371,589,530

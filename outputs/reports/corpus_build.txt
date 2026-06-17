@@ -1,0 +1,114 @@
+MBFC reference: 5,080 ideology-binned domains
+years=['2023', '2024', '2025']  frac=0.99  
+
+scanning variant 'fb' ...
+    fb 2023: scanned 200,000 | binned 127,054 | issue 3,403
+    fb 2023: scanned 400,000 | binned 256,086 | issue 6,818
+    fb 2023: scanned 600,000 | binned 385,991 | issue 11,761
+    fb 2023: scanned 800,000 | binned 514,533 | issue 17,804
+    fb 2023: scanned 1,000,000 | binned 643,204 | issue 22,206
+    fb 2023: scanned 1,200,000 | binned 767,513 | issue 25,720
+    fb 2023: scanned 1,400,000 | binned 888,611 | issue 28,836
+    fb 2023: scanned 1,600,000 | binned 1,014,025 | issue 32,351
+    fb 2023: scanned 1,676,433 | binned 1,063,476 | issue 34,282
+    fb 2024: scanned 1,876,433 | binned 1,192,195 | issue 39,729
+    fb 2024: scanned 2,076,433 | binned 1,323,884 | issue 45,669
+    fb 2024: scanned 2,276,433 | binned 1,458,553 | issue 50,496
+    fb 2024: scanned 2,476,433 | binned 1,596,587 | issue 55,386
+    fb 2024: scanned 2,676,433 | binned 1,742,074 | issue 59,969
+    fb 2024: scanned 2,876,433 | binned 1,887,313 | issue 65,921
+    fb 2024: scanned 3,076,433 | binned 2,030,300 | issue 72,013
+    fb 2024: scanned 3,276,433 | binned 2,171,502 | issue 78,668
+    fb 2024: scanned 3,335,451 | binned 2,214,554 | issue 80,220
+    fb 2025: scanned 3,535,451 | binned 2,367,073 | issue 94,648
+    fb 2025: scanned 3,735,451 | binned 2,524,197 | issue 107,391
+    fb 2025: scanned 3,935,451 | binned 2,679,925 | issue 123,821
+    fb 2025: scanned 4,135,451 | binned 2,832,988 | issue 141,220
+    fb 2025: scanned 4,335,451 | binned 2,985,811 | issue 154,672
+    fb 2025: scanned 4,535,451 | binned 3,133,429 | issue 166,172
+    fb 2025: scanned 4,735,451 | binned 3,280,617 | issue 175,897
+    fb 2025: scanned 4,935,198 | binned 3,420,246 | issue 185,540
+
+scanning variant 'tw' ...
+    tw 2023: scanned 200,000 | binned 148,180 | issue 7,939
+    tw 2023: scanned 400,000 | binned 295,956 | issue 16,502
+    tw 2023: scanned 600,000 | binned 443,168 | issue 27,531
+    tw 2023: scanned 800,000 | binned 587,838 | issue 38,091
+    tw 2023: scanned 1,000,000 | binned 731,760 | issue 45,152
+    tw 2023: scanned 1,200,000 | binned 873,060 | issue 52,583
+    tw 2023: scanned 1,400,000 | binned 1,015,429 | issue 58,605
+    tw 2023: scanned 1,544,594 | binned 1,118,380 | issue 63,835
+    tw 2024: scanned 1,744,594 | binned 1,260,102 | issue 72,649
+    tw 2024: scanned 1,944,594 | binned 1,401,152 | issue 81,900
+    tw 2024: scanned 2,144,594 | binned 1,540,800 | issue 89,489
+    tw 2024: scanned 2,344,594 | binned 1,686,022 | issue 97,076
+    tw 2024: scanned 2,544,594 | binned 1,831,238 | issue 103,569
+    tw 2024: scanned 2,744,594 | binned 1,974,088 | issue 111,785
+    tw 2024: scanned 2,944,594 | binned 2,117,278 | issue 118,863
+    tw 2024: scanned 3,038,480 | binned 2,184,021 | issue 121,467
+    tw 2025: scanned 3,238,480 | binned 2,330,160 | issue 132,193
+    tw 2025: scanned 3,438,480 | binned 2,476,468 | issue 141,556
+    tw 2025: scanned 3,638,480 | binned 2,619,021 | issue 152,092
+    tw 2025: scanned 3,838,480 | binned 2,762,549 | issue 164,624
+    tw 2025: scanned 4,038,480 | binned 2,905,996 | issue 172,838
+    tw 2025: scanned 4,238,480 | binned 3,047,690 | issue 180,202
+    tw 2025: scanned 4,438,480 | binned 3,184,864 | issue 187,122
+    tw 2025: scanned 4,465,487 | binned 3,203,271 | issue 187,806
+
+wrote data/processed/issue_filtered.parquet  (373,346 rows: article x variant)
+
+engagement cut @ 99% of daily issue-engagement (per variant, per day):
+  fb: 185,540 issue rows -> 174,971 kept (94.3%) after 99% daily-engagement cut
+  tw: 187,806 issue rows -> 148,380 kept (79.0%) after 99% daily-engagement cut
+  union+dedup: 323,351 survivor rows -> 253,888 unique articles
+
+======================================================================
+FUNNEL
+  fb: scanned 4,935,198 -> MBFC-binned 3,420,246 -> issue-matched 185,540
+  tw: scanned 4,465,487 -> MBFC-binned 3,203,271 -> issue-matched 187,806
+  TOTAL: scanned 9,400,685 -> issue rows (pre-dedup) 373,346
+  after 99% engagement cut: 323,351 survivor rows
+  after union+dedup: 253,888 UNIQUE articles  <-- scrape-list size
+
+-- final corpus by issue x MBFC bin (articles are multi-label) --
+issue                 L       LC       LB       RC        R      TOTAL
+immigration      14,104   36,258   35,811   20,993   40,522    147,688
+reproductive      8,602   11,120    5,897    2,588   13,435     41,642
+lgbtq            10,908   15,412   14,179    7,593   20,164     68,256
+ANY (unique)     32,875   61,820   55,219   30,860   73,114    253,888
+
+-- final corpus by year --
+  2023: 66,482
+  2024: 68,199
+  2025: 119,184
+  2026: 23
+
+-- which net caught each article --
+  fb      : 105,508
+  tw      : 78,917
+  fb+tw   : 69,463
+
+-- top 20 domains in the scrape list --
+        8,882  breitbart.com
+        8,540  foxnews.com
+        7,305  nypost.com
+        5,597  nytimes.com
+        5,018  theblaze.com
+        4,214  thegatewaypundit.com
+        4,171  newsmax.com
+        4,063  thehill.com
+        4,029  apnews.com
+        3,839  dailywire.com
+        3,626  cbsnews.com
+        3,579  nbcnews.com
+        3,279  cnn.com
+        2,980  dailycaller.com
+        2,970  huffpost.com
+        2,818  washingtonpost.com
+        2,758  lifenews.com
+        2,556  advocate.com
+        2,385  bloomberg.com
+        2,307  washingtonexaminer.com
+
+wrote data/processed/corpus_scrape_list.csv
+wrote data/processed/issue_filtered.parquet
