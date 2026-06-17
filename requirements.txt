@@ -2,14 +2,24 @@
 pandas>=2.0
 numpy>=1.24
 openpyxl>=3.1          # read the MBFC .xlsx reference file
+pyarrow>=14.0          # parquet cache for the issue-filtered corpus (build_corpus.py)
 
 # URL / domain normalization (mbfc_label.py)
 tldextract>=5.0
 
-# --- added in later weeks ---
-# trafilatura          # scraper (W2)
-# readability-lxml     # scraper fallback (W2)
-# newspaper3k          # scraper primary (W2)
+# --- scraper (step 5; pilot validated 2026-06-17) ---
+# Pilot finding: the bottleneck is FETCHING, not parsing. curl_cffi (browser TLS
+# impersonation) beat plain requests by +10.6pts (70.7% -> 81.3%); trafilatura
+# extracted clean text every time HTML was obtained. newspaper3k/readability were
+# NOT needed (bs4 floor sufficed). See methodology doc §7.
+trafilatura>=2.0       # primary article-text extractor
+curl_cffi>=0.7         # Tier-1 fetcher (impersonate=chrome; defeats TLS-fingerprint WAFs)
+requests>=2.31         # Tier-1 fetch fallback
+beautifulsoup4>=4.12   # extraction floor fallback
+lxml>=5.0              # bs4 parser backend
+# playwright           # Tier-3 fallback for JS-rendered pages (full-run build, not yet)
+
+# --- analysis / validation (later weeks) ---
 # openai               # rights / affected-party classification (W3)
 # scikit-learn         # P/R/F1 in validate.py (W3)
 # krippendorff         # inter-coder agreement (W3)

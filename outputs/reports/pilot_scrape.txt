@@ -1,0 +1,59 @@
+PILOT SCRAPE  |  n=300  workers=12  min_words(ok)=200
+sampled across 201 domains
+
+== OUTCOME ==
+  ok          :  244  (81.3%)
+  thin        :   40  (13.3%)
+  no_extract  :    0  (0.0%)
+  http_error  :   16  (5.3%)
+  fetch_error :    0  (0.0%)
+  >> usable full text (ok): 244/300 = 81.3%
+
+== OK-RATE BY MBFC BIN ==
+  L  :  56/60  ok  (93.3%)
+  LC :  47/60  ok  (78.3%)
+  LB :  42/60  ok  (70.0%)
+  RC :  53/60  ok  (88.3%)
+  R  :  46/60  ok  (76.7%)
+
+== EXTRACTOR METHOD (among ok) ==
+  trafilatura : 242
+  bs4         : 2
+
+== WORD COUNT (ok) ==  median 635  p10 307  p90 1518  max 5580
+== TIMING ==  median 0.31s  max 8.41s
+
+== FAILING / THIN DOMAINS (status != ok) ==
+   3x nytimes.com                      (http_error)  [KNOWN PAYWALL]
+   3x dailywire.com                    (thin)
+   2x thepoliticalinsider.com          (thin)
+   2x washingtonpost.com               (thin)  [KNOWN PAYWALL]
+   2x 12news.com                       (thin)
+   2x king5.com                        (thin)
+   2x msnbc.com                        (thin)
+   2x 5newsonline.com                  (thin)
+   2x wsj.com                          (thin)  [KNOWN PAYWALL]
+   2x bloomberg.com                    (thin)  [KNOWN PAYWALL]
+   1x weau.com                         (thin)
+   1x rsbnetwork.com                   (http_error)
+   1x npr.org                          (thin)
+   1x wset.com                         (thin)
+   1x oklahoman.com                    (thin)
+   1x palmbeachpost.com                (thin)
+   1x rumble.com                       (thin)
+   1x wdrb.com                         (http_error)
+   1x theepochtimes.com                (thin)
+   1x thepatriotjournal.com            (http_error)
+   1x newscentermaine.com              (thin)
+   1x toddstarnes.com                  (http_error)
+   1x waff.com                         (thin)
+   1x wftv.com                         (http_error)
+   1x 11alive.com                      (thin)
+
+known-paywall flagships in failures: 9 rows across 4 domains (expected -> ProQuest TDM / authenticated path, not a scraper bug)
+
+== SAMPLE OK EXTRACTIONS ==
+  [R] bizpacreview.com (1065w): - Border Patrol agents are saying they aren’t getting much information regarding preparations for a major surge in illegal immigrants when Title 42, a major Trump-era expulsion order, ends May 11 and fear that chaos could ensue as a result, according to agents and internal Depart...
+  [R] theblaze.com (659w): Kay Yang (Image Source: Fox News Digital video screenshot)      © 2026 Blaze Media LLC. All rights reserved. 'It was grooming': Former LGBT center worker regrets pushing left's gender ideology 'indoctrination campaign' on children July 11, 2023 A former LGBT center employee expre...
+  [RC] abc6onyourside.com (500w): Columbus mayor meets with faith leaders of immigrants to discuss ICE's efforts COLUMBUS, Ohio (WSYX) — Columbus Mayor Andrew Ginther met with faith leaders of immigrants and new Americans on Tuesday to answer their questions related to the federal immigration crackdown and provid...
+  [L] huffpost.com (337w): Whoever handles social media for Immigration and Customs Enforcement, or ICE, learned an important lesson on clarity Friday afternoon. It all started after the agency posted on X: “Contact us if you were harmed by an alien.” Contact us if you were harmed by an alien. 📞855-48-VOIC...
