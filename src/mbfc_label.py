@@ -380,6 +380,26 @@ class MbfcLabeler:
             L.append(f"      ! {c}")
         return "\n".join(L)
 
+    # ----- export -----
+    def to_frame(self) -> pd.DataFrame:
+        """The full merged reference as one tidy row per host (the combined authoritative table).
+
+        Idiap is the primary source; edit_ecn fills hosts Idiap never rated (`source` column
+        records which file each row came from). This is the on-disk equivalent of the lookup
+        the labeler does in memory — sorted by host for stable diffs.
+        """
+        rows = [{
+            "host": rec.host,
+            "reg_domain": rec.reg_domain,
+            "mbfc_bin": rec.mbfc_bin,
+            "credibility_flags": ";".join(rec.flags),
+            "source": rec.source,
+            "matched_website": rec.website,
+        } for rec in self.by_host.values()]
+        return (pd.DataFrame(rows, columns=["host", "reg_domain", "mbfc_bin",
+                                            "credibility_flags", "source", "matched_website"])
+                .sort_values("host", kind="stable").reset_index(drop=True))
+
 
 # --------------------------------------------------------------------------- #
 # Self-test / QC entry point
@@ -479,8 +499,19 @@ def main() -> int:
     ap.add_argument("--input", help="CSV/XLSX of URLs to label.")
     ap.add_argument("--url-col", default="url", help="URL column name (default: url).")
     ap.add_argument("--output", help="Output CSV path (default: <input>_labeled.csv).")
+    ap.add_argument("--dump", nargs="?", const=str(config.DATA_REFERENCE / "mbfc_merged_reference.csv"),
+                    help="Write the full merged reference table (one row per host) to this CSV "
+                         "and exit. Default path: data/reference/mbfc_merged_reference.csv.")
     args = ap.parse_args()
 
+    if args.dump:
+        out_path = Path(args.dump)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        frame = MbfcLabeler.build().to_frame()
+        frame.to_csv(out_path, index=False)
+        print(f"Wrote merged reference: {out_path}  ({len(frame)} hosts)")
+        print(frame["source"].value_counts().to_string())
+        return 0
     if args.input:
         return _label_file(args)
     return _self_test(MbfcLabeler.build())
