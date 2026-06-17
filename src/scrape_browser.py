@@ -15,16 +15,39 @@ THE RECIPE THAT WORKS (established empirically 2026-06-17):
     Akamai -> "Access Denied". patchright-headed returns the real article (king5 612w,
     11alive 713w). Flagships then pass the bot wall too (paywall snippet w/o login,
     full text once logged in).
-  - HEADED is required; on a headless server (GCloud/Quest) run under a virtual display:
-        xvfb-run -a python3 src/scrape_browser.py ...
+
+FLAGSHIP STATUS (pilot-validated 2026-06-17, logged-in profile):
+  - WSJ ........ works out of the box (NU Piano SSO entitlement).
+  - WaPo ....... works with a personal/institutional WaPo login.
+  - Bloomberg .. works once logged in.
+  - NYT ........ behind DataDome (HTTP 403 + captcha-delivery.com CAPTCHA). NOT a
+                 paywall -- the account is entitled. A human solves the CAPTCHA ONCE;
+                 the `datadome` clearance cookie then covers the batch (re-solve when it
+                 expires). Use --solve-wait to pause for the manual solve during warm-up.
+  Subscriptions used: WaPo, Daily Wire, Epoch Times are personal subs (CANCEL when the
+  project ends). The rest is institutional (NU) or open.
+
+DEPLOYMENT (Quest / GCloud):
+  - Tier-1 (curl_cffi, src/pilot_scrape.py) is pure HTTP -> runs anywhere with outbound
+    internet, no display.
+  - Tier-2 (this script) needs a REAL (non-headless) Chrome. On a headless Linux box run
+    it under a virtual framebuffer:  xvfb-run -a python3 src/scrape_browser.py ...
+  - Auth travels in the profile: log in + solve NYT LOCALLY (on a Mac with a screen),
+    then COPY data/processed/browser_profile to the server; cookies persist, so the
+    headless run reuses the authenticated session (no interactive login on the server).
+  - NYT DataDome clearance expires -> either run the NYT subset locally, refresh the
+    profile periodically, or add a CAPTCHA-solving API. GCloud can also expose a remote
+    desktop (Chrome Remote Desktop / VNC) for occasional manual solves; HPC nodes
+    (Quest) are headless AND often have NO outbound internet on compute nodes -> prefer a
+    GCloud VM for scraping, reserve Quest for the LLM/analysis stage.
 
 Profile login is a ONE-TIME manual step (cookies persist in --user-data-dir):
     python3 src/scrape_browser.py --login
-    # a Chrome window opens; log into the flagships (or the NU library proxy);
-    # press Enter in the terminal; cookies are saved to the profile.
+    # a Chrome window opens; log into the flagships + subs (NYT/WSJ/WaPo/Bloomberg/
+    # dailywire/theepochtimes) or the NU library proxy; press Enter to save + close.
 
 Then scrape (reuses the saved session):
-    python3 src/scrape_browser.py --domains nytimes.com,wsj.com,washingtonpost.com,bloomberg.com --per-domain 10
+    python3 src/scrape_browser.py --domains nytimes.com,wsj.com,washingtonpost.com,bloomberg.com --per-domain 10 --solve-wait 90
     python3 src/scrape_browser.py --domains king5.com,12news.com,11alive.com --per-domain 5   # JS/Akamai cluster
 
 Outputs:
@@ -35,6 +58,7 @@ Outputs:
 import argparse
 import os
 import time
+from urllib.parse import urlparse
 
 import pandas as pd
 import trafilatura
@@ -51,6 +75,15 @@ MIN_WORDS = 200
 NAV_TIMEOUT = 30_000
 SETTLE_MS = 5_000          # let JS run + bot sensor resolve before grabbing content
 FLAGSHIPS = ["nytimes.com", "wsj.com", "washingtonpost.com", "bloomberg.com"]
+# sites to visit during --login so the user can authenticate them all in one pass
+AUTH_SITES = FLAGSHIPS + ["dailywire.com", "theepochtimes.com"]
+WARMUP_MS = 8_000                              # homepage settle to clear the bot sensor
+RETRY_WAITS = (SETTLE_MS, 9_000, 14_000)       # escalating settle on a repeated challenge
+BLOCK_MARKERS = (                              # challenge / access-denied interstitials
+    "access denied", "pardon our interruption", "just a moment",
+    "verify you are human", "are you a human", "enable javascript and cookies",
+    "px-captcha", "/sorry/index", "reference #", "request unsuccessful",
+)
 
 
 def open_context(p, user_data_dir, headless):
@@ -62,33 +95,97 @@ def open_context(p, user_data_dir, headless):
         user_data_dir, channel="chrome", headless=headless, no_viewport=True)
 
 
-def login(user_data_dir):
-    """Headed session for the one-time manual login; cookies persist in the profile."""
+def fresh_page(ctx):
+    """A live (non-closed) page -- resilient to the user closing a tab mid-login."""
+    for pg in ctx.pages:
+        if not pg.is_closed():
+            return pg
+    return ctx.new_page()
+
+
+def referer_for(url):
+    """Homepage referer for an article URL -- in-site navigation looks less bot-like."""
+    host = urlparse(url).netloc
+    return f"https://{host}/" if host else None
+
+
+def login(user_data_dir, sites=AUTH_SITES):
+    """Headed session for the one-time manual login; cookies persist in the profile.
+    Visits each auth site in turn so the user can sign into them all in one pass."""
     with sync_playwright() as p:
         ctx = open_context(p, user_data_dir, headless=False)
-        pg = ctx.pages[0] if ctx.pages else ctx.new_page()
-        pg.goto("https://www.nytimes.com", wait_until="domcontentloaded")
-        print("\n>>> A Chrome window is open. Log into the flagships you want "
-              "(NYT/WSJ/WaPo/Bloomberg) or the NU library proxy.")
+        pg = fresh_page(ctx)
+        pg.goto(f"https://www.{sites[0]}", wait_until="domcontentloaded")
+        pg.bring_to_front()
+        print("\n>>> A Chrome window is open. Sign into each outlet you have access to:")
+        print("      " + ", ".join(sites))
+        print(">>> (Use this tab; open the others as needed.) NYT: solve the DataDome "
+              "CAPTCHA so the clearance cookie is saved.")
         input(">>> When done, press Enter here to save the session and close...\n")
         ctx.close()
     print(f"session saved to {user_data_dir}")
 
 
-def render(pg, url):
+def looks_blocked(html):
+    """True if the page is a bot-challenge / access-denied interstitial, not content."""
+    if not html or len(html) < 2000:
+        return True
+    h = html[:6000].lower()
+    return any(m in h for m in BLOCK_MARKERS)
+
+
+def warm_up(pg, domains, log, solve_wait=0):
+    """Visit each domain's homepage once to clear the bot sensor + refresh clearance
+    cookies. Because we run HEADED, this also gives a human a window to solve a one-off
+    challenge (e.g. NYT's DataDome CAPTCHA) -- the resulting clearance cookie then covers
+    that domain's article loads for the rest of the session. With --solve-wait > 0 it
+    brings the window forward and polls while you solve a blocked homepage."""
     try:
-        pg.goto(url, wait_until="domcontentloaded", timeout=NAV_TIMEOUT)
-    except Exception as e:
-        return None, type(e).__name__
-    pg.wait_for_timeout(SETTLE_MS)
-    try:
-        return pg.content(), None
-    except Exception as e:                     # mid-navigation (bot-challenge reload): retry once
-        pg.wait_for_timeout(2500)
+        pg.bring_to_front()
+    except Exception:
+        pass
+    for d in sorted(domains):
         try:
-            return pg.content(), None
-        except Exception as e2:
-            return None, type(e2).__name__
+            pg.goto(f"https://www.{d}/", wait_until="domcontentloaded", timeout=NAV_TIMEOUT)
+            pg.wait_for_timeout(WARMUP_MS)
+            if solve_wait and looks_blocked(pg.content()):
+                pg.bring_to_front()
+                log(f"  warm-up {d:<22} BLOCKED -- SOLVE IT IN THE WINDOW "
+                    f"(polling up to {solve_wait}s)...")
+                for _ in range(max(1, solve_wait // 5)):
+                    pg.wait_for_timeout(5000)
+                    if not looks_blocked(pg.content()):
+                        break
+            state = "BLOCKED" if looks_blocked(pg.content()) else "cleared"
+            log(f"  warm-up {d:<22} {state:<8} «{pg.title()[:40]}»")
+        except Exception as e:
+            log(f"  warm-up {d:<22} {type(e).__name__}")
+
+
+def render(pg, url):
+    """Navigate, let JS + bot-sensor settle; retry with longer waits if challenged."""
+    html, last = None, None
+    for wait in RETRY_WAITS:
+        try:
+            pg.goto(url, wait_until="domcontentloaded", referer=referer_for(url),
+                    timeout=NAV_TIMEOUT)
+        except Exception as e:
+            last = type(e).__name__
+            continue
+        pg.wait_for_timeout(wait)
+        try:
+            html = pg.content()
+        except Exception:                      # mid-navigation reload (challenge): settle, retry
+            pg.wait_for_timeout(2500)
+            try:
+                html = pg.content()
+            except Exception as e:
+                last = type(e).__name__
+                continue
+        if not looks_blocked(html):
+            return html, None
+        last = "blocked"
+    return (None if last == "blocked" else html), last
 
 
 def sample(domains, per_domain, seed):
@@ -108,6 +205,9 @@ def main():
     ap.add_argument("--user-data-dir", default=PROFILE_DIR)
     ap.add_argument("--headless", action="store_true",
                     help="run headless (fails on Akamai/flagships; debug only)")
+    ap.add_argument("--solve-wait", type=int, default=0,
+                    help="seconds to pause on a blocked homepage so a human can solve "
+                         "the CAPTCHA (e.g. NYT DataDome); 0 = unattended/server run")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
@@ -127,9 +227,14 @@ def main():
     results = []
     with sync_playwright() as p:
         ctx = open_context(p, args.user_data_dir, args.headless)
-        pg = ctx.pages[0] if ctx.pages else ctx.new_page()
+        pg = fresh_page(ctx)
+        print("warming up domains (clearing bot sensors) ...", flush=True)
+        warm_up(pg, set(samp["source.domain"]), lambda m: print(m, flush=True),
+                solve_wait=args.solve_wait)
+        print("scraping ...", flush=True)
         for i, row in samp.iterrows():
             t0 = time.time()
+            pg = fresh_page(ctx)
             html, err = render(pg, row["link"])
             rec = dict(uuid=row["uuid"], domain=row["source.domain"],
                        mbfc_bin=row["mbfc_bin"], n_words=0, status="", err=err or "")
@@ -143,7 +248,7 @@ def main():
                     with open(os.path.join(TEXT_DIR, f"{row['uuid']}.txt"), "w") as f:
                         f.write(txt)
             else:
-                rec["status"] = "nav_error"
+                rec["status"] = "blocked" if err == "blocked" else "nav_error"
             rec["seconds"] = round(time.time() - t0, 1)
             results.append(rec)
             print(f"  [{i+1}/{len(samp)}] {rec['status']:<10} {rec['n_words']:>5}w  "

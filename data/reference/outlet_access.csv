@@ -1,0 +1,257 @@
+domain,mbfc_bin,articles,gate_type,access,retrieval_tier
+breitbart.com,R,8882,open,yes (tier1),tier1
+foxnews.com,R,8540,open,yes (tier1),tier1
+nypost.com,RC,7305,metered,yes (tier1/login),tier1
+nytimes.com,LC,5597,flagship,yes (institutional/personal login),tier2
+theblaze.com,R,5018,open,yes (tier1),tier1
+thegatewaypundit.com,R,4214,open,yes (tier1),tier1
+newsmax.com,R,4171,open,yes (tier1),tier1
+thehill.com,LB,4063,open,yes (tier1),tier1
+apnews.com,LC,4029,open,yes (tier1),tier1
+dailywire.com,R,3839,subscription,yes (personal sub -- CANCEL at project end),tier2
+cbsnews.com,LC,3626,open,yes (tier1),tier1
+nbcnews.com,LC,3579,open,yes (tier1),tier1
+cnn.com,L,3279,open,yes (tier1),tier1
+dailycaller.com,R,2980,open,yes (tier1),tier1
+huffpost.com,L,2970,open,yes (tier1),tier1
+washingtonpost.com,LC,2818,flagship,yes (institutional/personal login),tier2
+lifenews.com,R,2758,open,yes (tier1),tier1
+advocate.com,L,2556,open,yes (tier1),tier1
+bloomberg.com,LC,2385,flagship,yes (institutional/personal login),tier2
+washingtonexaminer.com,R,2307,open,yes (tier1),tier1
+liveaction.org,R,2224,open,yes (tier1),tier1
+rawstory.com,L,2195,open,yes (tier1),tier1
+washingtontimes.com,RC,2076,open,yes (tier1),tier1
+abcnews.go.com,LC,2053,open,yes (tier1),tier1
+westernjournal.com,R,1986,open,yes (tier1),tier1
+theepochtimes.com,R,1935,subscription,yes (personal sub -- CANCEL at project end),tier2
+reuters.com,LB,1883,open,yes (tier1),tier1
+thedailybeast.com,L,1877,metered,yes (tier1/login),tier1
+democracynow.org,L,1872,open,yes (tier1),tier1
+pbs.org,LC,1832,open,yes (tier1),tier1
+yahoo.com,LC,1816,open,yes (tier1),tier1
+newsweek.com,RC,1811,open,yes (tier1),tier1
+dailysignal.com,R,1672,open,yes (tier1),tier1
+npr.org,LC,1564,open,yes (tier1),tier1
+axios.com,LC,1546,open,yes (tier1),tier1
+usatoday.com,LC,1467,metered,yes (tier1/login),tier1
+latimes.com,LC,1415,subscription,no (needs subscription/library),tier2
+msnbc.com,L,1402,botwall,yes (tier2 render),tier2
+thefederalist.com,R,1269,open,yes (tier1),tier1
+justthenews.com,R,1238,open,yes (tier1),tier1
+truthout.org,L,1236,open,yes (tier1),tier1
+wsj.com,RC,1223,flagship,yes (institutional/personal login),tier2
+politico.com,LC,1211,open,yes (tier1),tier1
+townhall.com,R,1200,open,yes (tier1),tier1
+notthebee.com,R,1198,open,yes (tier1),tier1
+alternet.org,L,1161,open,yes (tier1),tier1
+ijr.com,R,1126,open,yes (tier1),tier1
+thenationalpulse.com,R,1097,open,yes (tier1),tier1
+nationalreview.com,R,1005,subscription,no (needs subscription/library),tier2
+redstate.com,R,988,open,yes (tier1),tier1
+newsnationnow.com,LB,968,open,yes (tier1),tier1
+lifesitenews.com,R,965,open,yes (tier1),tier1
+forbes.com,RC,907,open,yes (tier1),tier1
+chicagotribune.com,RC,886,subscription,no (needs subscription/library),tier2
+abc7.com,LB,876,open,yes (tier1),tier1
+mediaite.com,L,859,open,yes (tier1),tier1
+dailykos.com,L,817,open,yes (tier1),tier1
+christianpost.com,R,815,open,yes (tier1),tier1
+newsbusters.org,R,800,open,yes (tier1),tier1
+rumble.com,R,798,open,yes (tier1),tier1
+rollingstone.com,L,789,metered,yes (tier1/login),tier1
+miamiherald.com,LC,774,subscription,no (needs subscription/library),tier2
+texastribune.org,LC,768,open,yes (tier1),tier1
+newrepublic.com,L,763,metered,yes (tier1/login),tier1
+trendingpoliticsnews.com,R,751,open,yes (tier1),tier1
+newsbreak.com,LC,728,open,yes (tier1),tier1
+time.com,LC,711,metered,yes (tier1/login),tier1
+bostonglobe.com,LC,694,subscription,no (needs subscription/library),tier2
+news.yahoo.com,LC,678,open,yes (tier1),tier1
+twitchy.com,R,671,open,yes (tier1),tier1
+wgntv.com,LB,632,open,yes (tier1),tier1
+motherjones.com,LC,626,open,yes (tier1),tier1
+katu.com,RC,618,open,yes (tier1),tier1
+foxbusiness.com,RC,612,open,yes (tier1),tier1
+wgme.com,RC,597,open,yes (tier1),tier1
+slate.com,L,594,metered,yes (tier1/login),tier1
+people.com,L,562,metered,yes (tier1/login),tier1
+them.us,L,548,open,yes (tier1),tier1
+louderwithcrowder.com,R,525,open,yes (tier1),tier1
+crooksandliars.com,L,523,open,yes (tier1),tier1
+abc7chicago.com,LB,509,open,yes (tier1),tier1
+valleycentral.com,LB,506,open,yes (tier1),tier1
+fox5sandiego.com,LB,504,open,yes (tier1),tier1
+nydailynews.com,LC,503,open,yes (tier1),tier1
+weartv.com,RC,500,open,yes (tier1),tier1
+nbclosangeles.com,LC,481,open,yes (tier1),tier1
+aol.com,LC,480,open,yes (tier1),tier1
+bostonherald.com,RC,480,open,yes (tier1),tier1
+theatlantic.com,LC,479,subscription,no (needs subscription/library),tier2
+komonews.com,RC,474,open,yes (tier1),tier1
+foxla.com,LB,471,open,yes (tier1),tier1
+lawenforcementtoday.com,R,465,open,yes (tier1),tier1
+businessinsider.com,LC,452,metered,yes (tier1/login),tier1
+wmur.com,LB,447,open,yes (tier1),tier1
+ktla.com,LB,432,open,yes (tier1),tier1
+wcvb.com,LB,423,open,yes (tier1),tier1
+gellerreport.com,R,421,open,yes (tier1),tier1
+variety.com,LC,421,metered,yes (tier1/login),tier1
+nbcchicago.com,LC,417,open,yes (tier1),tier1
+chicago.suntimes.com,LC,410,open,yes (tier1),tier1
+upi.com,LB,397,open,yes (tier1),tier1
+dallasnews.com,RC,386,subscription,no (needs subscription/library),tier2
+nbcwashington.com,LC,381,open,yes (tier1),tier1
+reason.com,RC,374,open,yes (tier1),tier1
+nbcmontana.com,RC,367,open,yes (tier1),tier1
+wlos.com,RC,365,open,yes (tier1),tier1
+wfaa.com,LB,362,botwall,yes (tier2 render),tier2
+outkick.com,RC,357,open,yes (tier1),tier1
+jezebel.com,L,350,open,yes (tier1),tier1
+gothamist.com,LC,348,open,yes (tier1),tier1
+mlive.com,LB,344,open,yes (tier1),tier1
+humanevents.com,R,343,open,yes (tier1),tier1
+inquirer.com,LC,342,subscription,no (needs subscription/library),tier2
+wfla.com,LB,340,open,yes (tier1),tier1
+ktvu.com,LB,338,open,yes (tier1),tier1
+startribune.com,LC,336,subscription,no (needs subscription/library),tier2
+azcentral.com,LC,332,open,yes (tier1),tier1
+commondreams.org,L,332,open,yes (tier1),tier1
+stripes.com,LB,320,open,yes (tier1),tier1
+abc6onyourside.com,RC,316,open,yes (tier1),tier1
+thenation.com,L,316,metered,yes (tier1/login),tier1
+news4jax.com,LB,315,open,yes (tier1),tier1
+king5.com,LB,313,botwall,yes (tier2 render),tier2
+hrw.org,LC,311,open,yes (tier1),tier1
+dailyboulder.com,L,311,open,yes (tier1),tier1
+abc3340.com,RC,311,open,yes (tier1),tier1
+abc7ny.com,LB,310,open,yes (tier1),tier1
+thenationaldesk.com,RC,309,open,yes (tier1),tier1
+salon.com,L,309,open,yes (tier1),tier1
+kptv.com,LB,307,open,yes (tier1),tier1
+ksat.com,LB,305,open,yes (tier1),tier1
+tmz.com,LC,305,open,yes (tier1),tier1
+hollywoodreporter.com,LC,305,open,yes (tier1),tier1
+msmagazine.com,L,301,open,yes (tier1),tier1
+cnbc.com,LC,299,open,yes (tier1),tier1
+kdvr.com,LB,299,open,yes (tier1),tier1
+kcra.com,LB,297,open,yes (tier1),tier1
+mynews4.com,RC,296,open,yes (tier1),tier1
+vanityfair.com,L,294,metered,yes (tier1/login),tier1
+mediamatters.org,L,294,open,yes (tier1),tier1
+deadline.com,LC,294,open,yes (tier1),tier1
+fox4news.com,LB,293,open,yes (tier1),tier1
+seattletimes.com,LC,292,subscription,no (needs subscription/library),tier2
+ohiocapitaljournal.com,L,289,open,yes (tier1),tier1
+kcrg.com,LB,284,open,yes (tier1),tier1
+kold.com,LB,283,open,yes (tier1),tier1
+freebeacon.com,R,281,open,yes (tier1),tier1
+wnd.com,R,281,open,yes (tier1),tier1
+foxbaltimore.com,RC,281,open,yes (tier1),tier1
+ajc.com,LC,280,open,yes (tier1),tier1
+wsbt.com,RC,280,open,yes (tier1),tier1
+khou.com,LB,279,botwall,yes (tier2 render),tier2
+newyorker.com,L,276,subscription,no (needs subscription/library),tier2
+out.com,L,275,open,yes (tier1),tier1
+13wham.com,RC,273,open,yes (tier1),tier1
+wjla.com,RC,273,open,yes (tier1),tier1
+abc15.com,LB,269,open,yes (tier1),tier1
+kgw.com,LB,269,botwall,yes (tier2 render),tier2
+click2houston.com,LB,269,open,yes (tier1),tier1
+kxan.com,LB,269,open,yes (tier1),tier1
+cbs6albany.com,RC,268,open,yes (tier1),tier1
+newschannel9.com,RC,266,open,yes (tier1),tier1
+13abc.com,LB,265,open,yes (tier1),tier1
+wkrn.com,LB,261,open,yes (tier1),tier1
+kfoxtv.com,RC,261,open,yes (tier1),tier1
+fox26houston.com,LB,261,open,yes (tier1),tier1
+thepatriotjournal.com,R,259,open,yes (tier1),tier1
+nbcboston.com,LC,258,open,yes (tier1),tier1
+boston25news.com,LB,257,open,yes (tier1),tier1
+desmoinesregister.com,LB,254,open,yes (tier1),tier1
+nbcphiladelphia.com,LC,253,open,yes (tier1),tier1
+news4sanantonio.com,RC,252,open,yes (tier1),tier1
+pjmedia.com,R,251,open,yes (tier1),tier1
+nbcdfw.com,LC,251,open,yes (tier1),tier1
+woodtv.com,LB,250,open,yes (tier1),tier1
+detroitnews.com,RC,250,open,yes (tier1),tier1
+kens5.com,LB,248,botwall,yes (tier2 render),tier2
+oregonlive.com,LB,247,open,yes (tier1),tier1
+wkyc.com,LB,247,botwall,yes (tier2 render),tier2
+19thnews.org,L,246,open,yes (tier1),tier1
+koin.com,LB,246,open,yes (tier1),tier1
+denverpost.com,LC,245,subscription,no (needs subscription/library),tier2
+kcci.com,LB,244,open,yes (tier1),tier1
+theintercept.com,L,241,open,yes (tier1),tier1
+al.com,RC,240,open,yes (tier1),tier1
+fox5vegas.com,LB,240,open,yes (tier1),tier1
+krqe.com,LB,240,open,yes (tier1),tier1
+clickondetroit.com,LB,240,open,yes (tier1),tier1
+ktvb.com,LB,239,open,yes (tier1),tier1
+wkbn.com,LB,237,open,yes (tier1),tier1
+kmph.com,RC,236,open,yes (tier1),tier1
+vox.com,L,236,open,yes (tier1),tier1
+kare11.com,LB,235,open,yes (tier1),tier1
+katv.com,RC,232,open,yes (tier1),tier1
+ncronline.org,LC,231,open,yes (tier1),tier1
+10tv.com,LB,230,open,yes (tier1),tier1
+news3lv.com,RC,228,open,yes (tier1),tier1
+wave3.com,LB,226,open,yes (tier1),tier1
+azfamily.com,LB,225,open,yes (tier1),tier1
+nbcnewyork.com,LC,223,open,yes (tier1),tier1
+wgrz.com,LB,222,botwall,yes (tier2 render),tier2
+wset.com,RC,220,open,yes (tier1),tier1
+fox32chicago.com,LB,219,open,yes (tier1),tier1
+ktul.com,RC,217,open,yes (tier1),tier1
+buzzfeed.com,LC,216,open,yes (tier1),tier1
+thepoliticalinsider.com,R,216,open,yes (tier1),tier1
+fox13news.com,LB,215,open,yes (tier1),tier1
+wsws.org,L,215,open,yes (tier1),tier1
+wavy.com,LB,214,open,yes (tier1),tier1
+wcax.com,LB,213,open,yes (tier1),tier1
+today.com,LC,212,open,yes (tier1),tier1
+nbcbayarea.com,LC,212,open,yes (tier1),tier1
+americanmilitarynews.com,RC,212,open,yes (tier1),tier1
+wsvn.com,LC,211,open,yes (tier1),tier1
+thebulwark.com,RC,209,open,yes (tier1),tier1
+theguardian.com,LC,209,open,yes (tier1),tier1
+abc13.com,LC,208,open,yes (tier1),tier1
+wivb.com,LB,208,open,yes (tier1),tier1
+ncregister.com,R,207,open,yes (tier1),tier1
+krem.com,LB,206,open,yes (tier1),tier1
+kctv5.com,LB,206,open,yes (tier1),tier1
+washingtonblade.com,LC,206,open,yes (tier1),tier1
+wdrb.com,LB,205,open,yes (tier1),tier1
+queerty.com,L,205,open,yes (tier1),tier1
+americamagazine.org,LC,204,open,yes (tier1),tier1
+tampabay.com,LC,203,open,yes (tier1),tier1
+wndu.com,LB,202,open,yes (tier1),tier1
+kark.com,LB,202,open,yes (tier1),tier1
+pennlive.com,LC,201,open,yes (tier1),tier1
+wishtv.com,LC,201,open,yes (tier1),tier1
+fox17.com,RC,200,open,yes (tier1),tier1
+dcenquirer.com,R,200,open,yes (tier1),tier1
+ew.com,LC,200,open,yes (tier1),tier1
+newscentermaine.com,LC,199,botwall,yes (tier2 render),tier2
+wired.com,LC,186,metered,yes (tier1/login),tier1
+wbir.com,LB,174,botwall,yes (tier2 render),tier2
+12news.com,LB,172,botwall,yes (tier2 render),tier2
+kvue.com,LB,170,botwall,yes (tier2 render),tier2
+sacbee.com,LC,132,subscription,no (needs subscription/library),tier2
+charlotteobserver.com,LC,128,subscription,no (needs subscription/library),tier2
+11alive.com,LB,128,botwall,yes (tier2 render),tier2
+wcnc.com,LB,123,botwall,yes (tier2 render),tier2
+wusa9.com,LB,118,botwall,yes (tier2 render),tier2
+nymag.com,L,117,metered,yes (tier1/login),tier1
+baltimoresun.com,L,110,subscription,no (needs subscription/library),tier2
+13newsnow.com,LB,108,botwall,yes (tier2 render),tier2
+foreignpolicy.com,LB,100,subscription,no (needs subscription/library),tier2
+houstonchronicle.com,LC,84,subscription,no (needs subscription/library),tier2
+usnews.com,LC,78,metered,yes (tier1/login),tier1
+5newsonline.com,LB,52,botwall,yes (tier2 render),tier2
+telegraph.co.uk,R,33,subscription,no (needs subscription/library),tier2
+mercurynews.com,LC,32,subscription,no (needs subscription/library),tier2
+thedispatch.com,RC,21,subscription,no (needs subscription/library),tier2
+foreignaffairs.com,LB,18,subscription,no (needs subscription/library),tier2
+barrons.com,RC,7,subscription,no (needs subscription/library),tier2
+economist.com,LB,1,subscription,no (needs subscription/library),tier2

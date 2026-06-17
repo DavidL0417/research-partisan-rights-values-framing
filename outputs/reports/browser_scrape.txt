@@ -1,20 +1,15 @@
-BROWSER SCRAPE (Tier 2, patchright headed)  |  n=54  profile_has_cookies=False
+BROWSER SCRAPE (Tier 2, patchright headed)  |  n=32  profile_has_cookies=True
 min_words(ok)=200
 
 == YIELD BY DOMAIN ==
-  11alive.com               6/6  ok  median   802w
-  12news.com                6/6  ok  median   482w
-  5newsonline.com           6/6  ok  median   641w
-  bloomberg.com             1/6  ok  median   276w  [FLAGSHIP]
-  king5.com                 6/6  ok  median   805w
-  newscentermaine.com       5/6  ok  median   609w
-  nytimes.com               1/6  ok  median   373w  [FLAGSHIP]
-  washingtonpost.com        3/6  ok  median   866w  [FLAGSHIP]
-  wsj.com                   0/6  ok  median     0w  [FLAGSHIP]
+  bloomberg.com             2/8  ok  median  1318w  [FLAGSHIP]
+  nytimes.com               0/8  ok  median     0w  [FLAGSHIP]
+  washingtonpost.com        2/8  ok  median  1080w  [FLAGSHIP]
+  wsj.com                   8/8  ok  median   948w  [FLAGSHIP]
 
-  OVERALL: 34/54 ok (63%)  median 6.1s/url
+  OVERALL: 12/32 ok (38%)  median 6.3s/url
 
 == STATUS COUNTS ==
-  ok          : 34
-  thin        : 15
-  no_extract  : 5
+  thin        : 12
+  ok          : 12
+  blocked     : 8
