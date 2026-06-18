@@ -148,7 +148,7 @@ def warm_up(pg, domains, log, solve_wait=0):
         try:
             pg.goto(f"https://www.{d}/", wait_until="domcontentloaded", timeout=NAV_TIMEOUT)
             pg.wait_for_timeout(WARMUP_MS)
-            if solve_wait and looks_blocked(pg.content()):
+            if solve_wait and d in FLAGSHIPS and looks_blocked(pg.content()):
                 pg.bring_to_front()
                 log(f"  warm-up {d:<22} BLOCKED -- SOLVE IT IN THE WINDOW "
                     f"(polling up to {solve_wait}s)...")
@@ -162,8 +162,14 @@ def warm_up(pg, domains, log, solve_wait=0):
             log(f"  warm-up {d:<22} {type(e).__name__}")
 
 
-def render(pg, url):
-    """Navigate, let JS + bot-sensor settle; retry with longer waits if challenged."""
+def render(pg, url, solve_wait=0):
+    """Navigate, let JS + bot-sensor settle; retry with longer waits if challenged.
+
+    If the article is still blocked after the retries AND solve_wait>0 (used for
+    flagship/DataDome domains, i.e. NYT), bring the window forward and poll while a human
+    solves the CAPTCHA on the *article* page -- the resulting clearance cookie then covers
+    the rest of that domain's articles until it expires. This is what lets a long NYT run
+    re-prompt for a fresh solve every time DataDome's clearance lapses."""
     html, last = None, None
     for wait in RETRY_WAITS:
         try:
@@ -185,6 +191,21 @@ def render(pg, url):
         if not looks_blocked(html):
             return html, None
         last = "blocked"
+    if last == "blocked" and solve_wait:       # interactive re-solve (NYT DataDome)
+        try:
+            pg.bring_to_front()
+        except Exception:
+            pass
+        print(f">>> CAPTCHA on {url[:70]} -- SOLVE IT IN THE WINDOW "
+              f"(polling up to {solve_wait}s)...", flush=True)
+        for _ in range(max(1, solve_wait // 5)):
+            pg.wait_for_timeout(5000)
+            try:
+                html = pg.content()
+            except Exception:
+                continue
+            if not looks_blocked(html):
+                return html, None
     return (None if last == "blocked" else html), last
 
 

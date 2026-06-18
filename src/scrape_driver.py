@@ -21,10 +21,12 @@ Outputs:
   outputs/reports/scrape_retention.txt  -- retention by bin / tier / domain
 
 Usage:
-  python3 src/scrape_driver.py --sample-per-bin 200 --solve-wait 90   # balanced retention pilot
-  python3 src/scrape_driver.py --limit 5000 --no-tier2                # fast Tier-1-only check
-  python3 src/scrape_driver.py --domains nytimes.com --solve-wait 90  # NYT subset (run on a Mac)
-  python3 src/scrape_driver.py                                        # full run (long; resumable)
+  python3 src/scrape_driver.py --sample-per-bin 200 --solve-wait 90    # balanced retention pilot
+  python3 src/scrape_driver.py --limit 5000 --no-tier2                 # fast Tier-1-only check
+  # FRONTLOAD NYT (babysit the DataDome solves; re-prompts each time clearance expires):
+  python3 src/scrape_driver.py --domains nytimes.com --solve-wait 120
+  # ...then the rest, fully unattended (NYT already in the ledger; skip it here too):
+  python3 src/scrape_driver.py --exclude-domains nytimes.com
 """
 import argparse
 import os
@@ -50,6 +52,9 @@ def load_frame(args):
     if args.domains:
         doms = {d.strip() for d in args.domains.split(",") if d.strip()}
         df = df[df["source.domain"].isin(doms)]
+    if args.exclude_domains:
+        ex = {d.strip() for d in args.exclude_domains.split(",") if d.strip()}
+        df = df[~df["source.domain"].isin(ex)]
     if args.sample_per_bin:
         parts = [g.sample(min(args.sample_per_bin, len(g)), random_state=42)
                  for _, g in df.groupby("mbfc_bin")]
@@ -134,7 +139,8 @@ def run_tier2(frame, ledger, solve_wait, limit, log):
         t2.warm_up(pg, doms, log, solve_wait=solve_wait)
         for i, row in enumerate(cand, 1):
             pg = t2.fresh_page(ctx)
-            html, err = t2.render(pg, row["link"])
+            sw = solve_wait if row["source.domain"] in t2.FLAGSHIPS else 0
+            html, err = t2.render(pg, row["link"], solve_wait=sw)
             rec = dict(uuid=row["uuid"], domain=row["source.domain"],
                        mbfc_bin=row["mbfc_bin"], tier="2", status="", n_words="0")
             if html:
@@ -203,6 +209,9 @@ def main():
     ap.add_argument("--sample-per-bin", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--domains", default="")
+    ap.add_argument("--exclude-domains", default="",
+                    help="domains to skip entirely (e.g. nytimes.com for the unattended main "
+                         "run; do NYT in its own --domains nytimes.com session)")
     ap.add_argument("--tier1-workers", type=int, default=12)
     ap.add_argument("--no-tier2", action="store_true", help="Tier-1 only (fast)")
     ap.add_argument("--tier2-limit", type=int, default=0, help="cap Tier-2 attempts")
