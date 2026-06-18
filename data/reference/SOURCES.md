@@ -29,3 +29,18 @@ derivatives. *Before any publication, confirm MBFC's terms for the final referen
 For each domain: **Idiap wins** (dual-axis, correct majors); fall back to `edit_ecn` only when Idiap
 lacks the domain. The QC report records counts per source and how many previously-unbinned domains
 the Idiap source recovers.
+
+---
+
+# Values dictionary (PVD)
+
+## `ponizovskiy_2020_pvd_refined.dic` — PVD refined dictionary (values track)
+- **Source:** Ponizovskiy, Ardag, Grigoryan, Boyd, Dobewall, Holtz (2020), *Development and Validation of the
+  Personal Values Dictionary*, authors' OSF https://osf.io/vt8nf/ → `/Dictionaries/Refined_dictionary.txt`.
+  Paper: *Eur. J. Personality*, doi 10.1002/per.2294.
+- **Retrieved:** 2026-06-18, verbatim (LIWC `.dic` format).
+- **Shape:** **1,068 word entries → 10 Schwartz value categories** (`1 SE`…`10 PO`), 0 multi-category words.
+- **Why this file:** the **authoritative original**. The `github.com/lastonehome/virtus` CSV was verified
+  **byte-identical** to it (same 1,068-word set + value assignments, 0 diffs) — but we use the original, not the
+  third-party repackaging. Consumed by the values track (`pvd_score.py`, not yet written).
+- **License:** authors' open OSF materials, research use. Confirm terms before publication.

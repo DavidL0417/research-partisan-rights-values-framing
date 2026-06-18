@@ -55,8 +55,12 @@ ideologically different U.S. news outlets frame the same policy controversies th
 - **Compute decided (2026-06-17): ALL-LOCAL — GCloud/Quest dropped for scraping.** Parallel Tier-2 makes
   the full run ~half a day on the M4 Pro; a residential IP also clears bot walls a datacenter IP trips.
   See `progress/6.17 - Decision — All-Local Scraping (drop GCloud).md`.
-- **Active / next:** run the full scrape on a new branch — 3 steps: `scrape_driver.py --no-tier2` (Tier-1)
-  → `scrape_browser_async.py` (Tier-2 swarm) → `scrape_driver.py --domains nytimes.com --solve-wait 120`
-  (NYT babysit). Then the unstarted measurement half (Stage-2 issue-confirm, PVD, rights, affected parties,
-  validation, aggregation). Stage-2 issue-confirm is data-independent and buildable in parallel now.
-- **Open with Nisbet:** Friday kickoff Zoom, 9am–12pm CT — confirm a time.
+- **Tier-1 COMPLETE (2026-06-18):** full-corpus `curl_cffi`+Trafilatura sweep, **188,381/253,888 retrieved
+  (74.2%)**. This is the PRE-Tier-2 picture — bin gaps (LB 50.3%, pole 3.9pt) close after the browser tier
+  (pilot: +Tier-2 → 92%, 1.0pt). Tier-2 residual = 65,507 URLs. iCloud: 20GB NewsWhip + `data/processed`
+  excluded via `.nosync`+symlink (project lives on the iCloud-synced Desktop).
+- **Active / next:** Tier-2 swarm (`scrape_browser_async.py`, **tonight** — headed browser, ties up the
+  machine) → NYT babysit (`scrape_driver.py --domains nytimes.com --solve-wait 120`). Then the unstarted
+  measurement half (Stage-2 issue-confirm, PVD, rights, affected parties, validation, aggregation) —
+  buildable now on the 188K retrieved texts.
+- **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).

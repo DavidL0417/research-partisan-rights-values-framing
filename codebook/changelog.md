@@ -5,6 +5,23 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## affected-party taxonomy collapse · validation sizing · model lock — 2026-06-18
+
+- **Affected-party label space collapsed to 6 single-label categories** (mirrors rights → 4 families):
+  **Individual** + 5 HURIDOCS Micro-thesaurus 23 group buckets (affiliation-based, status-based,
+  characteristics-not-tolerated, vulnerable-situations, protest-context). The ~20 specific descriptors (women,
+  immigrants, LGBTQ, prisoners, demonstrators, …) become in-codebook **examples**, not labels. *Reason:* keeping
+  all ~20 would inflate hand-validation like keeping 30+ CIRIGHTS subrights would. Detailed taxonomy (from the
+  Mar-20 Notion methodology note) ported into `6.14 - SURG Methodology.md`.
+- **Gold-set sizing = statistical validity, not a round number** — stratify for per-class power (p<0.05 on the
+  rarest family/bucket); Mar-6's ~200-gold + ~150-working are a ballpark to confirm, not a target.
+- **Classifier model locked:** `gpt-5-nano` default → `gpt-5-mini` only on validation failure → **never frontier**;
+  pin the exact dated snapshot. (Fixed the stale "frontier LLM" wording in the methodology.)
+- **PVD dictionary** sourced from the authoritative original (canonical Ponizovskiy 2020 refined,
+  `data/reference/ponizovskiy_2020_pvd_refined.dic`); `virtus` verified byte-identical — see memory.
+
+---
+
 ## issue keyword screen (Stage 1) — v1 · 2026-06-16 + corpus build (steps 1–4)
 
 **Stage-1 recall keyword instrument locked (v1)** in `src/issue_probe.py` and the
