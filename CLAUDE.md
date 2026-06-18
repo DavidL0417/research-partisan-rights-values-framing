@@ -70,4 +70,9 @@ ideologically different U.S. news outlets frame the same policy controversies th
   L/LC lead universalism & benevolence; right R/RC lead security & tradition) → values arm banked.
   Idempotent — re-run as-is after Tier-2. Remaining nice-to-haves: lemmatization sensitivity check;
   re-run post-Tier-2. The other measurement arms (rights, affected parties) are still unstarted (LLM tracks).
+- **PVD word-level diagnostic (2026-06-18):** `src/pvd_word_skew.py` — per-WORD left/right lean (left={L,LC},
+  right={R,RC}) for all 1,068 dictionary words: log2 rate-ratio + Monroe et al. "Fightin' Words" log-odds z.
+  → `outputs/tables/pvd_word_skew.csv` (+ `outputs/figures/pvd_word_skew.json` for the viz). Confirms the
+  gate is driven by specific words (e.g. UN: *rights*/*equality* strongly left; SE: *crisis*/*secure* right;
+  TR: *catholic*/*christ* right), while aggregate per-value lean is modest (signal lives in the words).
 - **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).
