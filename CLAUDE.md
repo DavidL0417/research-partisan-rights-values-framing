@@ -45,7 +45,16 @@ ideologically different U.S. news outlets frame the same policy controversies th
   Erik wants metadata-level filtering *before* scraping. No new text-scraper code arrived — Erik's
   "FW: python scraper" is the same ~2-yr-old `TextScraper.ipynb` already in the repo (Fatima only had
   Ayse's NewsWhip + image code, not text).
-- **Open items with Nisbet:** (1) Friday kickoff Zoom, 9am–12pm CT — confirm a time; (2) Quest (NU HPC)
-  account offered for scraping if volume warrants.
-- **Active:** pivot from Track-A foundation work to data ingestion — inventory the Drive folders
-  (formats, columns, date coverage, outlet mix) to drive the filtering strategy.
+- **Corpus built:** 9.4M NewsWhip articles → MBFC-binned, issue- + engagement-filtered → **253,888
+  scrape-ready URLs** (immigration / reproductive / LGBTQ, 2023–2025, 5 bins). See `src/build_corpus.py`.
+- **Scraper built, validated, parallelized:** Tier-1 (`curl_cffi`+Trafilatura, ~81%) + Tier-2
+  (logged-in headed `patchright`) + unified resumable driver; 92% pilot retention, pole gap 1.0 pt.
+  **Tier-2 now async domain-sharded** (`src/scrape_browser_async.py`, smoke-test validated 2026-06-17).
+- **Compute decided (2026-06-17): ALL-LOCAL — GCloud/Quest dropped for scraping.** Parallel Tier-2 makes
+  the full run ~half a day on the M4 Pro; a residential IP also clears bot walls a datacenter IP trips.
+  See `progress/6.17 - Decision — All-Local Scraping (drop GCloud).md`.
+- **Active / next:** run the full scrape on a new branch — 3 steps: `scrape_driver.py --no-tier2` (Tier-1)
+  → `scrape_browser_async.py` (Tier-2 swarm) → `scrape_driver.py --domains nytimes.com --solve-wait 120`
+  (NYT babysit). Then the unstarted measurement half (Stage-2 issue-confirm, PVD, rights, affected parties,
+  validation, aggregation). Stage-2 issue-confirm is data-independent and buildable in parallel now.
+- **Open with Nisbet:** Friday kickoff Zoom, 9am–12pm CT — confirm a time.
