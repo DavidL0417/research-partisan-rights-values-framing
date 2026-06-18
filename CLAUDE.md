@@ -63,9 +63,11 @@ ideologically different U.S. news outlets frame the same policy controversies th
   machine) → NYT babysit (`scrape_driver.py --domains nytimes.com --solve-wait 120`). Then the unstarted
   measurement half (Stage-2 issue-confirm, PVD, rights, affected parties, validation, aggregation) —
   buildable now on the 188K retrieved texts.
-- **PVD values track teed up FIRST** (no-LLM, deterministic, completable now): build `src/pvd_score.py` per
-  **[6.18 - PVD Values Track Build Brief.md](<6.18 - PVD Values Track Build Brief.md>)** — a self-contained
-  handoff with the locked decisions, dictionary format, build steps, and the known-groups decision gate.
-  Dictionary already staged + verified (`data/reference/ponizovskiy_2020_pvd_refined.dic`; memory
-  `pvd-dictionary-source`).
+- **PVD values track DONE + VALIDATED (2026-06-18):** `src/pvd_score.py` built per
+  **[6.18 - PVD Values Track Build Brief.md](<6.18 - PVD Values Track Build Brief.md>)** (all 5 locked
+  decisions). Scored all 188,391 Tier-1 articles (~55s, deterministic, no LLM) → `data/processed/
+  pvd_scores.csv` + `outputs/reports/pvd_scores.txt`. **Known-groups decision gate PASSES 4/4** (left
+  L/LC lead universalism & benevolence; right R/RC lead security & tradition) → values arm banked.
+  Idempotent — re-run as-is after Tier-2. Remaining nice-to-haves: lemmatization sensitivity check;
+  re-run post-Tier-2. The other measurement arms (rights, affected parties) are still unstarted (LLM tracks).
 - **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).
