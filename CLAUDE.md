@@ -83,4 +83,8 @@ ideologically different U.S. news outlets frame the same policy controversies th
   for provenance — `build_fig_overall.py` / `build_fig_immigration.py` / `build_fig_reproductive.py` /
   `build_fig_lgbtq.py` — each a thin wrapper over the shared template (so figures can't drift). Regenerate
   after Tier-2: re-run `pvd_word_skew.py`, then the four `build_fig_*.py`.
+- **PVD cross-issue rotation figure (2026-06-18):** `src/build_fig_rotation.py` → `results/pvd_word_lean_rotation.html`
+  — connected-dot plot of how 22 curated words' left/right lean *rotates* across the 3 issues (fixed markers
+  vs. sign-flippers vs. religion-right-on-abortion). Numbers derived live from the per-issue CSVs with a
+  ≥40-per-side-per-issue reliability gate (dropped words reported in-figure). Self-contained, own generator.
 - **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).
