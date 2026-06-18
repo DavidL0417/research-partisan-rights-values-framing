@@ -63,4 +63,9 @@ ideologically different U.S. news outlets frame the same policy controversies th
   machine) → NYT babysit (`scrape_driver.py --domains nytimes.com --solve-wait 120`). Then the unstarted
   measurement half (Stage-2 issue-confirm, PVD, rights, affected parties, validation, aggregation) —
   buildable now on the 188K retrieved texts.
+- **PVD values track teed up FIRST** (no-LLM, deterministic, completable now): build `src/pvd_score.py` per
+  **[6.18 - PVD Values Track Build Brief.md](<6.18 - PVD Values Track Build Brief.md>)** — a self-contained
+  handoff with the locked decisions, dictionary format, build steps, and the known-groups decision gate.
+  Dictionary already staged + verified (`data/reference/ponizovskiy_2020_pvd_refined.dic`; memory
+  `pvd-dictionary-source`).
 - **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).
