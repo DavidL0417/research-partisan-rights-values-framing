@@ -77,7 +77,10 @@ ideologically different U.S. news outlets frame the same policy controversies th
   specific words (e.g. UN: *rights*/*equality* strongly left; SE: *crisis*/*secure* right; TR: *catholic*/
   *christ* right) while aggregate per-value lean is modest. Per-issue divergence is sharp: *crisis* extreme-right
   in immigration, *catholic* in reproductive, *parents* ("parents' rights") in LGBTQ.
-- **PVD beeswarm figures (2026-06-18):** `src/build_word_skew_html.py` renders each scope as a self-contained,
-  openable page → `results/pvd_word_partisan_lean[_<scope>].html` (faceted beeswarm + value overview; own
-  light/dark theme, no server). Regenerate after Tier-2: re-run `pvd_word_skew.py` then this builder.
+- **PVD beeswarm figures (2026-06-18):** `src/build_word_skew_html.py` (shared template + `build(scope)`)
+  renders each scope as a self-contained, openable page → `results/pvd_word_partisan_lean[_<scope>].html`
+  (faceted beeswarm + value overview; own light/dark theme, no server). One **named entry script per figure**
+  for provenance — `build_fig_overall.py` / `build_fig_immigration.py` / `build_fig_reproductive.py` /
+  `build_fig_lgbtq.py` — each a thin wrapper over the shared template (so figures can't drift). Regenerate
+  after Tier-2: re-run `pvd_word_skew.py`, then the four `build_fig_*.py`.
 - **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).
