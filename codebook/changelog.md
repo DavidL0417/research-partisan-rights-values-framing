@@ -5,6 +5,27 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## PVD values scorer built + known-groups gate PASSED — 2026-06-18
+
+- **`src/pvd_score.py` written** — the values arm of the pipeline. Pure deterministic dictionary count
+  (no LLM/API) over the 10 Schwartz values using `ponizovskiy_2020_pvd_refined.dic` (1,068 words,
+  0 wildcards). Implements the 5 locked decisions from `6.18 - PVD Values Track Build Brief.md`:
+  whole-article scoring, APS (secondary) + RES (primary, mean-centered/ipsatized), exact word-form
+  matching (no stemming).
+- **Tokenization PINNED:** lowercase → maximal `[a-z]+` runs (apostrophes/hyphens are token boundaries).
+  *Reason:* every dictionary word is pure lowercase a-z (verified: 0 hyphens/apostrophes/digits), so this
+  costs zero dictionary recall while being fully deterministic. This is the headline tokenizer; lemmatization
+  remains a sensitivity check only (not yet run).
+- **Scored full Tier-1 corpus:** 188,391 articles in ~55s → `data/processed/pvd_scores.csv`
+  (uuid + mbfc_bin/issue/date/outlet + aps_*/res_* per `config.SCHEMA_VALUE_SCORES`). Idempotent full
+  re-scan; re-run as-is after Tier-2. Only 26 articles (0.01%) had zero value-words; 0 had W==0.
+- **🟢 KNOWN-GROUPS DECISION GATE: 4/4 PASS → values arm VALIDATED.** Mean RES by MBFC bin matches theory:
+  left (L/LC) lead universalism & benevolence; right (R/RC) lead security & tradition. Report at
+  `outputs/reports/pvd_scores.txt`. *Evidence:* L/LC universalism RES ≈0.0033–0.0037 vs R/RC ≈0.0028–0.0030;
+  R/RC security ≈0.0013–0.0018 vs L/LC ≈0.0004–0.0009.
+
+---
+
 ## affected-party taxonomy collapse · validation sizing · model lock — 2026-06-18
 
 - **Affected-party label space collapsed to 6 single-label categories** (mirrors rights → 4 families):
