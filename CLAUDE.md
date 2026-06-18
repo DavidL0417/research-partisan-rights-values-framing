@@ -84,7 +84,12 @@ ideologically different U.S. news outlets frame the same policy controversies th
   `build_fig_lgbtq.py` — each a thin wrapper over the shared template (so figures can't drift). Regenerate
   after Tier-2: re-run `pvd_word_skew.py`, then the four `build_fig_*.py`.
 - **PVD cross-issue rotation figure (2026-06-18):** `src/build_fig_rotation.py` → `results/pvd_word_lean_rotation.html`
-  — connected-dot plot of how 22 curated words' left/right lean *rotates* across the 3 issues (fixed markers
-  vs. sign-flippers vs. religion-right-on-abortion). Numbers derived live from the per-issue CSVs with a
-  ≥40-per-side-per-issue reliability gate (dropped words reported in-figure). Self-contained, own generator.
+  — connected-dot plot of how 11 curated words' lean *rotates* across the 3 issues. Encoding tuned for clarity:
+  **colour = left/right** (a row that changes colour flips sides), **shape = issue** (●▲■). Numbers derived
+  live from the per-issue CSVs with a ≥40-per-side-per-issue reliability gate (dropped words reported in-figure).
+- **⚠️ Salience ≠ endorsement (decision 2026-06-18):** PVD counts measure which values a text *foregrounds*,
+  NOT whether it endorses them (no stance / negation / quotation handling; e.g. left's top conformity word in
+  the repro corpus is *restrictions* = critiquing "abortion restrictions"). **Frame all claims as salience for
+  now**; build an **LLM stance audit** in the LLM phase. See **[6.18 - Findings & Next Steps.md](<6.18 - Findings & Next Steps.md>)**
+  (living findings + next-steps doc) and memory `llm-stance-audit-planned`.
 - **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).

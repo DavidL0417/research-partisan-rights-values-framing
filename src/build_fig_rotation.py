@@ -6,12 +6,19 @@ issue corpora: immigration vs. reproductive rights vs. LGBTQ. Some words are
 FIXED partisan markers (same lean everywhere); others SWITCH SIDES with the
 controversy. This is the per-issue "diff" of the beeswarms.
 
-Reproducible by construction: the word set + thematic grouping below are an
-explicit editorial choice, but every plotted value is DERIVED from the committed
-per-issue tables (outputs/tables/pvd_word_skew_<issue>.csv) at run time — nothing
-is frozen, so it regenerates honestly after Tier-2. Each word must clear a
-reliability gate (>= RELIABILITY_MIN occurrences on BOTH sides in EVERY issue);
-words that fail are dropped and reported in-figure (no silent truncation).
+Encoding (kept deliberately close to the beeswarm's one-thing-to-read clarity):
+  - x position = left/right lean (log2 rate-ratio).
+  - COLOUR = which side uses the word more (blue = left, red = right, grey = balanced).
+    A row whose markers change colour FLIPS sides by issue — the flip is the headline.
+  - SHAPE = which issue (circle = immigration, triangle = reproductive, square = LGBTQ).
+  - connecting line = how far the lean travels between issues.
+
+Reproducible by construction: the word set + grouping below are an explicit editorial
+choice, but every plotted value is DERIVED from the committed per-issue tables
+(outputs/tables/pvd_word_skew_<issue>.csv) at run time — nothing is frozen, so it
+regenerates honestly after Tier-2. Each word must clear a reliability gate (>=
+RELIABILITY_MIN occurrences on BOTH sides in EVERY issue); words that fail are dropped
+and reported in-figure (no silent truncation).
 
 Self-contained output (own light/dark theme, no server):
     results/pvd_word_lean_rotation.html
@@ -36,23 +43,22 @@ ISSUES = ["immigration", "reproductive_rights", "lgbtq"]   # axis order: imm, re
 RELIABILITY_MIN = 40   # min occurrences per side, per issue, for a word to be shown
 OUT_HTML = config.REPO_ROOT / "results" / "pvd_word_lean_rotation.html"
 
-# Curated + a few more (chosen by reviewing the spread ranking; see the build brief).
-# Only the word lists + grouping are editorial — all numbers come from the CSVs.
+# Curated for clarity: the few words that best carry the story (flippers ordered by
+# travel) + a handful of fixed markers for contrast. Only the word lists + grouping are
+# editorial; all numbers come from the CSVs.
 GROUPS = [
-    ("Fixed partisan markers — lean barely moves across issues",
-     ["rights", "care", "health", "free", "radical"]),
     ("Switch sides depending on the issue",
-     ["crisis", "parents", "mother", "father", "fairness", "democrats", "wages", "loyalty"]),
-    ("Religion & sanctity — right-coded mainly on abortion",
-     ["dignity", "prayer", "christ", "catholic", "church", "sacred", "worship", "humanity", "faith"]),
+     ["dignity", "catholic", "wages", "crisis", "parents", "fairness", "mother"]),
+    ("Fixed partisan markers — lean barely moves",
+     ["rights", "care", "radical", "free"]),
 ]
 
 TITLE = "Same word, different sides — how partisan lean rotates by issue"
 SUBTITLE = (
     "Each value-word's left/right lean in the immigration, reproductive-rights, and LGBTQ news corpora "
-    "(2023–2025). Some words are fixed partisan markers; others flip sides with the controversy. "
-    "Reliability gate: ≥{gate} uses per side per issue. Source: SURG / CCPP Lab. "
-    "Tentative — Tier-1 corpus; rerun after Tier-2."
+    "(2023–2025). Colour shows which side uses the word more; a row whose markers change colour flips "
+    "sides with the controversy. Reliability gate: ≥{gate} uses per side per issue. Source: SURG / CCPP "
+    "Lab. Tentative — Tier-1 corpus; rerun after Tier-2."
 )
 
 
@@ -122,9 +128,9 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 #rwrap{position:relative}
 #rtt{position:absolute;pointer-events:none;opacity:0;transition:opacity .08s;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:12px;line-height:1.5;max-width:250px;z-index:5;color:var(--color-text-primary);box-shadow:0 2px 10px rgba(0,0,0,0.12)}
-#rwrap circle{cursor:pointer}
-.rlgd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--color-text-secondary);margin-bottom:10px}
-.rsw{width:11px;height:11px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
+.rlgd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--color-text-secondary);margin-bottom:8px}
+.rsw{width:11px;height:11px;border-radius:2px;display:inline-block;vertical-align:-1px;margin-right:5px}
+.rsh{color:var(--color-text-secondary);margin-right:5px;font-size:13px}
 .foot{font-size:12px;color:var(--color-text-tertiary);margin-top:24px;line-height:1.6}
 </style>
 </head>
@@ -133,14 +139,19 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 <h1>__TITLE__</h1>
 <p class="sub">__SUB__</p>
 <div id="rwrap">
-<h2 class="sr-only">How the partisan lean of selected value-words rotates across the immigration, reproductive-rights, and LGBTQ news corpora.</h2>
+<h2 class="sr-only">How the partisan lean of selected value-words rotates across the immigration, reproductive-rights, and LGBTQ news corpora. Colour encodes which side uses the word more; shape encodes the issue.</h2>
 <div class="rlgd">
-<span><span class="rsw" style="background:#BA7517"></span>immigration</span>
-<span><span class="rsw" style="background:#7F77DD"></span>reproductive rights</span>
-<span><span class="rsw" style="background:#1D9E75"></span>LGBTQ</span>
-<span style="color:var(--color-text-tertiary)">line = how far the word's lean travels between issues</span>
+<span><span class="rsw" style="background:#378ADD"></span>used more by the left</span>
+<span><span class="rsw" style="background:#E24B4A"></span>used more by the right</span>
+<span><span class="rsw" style="background:#888780"></span>balanced</span>
 </div>
-<svg id="rsvg" width="100%" role="img" aria-label="Connected dot plot showing each word's left/right lean in three issue corpora."></svg>
+<div class="rlgd">
+<span><span class="rsh">&#9679;</span>immigration</span>
+<span><span class="rsh">&#9650;</span>reproductive rights</span>
+<span><span class="rsh">&#9632;</span>LGBTQ</span>
+<span style="color:var(--color-text-tertiary)">line = how far the lean travels</span>
+</div>
+<svg id="rsvg" width="100%" role="img" aria-label="Connected dot plot showing each word's left/right lean in three issue corpora; colour encodes left/right, shape encodes issue."></svg>
 <div id="rtt"></div>
 </div>
 <p class="foot">__FOOT__</p>
@@ -150,27 +161,31 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 var P=__DATA__;
 var GROUPS=P.groups;
 var NAMES={SE:"security",CO:"conformity",TR:"tradition",BE:"benevolence",UN:"universalism",SD:"self-direction",ST:"stimulation",HE:"hedonism",AC:"achievement",PO:"power"};
-var ISSUE=[[0,"immigration","#BA7517"],[1,"reproductive rights","#7F77DD"],[2,"LGBTQ","#1D9E75"]];
+var ISSUE=[[0,"immigration","circle"],[1,"reproductive rights","triangle"],[2,"LGBTQ","square"]];
 var NS="http://www.w3.org/2000/svg",svg=document.getElementById("rsvg");
-var Xl=158,Xr=662;
+var Xl=158,Xr=652;
 var allv=[];GROUPS.forEach(function(g){g.words.forEach(function(r){allv.push(r[2],r[3],r[4]);});});
 var LRMAX=Math.max(0.5,Math.max.apply(null,allv)+0.25),LRMIN=Math.min(-0.5,Math.min.apply(null,allv)-0.25);
 function X(lr){var v=Math.max(LRMIN,Math.min(LRMAX,lr));return Xl+(LRMAX-v)/(LRMAX-LRMIN)*(Xr-Xl);}
+function dirColor(lr){return lr>0.05?"#378ADD":(lr<-0.05?"#E24B4A":"#888780");}
 function E(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
 function T(x,y,s,fill,size,anchor,weight){var e=E("text",{x:x,y:y,"text-anchor":anchor||"start","font-size":(size||12)});e.style.fill=fill;if(weight)e.style.fontWeight=weight;e.textContent=s;return e;}
+function shapeEl(kind,cx,cy,fill){
+  if(kind==="circle")return E("circle",{cx:cx,cy:cy,r:5,fill:fill});
+  if(kind==="square")return E("rect",{x:cx-4.5,y:cy-4.5,width:9,height:9,rx:1,fill:fill});
+  return E("polygon",{points:cx+","+(cy-5.6)+" "+(cx-5)+","+(cy+4.6)+" "+(cx+5)+","+(cy+4.6),fill:fill});
+}
 
 var yStart=70,yEnd=yStart;
-GROUPS.forEach(function(g){yEnd+=26+g.words.length*25+10;});
+GROUPS.forEach(function(g){yEnd+=26+g.words.length*28+14;});
 svg.setAttribute("viewBox","0 0 680 "+(yEnd+18));
 
 var ticks=[];for(var t=Math.ceil(LRMIN);t<=Math.floor(LRMAX);t++)ticks.push(t);
 ticks.forEach(function(t){var x=X(t);
-  svg.appendChild(E("line",{x1:x,y1:54,x2:x,y2:yEnd-6,style:"stroke:var(--color-border-tertiary)","stroke-width":(t===0?1:0.5),"stroke-dasharray":(t===0?"":"3 3")}));
+  svg.appendChild(E("line",{x1:x,y1:54,x2:x,y2:yEnd-8,style:"stroke:var(--color-border-tertiary)","stroke-width":(t===0?1:0.5),"stroke-dasharray":(t===0?"":"3 3")}));
   var lab=t===0?"balanced":(Math.pow(2,Math.abs(t))+"× "+(t>0?"left":"right"));
   svg.appendChild(T(x,46,lab,"var(--color-text-tertiary)",11,"middle"));
 });
-svg.appendChild(T(Xl,30,"← used more by the left","#185FA5",12,"start"));
-svg.appendChild(T(Xr,30,"used more by the right →","#A32D2D",12,"end"));
 
 var y=yStart;
 GROUPS.forEach(function(g){
@@ -182,26 +197,27 @@ GROUPS.forEach(function(g){
     svg.appendChild(E("line",{x1:lo,y1:y,x2:hi,y2:y,style:"stroke:var(--color-border-secondary)","stroke-width":1.4}));
     svg.appendChild(T(6,y+4,w,"var(--color-text-primary)",13,"start"));
     ISSUE.forEach(function(iss,k){
-      var c=E("circle",{cx:xs[k],cy:y,r:5,fill:iss[2]});
-      c.style.opacity=0.92;c._d={w:w,val:row[1],iss:iss[1],lr:vals[k]};
-      svg.appendChild(c);
+      var el=shapeEl(iss[2],xs[k],y,dirColor(vals[k]));
+      el.style.opacity=0.95;el._d={w:w,val:row[1],iss:iss[1],lr:vals[k]};
+      svg.appendChild(el);
     });
-    y+=25;
+    y+=28;
   });
-  y+=10;
+  y+=14;
 });
 
 var tt=document.getElementById("rtt"),wrap=document.getElementById("rwrap");
 function show(d,e){var rect=wrap.getBoundingClientRect();
-  var side=d.lr>0?"left":(d.lr<0?"right":"neither"),m=Math.pow(2,Math.abs(d.lr)).toFixed(1);
-  var phrase=d.lr===0?"balanced":(m+"× more by the "+side);
+  var side=d.lr>0.05?"left":(d.lr<-0.05?"right":"neither"),m=Math.pow(2,Math.abs(d.lr)).toFixed(1);
+  var phrase=side==="neither"?"balanced":(m+"× more by the "+side);
   tt.innerHTML="<span style='font-weight:500;font-size:13px'>"+d.w+"</span> <span style='color:var(--color-text-tertiary)'>· "+NAMES[d.val]+"</span><br>"+
-    "<span style='color:var(--color-text-secondary)'>"+d.iss+"</span><br>"+phrase;
+    "<span style='color:var(--color-text-secondary)'>"+d.iss+"</span><br>"+
+    "<span style='color:"+dirColor(d.lr)+"'>"+phrase+"</span>";
   var x=e.clientX-rect.left+14;if(x>rect.width-200)x=rect.width-200;
   tt.style.left=x+"px";tt.style.top=(e.clientY-rect.top+8)+"px";tt.style.opacity=1;}
-svg.addEventListener("mouseover",function(e){if(e.target.tagName==="circle")show(e.target._d,e);});
-svg.addEventListener("mousemove",function(e){if(e.target.tagName==="circle"){var rect=wrap.getBoundingClientRect();var x=e.clientX-rect.left+14;if(x>rect.width-200)x=rect.width-200;tt.style.left=x+"px";tt.style.top=(e.clientY-rect.top+8)+"px";}});
-svg.addEventListener("mouseout",function(e){if(e.target.tagName==="circle")tt.style.opacity=0;});
+svg.addEventListener("mouseover",function(e){if(e.target._d)show(e.target._d,e);});
+svg.addEventListener("mousemove",function(e){if(e.target._d){var rect=wrap.getBoundingClientRect();var x=e.clientX-rect.left+14;if(x>rect.width-200)x=rect.width-200;tt.style.left=x+"px";tt.style.top=(e.clientY-rect.top+8)+"px";}});
+svg.addEventListener("mouseout",function(e){if(e.target._d)tt.style.opacity=0;});
 })();
 </script>
 </body>
@@ -214,11 +230,12 @@ def main() -> None:
     tabs = load()
     payload = build_payload(tabs)
 
-    foot = ("Position = log2 rate-ratio (left vs. right, +0.5 smoothing). A word one step left of center "
-            "is used ~2× as often per word written by left-leaning (L/LC) outlets; one step right, by "
-            "right-leaning (R/RC). LB excluded. These are word-frequency correlations, not context-aware "
-            f"meaning. Words shown clear a ≥{RELIABILITY_MIN}-per-side-per-issue reliability gate. "
-            "Generated by src/build_fig_rotation.py from outputs/tables/pvd_word_skew_<issue>.csv.")
+    foot = ("x = log2 rate-ratio (left vs. right, +0.5 smoothing). Colour = which side uses the word more "
+            "(blue left / red right / grey balanced); shape = issue (● immigration, ▲ reproductive, ■ LGBTQ). "
+            "A row whose markers change colour flips sides by issue. LB excluded. These are word-frequency "
+            "correlations of value SALIENCE, not endorsement (a word can be invoked to praise or to attack "
+            f"the concept). Words shown clear a ≥{RELIABILITY_MIN}-per-side-per-issue gate. Generated by "
+            "src/build_fig_rotation.py from outputs/tables/pvd_word_skew_<issue>.csv.")
     if payload["dropped"]:
         foot += " Dropped for low counts: " + ", ".join(payload["dropped"]) + "."
 
