@@ -13,14 +13,34 @@ Usage:
 """
 from __future__ import annotations
 
+import argparse
+import json
 import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import config  # noqa: E402
 
-DATA_JSON = config.OUTPUTS_FIGURES / "pvd_word_skew.json"
-OUT_HTML = config.REPO_ROOT / "results" / "pvd_word_partisan_lean.html"
+RESULTS = config.REPO_ROOT / "results"
+
+# scope -> (page title, the noun phrase describing the slice for the subtitle).
+# "all" = whole corpus; the rest are per-issue sub-corpora.
+SCOPES = {
+    "all": ("How news framing splits, word by word",
+            "all coverage"),
+    "immigration": ("Immigration coverage, word by word",
+                    "immigration coverage"),
+    "reproductive_rights": ("Reproductive-rights coverage, word by word",
+                            "reproductive-rights coverage"),
+    "lgbtq": ("LGBTQ coverage, word by word",
+              "LGBTQ coverage"),
+}
+
+
+def paths(scope: str) -> tuple[pathlib.Path, pathlib.Path]:
+    suffix = "" if scope == "all" else f"_{scope}"
+    return (config.OUTPUTS_FIGURES / f"pvd_word_skew{suffix}.json",
+            RESULTS / f"pvd_word_partisan_lean{suffix}.html")
 
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en">
@@ -60,10 +80,8 @@ h1{font-size:22px;font-weight:500;margin:0 0 4px}
 </head>
 <body>
 <div class="page">
-<h1>How news framing splits, word by word</h1>
-<p class="sub">Every word in the Personal Values Dictionary (Ponizovskiy et al. 2020), positioned by how much
-left-leaning (L/LC) vs. right-leaning (R/RC) U.S. outlets use it across 188,391 articles (2023–2025;
-immigration, reproductive rights, LGBTQ). Faceted by the 10 Schwartz values. Source: SURG / CCPP Lab.</p>
+<h1>__TITLE__</h1>
+<p class="sub">__SUB__</p>
 <div id="pvdwrap">
 <h2 class="sr-only">Per-word left/right lean for the Personal Values Dictionary, faceted by the ten Schwartz values.</h2>
 <div class="lgd">
@@ -173,11 +191,42 @@ document.getElementById("q").addEventListener("input",function(e){var Q=e.target
 """
 
 
+def build(scope: str) -> None:
+    title, phrase = SCOPES[scope]
+    data_json, out_html = paths(scope)
+    if not data_json.exists():
+        print(f"[html] SKIP {scope}: {data_json.name} not found (run pvd_word_skew.py first)")
+        return
+    raw = data_json.read_text(encoding="utf-8")
+    n = json.loads(raw)["meta"].get("N")
+    n_txt = f"{n:,}" if n is not None else "the"
+
+    if scope == "all":
+        sub = (f"Every word in the Personal Values Dictionary (Ponizovskiy et al. 2020), positioned by "
+               f"how much left-leaning (L/LC) vs. right-leaning (R/RC) U.S. outlets use it across {n_txt} "
+               f"articles (2023–2025; immigration, reproductive rights, and LGBTQ). Faceted by the 10 "
+               f"Schwartz values. Source: SURG / CCPP Lab.")
+    else:
+        sub = (f"Every word in the Personal Values Dictionary (Ponizovskiy et al. 2020), positioned by "
+               f"how much left-leaning (L/LC) vs. right-leaning (R/RC) U.S. outlets use it across {n_txt} "
+               f"{phrase} articles (2023–2025). Faceted by the 10 Schwartz values. Source: SURG / CCPP Lab.")
+
+    html = (TEMPLATE.replace("__TITLE__", title)
+                    .replace("__SUB__", sub)
+                    .replace("__DATA__", raw))
+    out_html.parent.mkdir(parents=True, exist_ok=True)
+    out_html.write_text(html, encoding="utf-8")
+    print(f"[html] wrote {out_html.name}  ({out_html.stat().st_size:,} bytes)")
+
+
 def main() -> None:
-    data = DATA_JSON.read_text(encoding="utf-8")
-    OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
-    OUT_HTML.write_text(TEMPLATE.replace("__DATA__", data), encoding="utf-8")
-    print(f"[html] wrote {OUT_HTML}  ({OUT_HTML.stat().st_size:,} bytes)")
+    ap = argparse.ArgumentParser(description="Render per-scope partisan-lean beeswarm HTML pages.")
+    ap.add_argument("--scope", choices=[*SCOPES, "all-scopes"], default="all-scopes",
+                    help="which scope to build (default: all four)")
+    args = ap.parse_args()
+    scopes = list(SCOPES) if args.scope == "all-scopes" else [args.scope]
+    for s in scopes:
+        build(s)
 
 
 if __name__ == "__main__":

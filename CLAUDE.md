@@ -72,7 +72,12 @@ ideologically different U.S. news outlets frame the same policy controversies th
   re-run post-Tier-2. The other measurement arms (rights, affected parties) are still unstarted (LLM tracks).
 - **PVD word-level diagnostic (2026-06-18):** `src/pvd_word_skew.py` — per-WORD left/right lean (left={L,LC},
   right={R,RC}) for all 1,068 dictionary words: log2 rate-ratio + Monroe et al. "Fightin' Words" log-odds z.
-  → `outputs/tables/pvd_word_skew.csv` (+ `outputs/figures/pvd_word_skew.json` for the viz). Confirms the
-  gate is driven by specific words (e.g. UN: *rights*/*equality* strongly left; SE: *crisis*/*secure* right;
-  TR: *catholic*/*christ* right), while aggregate per-value lean is modest (signal lives in the words).
+  Single pass emits **4 scopes** (whole corpus + per-issue immigration / reproductive_rights / lgbtq) →
+  `outputs/tables/pvd_word_skew[_<scope>].csv` + `outputs/figures/…json`. Confirms the gate is driven by
+  specific words (e.g. UN: *rights*/*equality* strongly left; SE: *crisis*/*secure* right; TR: *catholic*/
+  *christ* right) while aggregate per-value lean is modest. Per-issue divergence is sharp: *crisis* extreme-right
+  in immigration, *catholic* in reproductive, *parents* ("parents' rights") in LGBTQ.
+- **PVD beeswarm figures (2026-06-18):** `src/build_word_skew_html.py` renders each scope as a self-contained,
+  openable page → `results/pvd_word_partisan_lean[_<scope>].html` (faceted beeswarm + value overview; own
+  light/dark theme, no server). Regenerate after Tier-2: re-run `pvd_word_skew.py` then this builder.
 - **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).

@@ -18,9 +18,17 @@ Method (deterministic, no LLM):
         an informative-symmetric Dirichlet prior over the 1,068-word value vocabulary.
         Robust to rare-word noise; sign = direction (+ left, - right), |z| ~ reliability.
 
-Outputs:
-  - outputs/tables/pvd_word_skew.csv  (full table, one row per dictionary word)
-  - outputs/figures/pvd_word_skew.json (compact array for the interactive viz)
+Scopes (one set of outputs each, all from a single pass):
+  - all                  whole corpus
+  - immigration          articles tagged issue_immigration
+  - reproductive_rights  articles tagged issue_reproductive
+  - lgbtq                articles tagged issue_lgbtq
+  (an article counts in every issue it is tagged with; multi-issue articles
+  appear in more than one slice.)
+
+Outputs (per scope; "all" keeps the bare filenames):
+  - outputs/tables/pvd_word_skew[_<scope>].csv   (full table, one row per word)
+  - outputs/figures/pvd_word_skew[_<scope>].json (compact array for the viz)
 
 Idempotent full re-scan; re-run after Tier-2.
 
@@ -43,7 +51,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import config  # noqa: E402
 # Reuse the locked dictionary loader + tokenizer so word-level matches article-level.
 from pvd_score import (  # noqa: E402
-    DICT_FILE, FULLTEXT_DIR, SCRAPE_STATUS_CSV, TOKEN_RE, load_dictionary,
+    CORPUS_LIST_CSV, DICT_FILE, FULLTEXT_DIR, SCRAPE_STATUS_CSV, TOKEN_RE, load_dictionary,
 )
 
 # Short value codes for compact output (inverse of pvd_score.CODE_TO_VALUE).
@@ -55,41 +63,74 @@ VALUE_TO_CODE = {
 
 GROUP_OF_BIN = {"L": "left", "LC": "left", "R": "right", "RC": "right"}  # LB excluded
 
-OUT_CSV = config.OUTPUTS_TABLES / "pvd_word_skew.csv"
-OUT_JSON = config.OUTPUTS_FIGURES / "pvd_word_skew.json"
+# Scope = the corpus slice scored. "all" = whole corpus; the rest are per-issue
+# (an article counts in every issue it is tagged with). Issue label -> one-hot column.
+ISSUE_COLS = {
+    "immigration": "issue_immigration",
+    "reproductive_rights": "issue_reproductive",
+    "lgbtq": "issue_lgbtq",
+}
+SCOPE_ALL = "all"
+SCOPES = [SCOPE_ALL] + list(ISSUE_COLS)
 
 PRIOR_ALPHA = 0.5   # symmetric Dirichlet prior mass per word (Jeffreys); V = 1068
 
 
-def tally(word_to_value: dict[str, str], limit: int | None) -> tuple[dict, dict]:
-    """Return (counts, tokens): counts[grp] -> Counter(word->n), tokens[grp] -> int."""
+def out_paths(scope: str) -> tuple[pathlib.Path, pathlib.Path]:
+    """CSV + JSON output paths for a scope ('all' keeps the bare filenames)."""
+    suffix = "" if scope == SCOPE_ALL else f"_{scope}"
+    return (config.OUTPUTS_TABLES / f"pvd_word_skew{suffix}.csv",
+            config.OUTPUTS_FIGURES / f"pvd_word_skew{suffix}.json")
+
+
+def tally(word_to_value: dict[str, str], limit: int | None) -> tuple[dict, dict, dict]:
+    """Single pass producing per-scope tallies.
+
+    Returns (counts, tokens, n_articles) where counts[scope][grp] -> Counter,
+    tokens[scope][grp] -> int, n_articles[scope] -> int.
+    """
     status = pd.read_csv(SCRAPE_STATUS_CSV, usecols=["uuid", "mbfc_bin"])
     uuid2grp = {u: GROUP_OF_BIN.get(b) for u, b in zip(status.uuid, status.mbfc_bin)}
 
-    counts = {"left": Counter(), "right": Counter()}
-    tokens = {"left": 0, "right": 0}
+    # uuid -> tuple of issue labels it is tagged with (from the one-hot flags).
+    meta = pd.read_csv(CORPUS_LIST_CSV, usecols=["uuid", *ISSUE_COLS.values()])
+    uuid2issues: dict[str, tuple[str, ...]] = {}
+    for row in meta.itertuples(index=False):
+        u = row[0]
+        issues = tuple(lbl for lbl, col in ISSUE_COLS.items()
+                       if bool(getattr(row, col)))
+        if issues:
+            uuid2issues[u] = issues
+
+    counts = {s: {"left": Counter(), "right": Counter()} for s in SCOPES}
+    tokens = {s: {"left": 0, "right": 0} for s in SCOPES}
+    n_articles = {s: 0 for s in SCOPES}
 
     files = sorted(FULLTEXT_DIR.glob("*.txt"))
     if limit:
         files = files[:limit]
     n = len(files)
     print(f"[skew] scanning {n:,} articles (left={{L,LC}}, right={{R,RC}}, LB excluded)")
+    print(f"[skew] scopes: {', '.join(SCOPES)}")
 
     for i, fp in enumerate(files, 1):
         grp = uuid2grp.get(fp.stem)
         if grp is None:
             continue
         toks = TOKEN_RE.findall(fp.read_text(encoding="utf-8", errors="replace").lower())
-        tokens[grp] += len(toks)
-        c = counts[grp]
-        for tok in toks:
-            if tok in word_to_value:
-                c[tok] += 1
+        wc = Counter(t for t in toks if t in word_to_value)   # count once per article
+        scopes = (SCOPE_ALL, *uuid2issues.get(fp.stem, ()))
+        for s in scopes:
+            tokens[s][grp] += len(toks)
+            counts[s][grp].update(wc)
+            n_articles[s] += 1
         if i % 20000 == 0:
             print(f"[skew]   {i:,}/{n:,}")
 
-    print(f"[skew] tokens: left={tokens['left']:,}  right={tokens['right']:,}")
-    return counts, tokens
+    for s in SCOPES:
+        print(f"[skew] {s:<20} articles={n_articles[s]:>7,}  "
+              f"tokens L={tokens[s]['left']:>12,} R={tokens[s]['right']:>12,}")
+    return counts, tokens, n_articles
 
 
 def compute(word_to_value: dict[str, str], counts: dict, tokens: dict) -> pd.DataFrame:
@@ -125,19 +166,20 @@ def compute(word_to_value: dict[str, str], counts: dict, tokens: dict) -> pd.Dat
     return df.reset_index(drop=True)
 
 
-def write_json(df: pd.DataFrame, tokens: dict) -> None:
+def write_json(df: pd.DataFrame, tokens: dict, n_articles: int, path: pathlib.Path) -> None:
     """Ultra-compact payload for the viz: raw counts + token totals only.
 
     The widget re-derives log2_ratio and the log-odds z from these (keeps the
     embedded payload small and the math in one place / verifiable against the CSV).
-    rows = [word, value_code, count_left, count_right].
+    rows = [word, value_code, count_left, count_right].  meta.N = articles in scope.
     """
     payload = {
-        "meta": {"TL": tokens["left"], "TR": tokens["right"], "alpha": PRIOR_ALPHA},
+        "meta": {"TL": tokens["left"], "TR": tokens["right"],
+                 "alpha": PRIOR_ALPHA, "N": n_articles},
         "rows": [[r.word, r.code, int(r.count_left), int(r.count_right)]
                  for r in df.itertuples()],
     }
-    OUT_JSON.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
 
 
 def print_summary(df: pd.DataFrame) -> None:
@@ -158,14 +200,15 @@ def main() -> None:
 
     config.ensure_data_dirs()
     word_to_value = load_dictionary(DICT_FILE)
-    counts, tokens = tally(word_to_value, args.limit)
-    df = compute(word_to_value, counts, tokens)
+    counts, tokens, n_articles = tally(word_to_value, args.limit)
 
-    df.to_csv(OUT_CSV, index=False)
-    write_json(df, tokens)
-    print(f"\n[skew] wrote {len(df):,} words -> {OUT_CSV}")
-    print(f"[skew] wrote viz data -> {OUT_JSON}")
-    print_summary(df)
+    for scope in SCOPES:
+        df = compute(word_to_value, counts[scope], tokens[scope])
+        csv_path, json_path = out_paths(scope)
+        df.to_csv(csv_path, index=False)
+        write_json(df, tokens[scope], n_articles[scope], json_path)
+        print(f"\n[skew] scope={scope} ({n_articles[scope]:,} articles) -> {csv_path.name}, {json_path.name}")
+        print_summary(df)
 
 
 if __name__ == "__main__":
