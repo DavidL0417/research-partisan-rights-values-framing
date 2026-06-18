@@ -33,7 +33,9 @@ ideologically different U.S. news outlets frame the same policy controversies th
 - `6.14 - SURG Weekly Execution Plan.md` — master 8-week plan (the "how")
 - `6.14 - SURG Week 1 Execution Plan.md` — current week's detailed execution plan
 - `mbfc_05.30_edit_ecn.xlsx` — MBFC ideology reference (6,391 rows; one-hot bins + credibility flags)
-- `TextScraper.ipynb` — original scraper, to be rebuilt (~2 yrs old, single newspaper3k pass)
+- `TextScraper.ipynb` — original scraper (~2-yr-old single newspaper3k pass); **SUPERSEDED** by the
+  rebuilt `src/` pipeline (`build_corpus.py` filter → `scrape_driver.py` + `scrape_browser.py` +
+  `scrape_browser_async.py` two-tier scrape). Kept for reference only. See the README program index.
 - `2501.13802v2_finetuning_example.pdf` — climate-misinformation LLM paper (fine-tuning template)
 - `SURG Submission/` — funded proposal + Gantt chart
 

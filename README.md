@@ -35,11 +35,38 @@ pip install -r requirements.txt
 python -c "import config"        # sanity check; also creates runtime data dirs
 ```
 
-## Programs (Track A, data-independent)
+## Programs (`src/`)
 
-- `src/mbfc_label.py` — URL → registrable domain → MBFC ideology bin + credibility flags. Uses a
-  **merged reference**: the dual-axis Idiap table (`data/reference/mbfc_idiap_raw.csv`) as primary +
-  the one-hot `edit_ecn` file as a coverage fallback (provenance: `data/reference/SOURCES.md`). Emits
-  a match-rate report and an unmatched-domain log. Run `python src/mbfc_label.py --self-test`.
+The pipeline in run order. Steps 1–5 (corpus + scrape) are built; the measurement half (PVD,
+rights, affected parties, aggregation) is not started yet.
+
+**Corpus construction & filtering (pipeline steps 1–4)**
+- `mbfc_label.py` — URL → registrable domain → MBFC ideology bin (L/LC/LB/RC/R) + credibility flags.
+  **Merged reference**: dual-axis Idiap table (`data/reference/mbfc_idiap_raw.csv`) primary + one-hot
+  `edit_ecn` fallback (provenance: `data/reference/SOURCES.md`). Match-rate + unmatched-domain reports.
+  Run `python src/mbfc_label.py --self-test`.
+- `eda_newswhip.py` — EDA / inventory profiler for the NewsWhip 2023–2025 corpus (schema, coverage,
+  outlet mix) — drives the data-gated filter decisions.
+- `variant_overlap.py` — overlap between the three NewsWhip engagement variants (same daily field
+  ranked 3 ways) to decide how to union them.
+- `issue_probe.py` — first-pass issue **sizer** (transparent keyword sizing; NOT the final classifier —
+  NewsWhip's own topic/entity fields were dropped at collection).
+- `build_corpus.py` — the build itself: NewsWhip variants → MBFC-binned → issue- + engagement-filtered
+  → **253,888 scrape-ready URLs** (`data/processed/corpus_scrape_list.csv`).
+
+**Scrape — two-tier, all-local (pipeline step 5)**
+- `pilot_scrape.py` — Tier-1 cascade validation pilot (`curl_cffi`+Trafilatura, bs4 floor); reports
+  yield by bin/domain. Established "fetch, not parse" + the ~81% Tier-1 rate.
+- `scrape_browser.py` — Tier-2 logged-in **headed `patchright`** browser for bot-walled/JS sites +
+  paywalled flagships. Holds `--login` (one-time auth) and the NYT DataDome `--solve-wait` path.
+- `scrape_driver.py` — unified **Tier-1 → Tier-2** driver: routes, resumable ledger
+  (`data/processed/scrape_status.csv`), retention-by-MBFC-bin report. Serial Tier-2.
+- `scrape_browser_async.py` — **async domain-sharded Tier-2** (the parallel swarm that makes the
+  all-local full run ~half a day): one shared-auth Chrome context, per-domain semaphore cap,
+  domain-interleaved work, resource-blocking. Same ledger/report as the driver. NYT excluded by default.
+
+**Analysis (upcoming)** — `src/analysis/` will hold PVD value scoring, the rights/affected-party LLM
+classifiers, validation, and aggregation. (`src/tdm_studio/` is a leftover diagnostic from the
+**dropped** ProQuest TDM approach.)
 
 Everything is under git; the methodology and execution plans are kept current as the project evolves.
