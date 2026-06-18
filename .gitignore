@@ -26,3 +26,9 @@ data/*
 !data/reference/
 *_scraped.xlsx
 *_scraped.csv
+
+# Runtime scraper output written when scripts run with src/ as cwd
+# (relative paths like data/processed/... resolve under src/). All churn —
+# notably the 397M patchright browser_profile and its Cache_Data. Never track;
+# the real corpus/data lives under the repo-root data/ tree above.
+src/data/
