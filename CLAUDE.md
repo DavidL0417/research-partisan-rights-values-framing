@@ -26,6 +26,14 @@ ideologically different U.S. news outlets frame the same policy controversies th
 - **Two-track discipline.** The only hard dependency is the NewsWhip corpus. Keep data-independent
   work (codebook, scraper, PVD, prompts, validation harness) moving regardless of data status — see
   the master plan's two-track strategy.
+- **Scraper design: always include the 3× block auto-skip.** Every scraper we build, anywhere,
+  auto-skips a domain after **3 consecutive same-word-count non-ok results** (a bot wall / captcha /
+  error page returns the identical page, so the word count repeats) — mark its remaining URLs
+  `skipped`/`tier=2` (still recoverable later), reset on any `ok`; genuine short articles vary in
+  length so they don't trip it. Attended/solve passes also get a **circuit-breaker** that stops after
+  ~3 consecutive domains that won't clear (the IP is flagged — pause and resume, don't keep hammering).
+  Make both tunable (`--wall-kill`, `--give-up`). Implemented in `scrape_browser_async.py` +
+  `recover_walled.py`; replicate in any future scraper.
 
 ## Key files
 

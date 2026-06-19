@@ -82,6 +82,46 @@ async def solve_domain(ctx, dom, solve_wait, log):
             pass
 
 
+async def drain_domain(ctx, dom, work, conc, wall_kill, log):
+    """Drain one cleared station with `conc` concurrent tabs. If the wall RE-APPEARS mid-drain
+    (wall_kill non-ok results in a row with the same word count -- the clearance lapsed or the
+    IP got flagged), abort the rest of the station instead of hammering every URL (wasted
+    effort, and it escalates the flag). Returns (results, aborted)."""
+    queue = asyncio.Queue()
+    for w in work:
+        queue.put_nowait(w)
+    sem = asyncio.Semaphore(conc)
+    results, state = [], {"abort": False, "n": 0, "last": None}
+
+    async def worker():
+        while True:
+            try:
+                w = queue.get_nowait()
+            except asyncio.QueueEmpty:
+                return
+            if state["abort"]:
+                rr = dict(uuid=w["uuid"], domain=dom, mbfc_bin=w["mbfc_bin"],
+                          tier="2", status="skipped", n_words="0")
+            else:
+                rr = await sw.scrape_one(ctx, w, sem)
+                if wall_kill:                          # same 3x-same-word-count rule as the swarm
+                    if rr["status"] == "ok":
+                        state["n"] = 0
+                    elif state["last"] == rr["n_words"]:
+                        state["n"] += 1
+                    else:
+                        state["n"], state["last"] = 1, rr["n_words"]
+                    if state["n"] >= wall_kill and not state["abort"]:
+                        state["abort"] = True
+                        log(f"     WALL re-appeared on {dom} ({wall_kill}x @ "
+                            f"{rr['n_words']}w) -- skipping its remaining URLs")
+            results.append(rr)
+            queue.task_done()
+
+    await asyncio.gather(*[worker() for _ in range(conc)])
+    return results, state["abort"]
+
+
 async def run(args, log):
     by, order, ledger = plan(args)
     if not order:
@@ -94,7 +134,7 @@ async def run(args, log):
                         usecols=["uuid", "link"]).set_index("uuid")["link"].to_dict()
     os.makedirs(sd.FULLTEXT_DIR, exist_ok=True)
 
-    rec_ok, t0 = [0], time.time()
+    rec_ok, t0, consec_fail = [0], time.time(), 0
     async with async_playwright() as p:
         ctx = await p.chromium.launch_persistent_context(
             t2.PROFILE_DIR, channel="chrome", headless=False, no_viewport=True)
@@ -105,19 +145,35 @@ async def run(args, log):
                 log(f"[{di}/{len(order)}] {dom}  ({len(rows)} URLs)")
                 if not await solve_domain(ctx, dom, args.solve_wait, log):
                     log(f"     still blocked -- skipping {dom}")
+                    consec_fail += 1
+                    if consec_fail >= args.give_up:
+                        log(f"\n  {consec_fail} stations in a row won't clear -- the IP is "
+                            f"likely flagged. Stopping (resumable: rerun later).")
+                        break
                     continue
-                sem = asyncio.Semaphore(args.concurrency)
                 work = [{"uuid": r["uuid"], "link": links.get(r["uuid"]),
                          "source.domain": dom, "mbfc_bin": r.get("mbfc_bin")}
                         for r in rows if links.get(r["uuid"])]
-                results = await asyncio.gather(*[sw.scrape_one(ctx, w, sem) for w in work])
+                results, aborted = await drain_domain(ctx, dom, work, args.concurrency,
+                                                      args.wall_kill, log)
                 for rr in results:
                     ledger[rr["uuid"]] = rr
                     rec_ok[0] += rr["status"] == "ok"
                 sd.write_ledger(ledger)
                 nok = sum(1 for rr in results if rr["status"] == "ok")
-                log(f"     -> {nok}/{len(work)} ok | total recovered {rec_ok[0]:,} "
-                    f"| {(time.time()-t0)/60:.0f} min elapsed")
+                nsk = sum(1 for rr in results if rr["status"] == "skipped")
+                log(f"     -> {nok}/{len(work)} ok"
+                    f"{f' ({nsk} skipped)' if nsk else ''} | total recovered {rec_ok[0]:,} "
+                    f"| {(time.time()-t0)/60:.0f} min")
+                if nok == 0 or aborted:                 # station yielded nothing / re-walled
+                    consec_fail += 1
+                    if consec_fail >= args.give_up:
+                        log(f"\n  {consec_fail} stations in a row failed -- the IP is likely "
+                            f"flagged. Stopping (resumable: rerun later, ideally after a break"
+                            f"/ network change).")
+                        break
+                else:
+                    consec_fail = 0
         finally:
             sd.write_ledger(ledger)
             await ctx.close()
@@ -133,6 +189,12 @@ def main():
                     help="concurrent tabs per station while draining (cleared cookie shared)")
     ap.add_argument("--solve-wait", type=int, default=120,
                     help="seconds to wait for your press-and-hold per station")
+    ap.add_argument("--wall-kill", type=int, default=3,
+                    help="if the wall RE-APPEARS K-in-a-row (same word count) while draining a "
+                         "station, abort the rest of that station. 0 disables.")
+    ap.add_argument("--give-up", type=int, default=3,
+                    help="stop entirely after this many consecutive stations that won't clear "
+                         "or yield nothing (the IP is likely flagged; resumable).")
     ap.add_argument("--list", action="store_true", help="print the plan and exit (no browser)")
     args = ap.parse_args()
     if not args.bin and not args.domains:
