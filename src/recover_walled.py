@@ -1,29 +1,39 @@
 #!/usr/bin/env python3
 """
 Attended recovery of bot-walled domains -- the press-and-hold pool the unattended swarm
-auto-skipped (mostly Nexstar/local-TV; the center/LB bin). Domain-by-domain, BIGGEST FIRST:
+auto-skipped (mostly Nexstar/local-TV; the center/LB bin).
 
-  1. open the station homepage; you press-and-hold ONCE to clear its HUMAN Security wall;
-  2. it immediately async-drains that station's not-ok URLs with a few concurrent tabs
-     (all sharing the fresh clearance cookie) -- draining right after the solve sidesteps
-     cookie expiry;
-  3. on to the next station.
+INTERLEAVED batched flow (the default): bot walls are keyed PER-DOMAIN and rate limits bite
+per-domain, so we spread load WIDE instead of hammering one station. Each round:
 
-Resumable (shares data/processed/scrape_status.csv; already-ok URLs are skipped). Reuses the
-swarm's scrape_one/render/extract so behaviour can't drift from the main run.
+  1. SEED  -- you press-and-hold a BATCH of stations' homepages (one hold each), seeding
+              their clearance cookies into the profile;
+  2. DRAIN -- it drains ALL the cleared stations' URLs INTERLEAVED (round-robin by domain)
+              at a low per-domain cap (--per-domain) with high aggregate concurrency
+              (--concurrency) -- so each station sees a gentle trickle while the pool runs
+              wide. Draining right after the solve limits clearance-cookie expiry;
+  3. next batch.
 
-  python3 src/recover_walled.py --bin LB --list           # just print the plan (no browser)
-  python3 src/recover_walled.py --bin LB --top 50         # top 50 LB stations (~61% of LB)
-  python3 src/recover_walled.py --bin LB                  # all LB walled domains
+Safeguards (the standing 3x rule + circuit-breaker): a station whose wall RE-APPEARS
+(wall_kill same-word-count non-ok in a row) is dropped mid-drain; the run stops after
+--give-up rounds that clear/yield nothing (the IP is flagged at the shared bot vendor --
+hop VPN region and rerun; it's resumable).
+
+NOTE: spreading beats hammering, but it can't beat the shared-vendor IP ceiling -- the
+press-and-hold sites share a bot vendor (HUMAN Security) that pools IP reputation across all
+its customer sites, so one IP only buys a bounded chunk. A fresh VPN exit IP resets it.
+
+  python3 src/recover_walled.py --bin LB --list            # preview the plan (no browser)
+  python3 src/recover_walled.py --bin LB                   # interleaved, all defaults
+  python3 src/recover_walled.py --bin LB --batch 12 --per-domain 2 --concurrency 24
   python3 src/recover_walled.py --domains wgntv.com,ktla.com
-  python3 src/recover_walled.py --bin LB --concurrency 5 --solve-wait 120
 """
 import argparse
 import asyncio
 import os
 import sys
 import time
-from collections import defaultdict
+from collections import defaultdict, deque
 
 import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
@@ -36,7 +46,8 @@ SOLVE_POLL = 5      # seconds between checks while you solve
 
 
 def plan(args):
-    """Return (by_domain rows, ordered domain list, ledger). Targets = not-ok Tier-2."""
+    """Return (rows-by-domain, ordered domain list biggest-first, ledger). Targets = not-ok
+    Tier-2 rows for the chosen --bin / --domains."""
     ledger = sd.load_ledger()
     rows = [r for r in ledger.values()
             if r.get("tier") == "2" and r.get("status") not in (None, "ok")]
@@ -82,105 +93,127 @@ async def solve_domain(ctx, dom, solve_wait, log):
             pass
 
 
-async def drain_domain(ctx, dom, work, conc, wall_kill, log):
-    """Drain one cleared station with `conc` concurrent tabs. If the wall RE-APPEARS mid-drain
-    (wall_kill non-ok results in a row with the same word count -- the clearance lapsed or the
-    IP got flagged), abort the rest of the station instead of hammering every URL (wasted
-    effort, and it escalates the flag). Returns (results, aborted)."""
+def interleave(by_dom):
+    """Round-robin the cleared stations' rows so adjacent work items are different domains --
+    keeps the pool spread wide and per-domain contention rare."""
+    dqs, out = [deque(rows) for rows in by_dom.values()], []
+    while dqs:
+        nxt = []
+        for dq in dqs:
+            out.append(dq.popleft())
+            if dq:
+                nxt.append(dq)
+        dqs = nxt
+    return out
+
+
+async def drain_interleaved(ctx, cleared, links, per_domain, conc, wall_kill, log):
+    """Drain the cleared stations INTERLEAVED: a pool of `conc` workers over a domain-round-
+    robin queue, capped at `per_domain` concurrent tabs per station. A station whose wall
+    re-appears (wall_kill same-word-count non-ok in a row) is dropped. Returns results."""
+    work = interleave(cleared)
     queue = asyncio.Queue()
-    for w in work:
-        queue.put_nowait(w)
-    sem = asyncio.Semaphore(conc)
-    results, state = [], {"abort": False, "n": 0, "last": None}
+    for r in work:
+        queue.put_nowait(r)
+    dom_sems = {d: asyncio.Semaphore(per_domain) for d in cleared}
+    dead, streak, last, results = set(), defaultdict(int), {}, []
 
     async def worker():
         while True:
             try:
-                w = queue.get_nowait()
+                r = queue.get_nowait()
             except asyncio.QueueEmpty:
                 return
-            if state["abort"]:
-                rr = dict(uuid=w["uuid"], domain=dom, mbfc_bin=w["mbfc_bin"],
+            dom, u, link = r["domain"], r["uuid"], links.get(r["uuid"])
+            if dom in dead or not link:
+                rr = dict(uuid=u, domain=dom, mbfc_bin=r.get("mbfc_bin"),
                           tier="2", status="skipped", n_words="0")
             else:
-                rr = await sw.scrape_one(ctx, w, sem)
-                if wall_kill:                          # same 3x-same-word-count rule as the swarm
+                w = {"uuid": u, "link": link, "source.domain": dom,
+                     "mbfc_bin": r.get("mbfc_bin")}
+                rr = await sw.scrape_one(ctx, w, dom_sems[dom])
+                if wall_kill:
                     if rr["status"] == "ok":
-                        state["n"] = 0
-                    elif state["last"] == rr["n_words"]:
-                        state["n"] += 1
+                        streak[dom] = 0
+                    elif last.get(dom) == rr["n_words"]:
+                        streak[dom] += 1
                     else:
-                        state["n"], state["last"] = 1, rr["n_words"]
-                    if state["n"] >= wall_kill and not state["abort"]:
-                        state["abort"] = True
-                        log(f"     WALL re-appeared on {dom} ({wall_kill}x @ "
-                            f"{rr['n_words']}w) -- skipping its remaining URLs")
+                        streak[dom], last[dom] = 1, rr["n_words"]
+                    if streak[dom] >= wall_kill and dom not in dead:
+                        dead.add(dom)
+                        log(f"     WALL re-appeared on {dom} -- skipping its remaining URLs")
             results.append(rr)
             queue.task_done()
 
     await asyncio.gather(*[worker() for _ in range(conc)])
-    return results, state["abort"]
+    return results
 
 
 async def run(args, log):
     by, order, ledger = plan(args)
     if not order:
-        from collections import Counter
-        avail = Counter(r.get("mbfc_bin") for r in ledger.values()
-                        if r.get("tier") == "2" and r.get("status") not in (None, "ok"))
+        avail = defaultdict(int)
+        for r in ledger.values():
+            if r.get("tier") == "2" and r.get("status") not in (None, "ok"):
+                avail[r.get("mbfc_bin")] += 1
         log(f"nothing to recover for filter (--bin={args.bin or '-'} "
             f"--domains={args.domains or '-'}).")
-        log(f"recoverable (non-ok tier-2) by bin: {dict(avail)}  "
-            f"-- bins are case-sensitive (L/LC/LB/RC/R).")
+        log(f"recoverable (non-ok tier-2) by bin: {dict(avail)} -- bins are case-sensitive.")
         return
     total = sum(len(by[d]) for d in order)
-    log(f"recovering up to {total:,} URLs across {len(order)} stations (biggest first)\n")
+    log(f"recovering up to {total:,} URLs across {len(order)} stations, INTERLEAVED "
+        f"(batch {args.batch}, cap {args.per_domain}/domain, {args.concurrency} total)\n")
 
     uuids = {r["uuid"] for d in order for r in by[d]}
     links = pd.read_csv(sd.SCRAPE_LIST, dtype=str,
                         usecols=["uuid", "link"]).set_index("uuid")["link"].to_dict()
     os.makedirs(sd.FULLTEXT_DIR, exist_ok=True)
 
-    rec_ok, t0, consec_fail = [0], time.time(), 0
+    rec_ok, t0, dead_rounds = [0], time.time(), 0
     async with async_playwright() as p:
         ctx = await p.chromium.launch_persistent_context(
             t2.PROFILE_DIR, channel="chrome", headless=False, no_viewport=True)
         await ctx.route("**/*", sw.block_assets)
         try:
-            for di, dom in enumerate(order, 1):
-                rows = by[dom]
-                log(f"[{di}/{len(order)}] {dom}  ({len(rows)} URLs)")
-                if not await solve_domain(ctx, dom, args.solve_wait, log):
-                    log(f"     still blocked -- skipping {dom}")
-                    consec_fail += 1
-                    if consec_fail >= args.give_up:
-                        log(f"\n  {consec_fail} stations in a row won't clear -- the IP is "
-                            f"likely flagged. Stopping (resumable: rerun later).")
+            for start in range(0, len(order), args.batch):
+                batch = order[start:start + args.batch]
+                rnd = start // args.batch + 1
+                log(f"=== round {rnd}: seed {len(batch)} stations (press-and-hold each) ===")
+                cleared = {}
+                for dom in batch:
+                    log(f"  {dom}  ({len(by[dom])} URLs)")
+                    if await solve_domain(ctx, dom, args.solve_wait, log):
+                        cleared[dom] = by[dom]
+                    else:
+                        log(f"     still blocked -- skipping {dom}")
+                if not cleared:
+                    dead_rounds += 1
+                    log(f"  round {rnd}: 0 stations cleared")
+                    if dead_rounds >= args.give_up:
+                        log(f"\n  {dead_rounds} rounds cleared nothing -- IP flagged at the bot "
+                            f"vendor. Stopping (resumable: hop VPN region and rerun).")
                         break
                     continue
-                work = [{"uuid": r["uuid"], "link": links.get(r["uuid"]),
-                         "source.domain": dom, "mbfc_bin": r.get("mbfc_bin")}
-                        for r in rows if links.get(r["uuid"])]
-                results, aborted = await drain_domain(ctx, dom, work, args.concurrency,
-                                                      args.wall_kill, log)
+                ncle = sum(len(v) for v in cleared.values())
+                log(f"  draining {ncle:,} URLs across {len(cleared)} cleared stations, "
+                    f"interleaved ...")
+                results = await drain_interleaved(ctx, cleared, links, args.per_domain,
+                                                  args.concurrency, args.wall_kill, log)
                 for rr in results:
                     ledger[rr["uuid"]] = rr
                     rec_ok[0] += rr["status"] == "ok"
                 sd.write_ledger(ledger)
                 nok = sum(1 for rr in results if rr["status"] == "ok")
-                nsk = sum(1 for rr in results if rr["status"] == "skipped")
-                log(f"     -> {nok}/{len(work)} ok"
-                    f"{f' ({nsk} skipped)' if nsk else ''} | total recovered {rec_ok[0]:,} "
-                    f"| {(time.time()-t0)/60:.0f} min")
-                if nok == 0:                            # truly nothing -- the real flag signal
-                    consec_fail += 1                    # (a partial+aborted station still
-                    if consec_fail >= args.give_up:     #  recovered, so it doesn't count)
-                        log(f"\n  {consec_fail} stations in a row yielded nothing -- the IP is "
-                            f"likely flagged. Stopping (resumable: rerun later, ideally after a "
-                            f"break / network change).")
+                log(f"  round {rnd}: {nok:,}/{len(results):,} ok | total recovered "
+                    f"{rec_ok[0]:,} | {(time.time()-t0)/60:.0f} min\n")
+                if nok == 0:
+                    dead_rounds += 1
+                    if dead_rounds >= args.give_up:
+                        log(f"\n  {dead_rounds} rounds yielded nothing -- IP flagged. Stopping "
+                            f"(resumable: hop VPN region and rerun).")
                         break
                 else:
-                    consec_fail = 0
+                    dead_rounds = 0
         finally:
             sd.write_ledger(ledger)
             await ctx.close()
@@ -192,16 +225,18 @@ def main():
     ap.add_argument("--bin", default="", help="restrict to one MBFC bin (e.g. LB)")
     ap.add_argument("--domains", default="", help="restrict to these source.domain values")
     ap.add_argument("--top", type=int, default=0, help="only the N biggest stations")
-    ap.add_argument("--concurrency", type=int, default=5,
-                    help="concurrent tabs per station while draining (cleared cookie shared)")
+    ap.add_argument("--batch", type=int, default=10,
+                    help="stations to press-and-hold per round before the interleaved drain")
+    ap.add_argument("--per-domain", type=int, default=2,
+                    help="max concurrent tabs per station during the drain (keep low: 2-3)")
+    ap.add_argument("--concurrency", type=int, default=20,
+                    help="aggregate concurrent tabs across all stations in the drain")
     ap.add_argument("--solve-wait", type=int, default=120,
                     help="seconds to wait for your press-and-hold per station")
     ap.add_argument("--wall-kill", type=int, default=3,
-                    help="if the wall RE-APPEARS K-in-a-row (same word count) while draining a "
-                         "station, abort the rest of that station. 0 disables.")
-    ap.add_argument("--give-up", type=int, default=3,
-                    help="stop entirely after this many consecutive stations that won't clear "
-                         "or yield nothing (the IP is likely flagged; resumable).")
+                    help="drop a station if its wall re-appears K-in-a-row (same word count)")
+    ap.add_argument("--give-up", type=int, default=2,
+                    help="stop after this many rounds that clear/yield nothing (IP flagged)")
     ap.add_argument("--list", action="store_true", help="print the plan and exit (no browser)")
     args = ap.parse_args()
     if not args.bin and not args.domains:
@@ -218,7 +253,8 @@ def main():
         for i, d in enumerate(order, 1):
             cum += len(by[d])
             log(f"{i:>3}  {d:<26}{len(by[d]):>7}{cum:>12,}")
-        log(f"\n{len(order)} stations, {cum:,} URLs total (= {len(order)} press-and-holds)")
+        log(f"\n{len(order)} stations, {cum:,} URLs (= {len(order)} press-and-holds, "
+            f"{-(-len(order)//args.batch)} rounds of {args.batch})")
         return
 
     asyncio.run(run(args, log))
