@@ -39,12 +39,37 @@ from collections import defaultdict, deque
 
 import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
+import pilot_scrape as t1
 import scrape_browser as t2
 import scrape_browser_async as sw
 import scrape_driver as sd
 from patchright.async_api import async_playwright
 
 SOLVE_POLL = 5      # seconds between checks while you solve
+
+
+async def scrape_reuse(page, row, dom_sem):
+    """Scrape one URL on an EXISTING tab (navigate, don't open/close) -- so the drain doesn't
+    spawn a fresh tab per URL and steal window focus hundreds of times. Mirrors
+    scrape_browser_async.scrape_one otherwise. Returns the ledger record."""
+    rec = dict(uuid=row["uuid"], domain=row["source.domain"],
+               mbfc_bin=row["mbfc_bin"], tier="2", status="", n_words="0")
+    async with dom_sem:
+        try:
+            html, err = await asyncio.wait_for(sw.render(page, row["link"]), sw.PER_URL_TIMEOUT)
+        except asyncio.TimeoutError:
+            html, err = None, "timeout"
+        except Exception as e:
+            html, err = None, type(e).__name__
+    if html:
+        text, _ = t1.extract(html)
+        nw, st = sd.classify(text)
+        rec["n_words"], rec["status"] = str(nw), st
+        if st == "ok":
+            sd.save_text(row["uuid"], text)
+    else:
+        rec["status"] = "blocked" if err == "blocked" else "nav_error"
+    return rec
 
 
 def plan(args):
@@ -129,7 +154,7 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
     rlock = asyncio.Lock()
     stop, failed, done, okc = [False], [0], [0], [0]
 
-    async def worker():
+    async def worker(page):
         while True:
             if stop[0]:
                 return
@@ -145,7 +170,7 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
             else:
                 w = {"uuid": u, "link": link, "source.domain": dom,
                      "mbfc_bin": r.get("mbfc_bin")}
-                rr = await sw.scrape_one(ctx, w, dom_sems[dom])
+                rr = await scrape_reuse(page, w, dom_sems[dom])     # reuse this worker's tab
                 if rr["status"] == "ok":
                     streak[dom] = 0
                 else:
@@ -181,7 +206,16 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
                     f"{len(dead)} walled-off")
             queue.task_done()
 
-    await asyncio.gather(*[worker() for _ in range(args.concurrency)])
+    n_pages = min(args.concurrency, max(1, len(work)))               # don't over-open tabs
+    pages = [await ctx.new_page() for _ in range(n_pages)]            # opened ONCE, reused
+    try:
+        await asyncio.gather(*[worker(p) for p in pages])
+    finally:
+        for p in pages:
+            try:
+                await p.close()
+            except Exception:
+                pass
     sd.write_ledger(ledger)
     return okc[0], stop[0]
 
