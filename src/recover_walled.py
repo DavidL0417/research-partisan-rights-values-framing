@@ -172,12 +172,12 @@ async def run(args, log):
                 log(f"     -> {nok}/{len(work)} ok"
                     f"{f' ({nsk} skipped)' if nsk else ''} | total recovered {rec_ok[0]:,} "
                     f"| {(time.time()-t0)/60:.0f} min")
-                if nok == 0 or aborted:                 # station yielded nothing / re-walled
-                    consec_fail += 1
-                    if consec_fail >= args.give_up:
-                        log(f"\n  {consec_fail} stations in a row failed -- the IP is likely "
-                            f"flagged. Stopping (resumable: rerun later, ideally after a break"
-                            f"/ network change).")
+                if nok == 0:                            # truly nothing -- the real flag signal
+                    consec_fail += 1                    # (a partial+aborted station still
+                    if consec_fail >= args.give_up:     #  recovered, so it doesn't count)
+                        log(f"\n  {consec_fail} stations in a row yielded nothing -- the IP is "
+                            f"likely flagged. Stopping (resumable: rerun later, ideally after a "
+                            f"break / network change).")
                         break
                 else:
                     consec_fail = 0
