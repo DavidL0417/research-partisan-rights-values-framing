@@ -146,13 +146,16 @@ def run_tier2(frame, ledger, solve_wait, limit, log, retry_blocked=False):
         return
     log(f"Tier 2: {len(cand):,} residual URLs through the logged-in browser")
     doms = {r["source.domain"] for r in cand}
+    # a --retry-blocked mop-up is an explicit manual solve pass -> let EVERY targeted domain
+    # prompt for a press-and-hold (not just flagships); a normal pass solves flagships only.
+    solve_set = doms if retry_blocked else set(t2.FLAGSHIPS)
     with sync_playwright() as p:
         ctx = t2.open_context(p, t2.PROFILE_DIR, headless=False)
         pg = t2.fresh_page(ctx)
-        t2.warm_up(pg, doms, log, solve_wait=solve_wait)
+        t2.warm_up(pg, doms, log, solve_wait=solve_wait, solve_domains=solve_set)
         for i, row in enumerate(cand, 1):
             pg = t2.fresh_page(ctx)
-            sw = solve_wait if row["source.domain"] in t2.FLAGSHIPS else 0
+            sw = solve_wait if row["source.domain"] in solve_set else 0
             html, err = t2.render(pg, row["link"], solve_wait=sw)
             rec = dict(uuid=row["uuid"], domain=row["source.domain"],
                        mbfc_bin=row["mbfc_bin"], tier="2", status="", n_words="0")

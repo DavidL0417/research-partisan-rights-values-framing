@@ -134,12 +134,16 @@ def looks_blocked(html):
     return any(m in h for m in BLOCK_MARKERS)
 
 
-def warm_up(pg, domains, log, solve_wait=0):
+def warm_up(pg, domains, log, solve_wait=0, solve_domains=None):
     """Visit each domain's homepage once to clear the bot sensor + refresh clearance
     cookies. Because we run HEADED, this also gives a human a window to solve a one-off
-    challenge (e.g. NYT's DataDome CAPTCHA) -- the resulting clearance cookie then covers
-    that domain's article loads for the rest of the session. With --solve-wait > 0 it
-    brings the window forward and polls while you solve a blocked homepage."""
+    challenge (e.g. NYT's DataDome CAPTCHA, or a local-TV press-and-hold) -- the resulting
+    clearance cookie then covers that domain's article loads for the rest of the session.
+    With --solve-wait > 0 it brings the window forward and polls while you solve a blocked
+    homepage. solve_domains limits which domains prompt for a manual solve (default
+    FLAGSHIPS; a --retry-blocked mop-up passes its full target set so local-TV walls
+    prompt too)."""
+    solve_set = FLAGSHIPS if solve_domains is None else solve_domains
     try:
         pg.bring_to_front()
     except Exception:
@@ -148,7 +152,7 @@ def warm_up(pg, domains, log, solve_wait=0):
         try:
             pg.goto(f"https://www.{d}/", wait_until="domcontentloaded", timeout=NAV_TIMEOUT)
             pg.wait_for_timeout(WARMUP_MS)
-            if solve_wait and d in FLAGSHIPS and looks_blocked(pg.content()):
+            if solve_wait and d in solve_set and looks_blocked(pg.content()):
                 pg.bring_to_front()
                 log(f"  warm-up {d:<22} BLOCKED -- SOLVE IT IN THE WINDOW "
                     f"(polling up to {solve_wait}s)...")
