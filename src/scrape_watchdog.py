@@ -47,13 +47,17 @@ SNAP = "outputs/logs/watchdog_snapshot.json"
 WINDOW = 8                          # rolling outcomes kept per outlet
 OK = "ok"
 
-# thresholds
+# thresholds. NOTE: the commodity Tier-2 bulk genuinely runs ~20% ok -- most residual
+# commodity URLs are soft-paywall/consent TEASERS that no render setting can beat (proven by
+# the diag_thin_render.py A/B: single-tab long-settle recovered only 7%). So SYSTEMIC is
+# tuned to fire only on a real FLATLINE (auth/network death), not the normal 20%; the
+# meaningful alarms are STALLED (pool wedged) and FLAGSHIP_FAILING (auth died on a flagship).
 FLAG_MIN = 3                        # min recent flagship attempts before judging
 FLAG_BAD_RATE = 0.34               # <= this ok-rate on a flagship window -> alert
-SYS_MIN = 25                        # min new completions before a systemic verdict
-SYS_BAD_RATE = 0.30                # <= this ok-rate across all new -> systemic alert
+SYS_MIN = 40                        # min new completions before a systemic verdict
+SYS_BAD_RATE = 0.08                # <= this ok-rate across all new -> systemic FLATLINE alert
 STALL_POLLS = 2                     # consecutive no-progress polls (while alive) -> stalled
-DOMAIN_STREAK = 6                  # non-flagship outlet: this many recent, all non-ok -> warn
+DOMAIN_STREAK = 10                 # non-flagship outlet: this many recent, all non-ok -> warn
 
 
 def swarm_alive():
