@@ -125,7 +125,14 @@ async def drain_domain(ctx, dom, work, conc, wall_kill, log):
 async def run(args, log):
     by, order, ledger = plan(args)
     if not order:
-        log("nothing to recover."); return
+        from collections import Counter
+        avail = Counter(r.get("mbfc_bin") for r in ledger.values()
+                        if r.get("tier") == "2" and r.get("status") not in (None, "ok"))
+        log(f"nothing to recover for filter (--bin={args.bin or '-'} "
+            f"--domains={args.domains or '-'}).")
+        log(f"recoverable (non-ok tier-2) by bin: {dict(avail)}  "
+            f"-- bins are case-sensitive (L/LC/LB/RC/R).")
+        return
     total = sum(len(by[d]) for d in order)
     log(f"recovering up to {total:,} URLs across {len(order)} stations (biggest first)\n")
 
@@ -199,6 +206,7 @@ def main():
     args = ap.parse_args()
     if not args.bin and not args.domains:
         ap.error("give --bin (e.g. LB) or --domains so we don't drain everything at once")
+    args.bin = args.bin.upper()                # bins are L/LC/LB/RC/R -- tolerate lowercase
 
     def log(m):
         print(m, flush=True)
