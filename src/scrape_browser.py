@@ -83,6 +83,7 @@ BLOCK_MARKERS = (                              # challenge / access-denied inter
     "access denied", "pardon our interruption", "just a moment",
     "verify you are human", "are you a human", "enable javascript and cookies",
     "px-captcha", "/sorry/index", "reference #", "request unsuccessful",
+    "press & hold", "press and hold", "humansecurity",   # HUMAN/PerimeterX press-and-hold
 )
 
 

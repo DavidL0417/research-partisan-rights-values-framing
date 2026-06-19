@@ -14,10 +14,12 @@ per-domain, so we spread load WIDE instead of hammering one station. Each round:
               wide. Draining right after the solve limits clearance-cookie expiry;
   3. next batch.
 
-Safeguards (the standing 3x rule + circuit-breaker): a station whose wall RE-APPEARS
-(wall_kill same-word-count non-ok in a row) is dropped mid-drain; the run stops after
---give-up rounds that clear/yield nothing (the IP is flagged at the shared bot vendor --
-hop VPN region and rerun; it's resumable).
+PAUSE-ON-WALL: if a station's wall re-appears mid-drain (wall_kill same-word-count non-ok in
+a row -- the clearance lapsed), the WHOLE drain PAUSES, brings the wall to the front, and
+waits for you to press-and-hold to clear it, then resumes -- so a flagged clearance is a
+"clear it and continue", not a dropped station or a VPN hop. FALLBACK: if a wall won't clear
+even after your hold --give-up times in a row, the IP is genuinely flagged at the vendor and
+it stops (resumable: a break or VPN hop resets it) rather than trapping you in a hold loop.
 
 NOTE: spreading beats hammering, but it can't beat the shared-vendor IP ceiling -- the
 press-and-hold sites share a bot vendor (HUMAN Security) that pools IP reputation across all
@@ -107,46 +109,74 @@ def interleave(by_dom):
     return out
 
 
-async def drain_interleaved(ctx, cleared, links, per_domain, conc, wall_kill, log):
-    """Drain the cleared stations INTERLEAVED: a pool of `conc` workers over a domain-round-
-    robin queue, capped at `per_domain` concurrent tabs per station. A station whose wall
-    re-appears (wall_kill same-word-count non-ok in a row) is dropped. Returns results."""
+async def drain_interleaved(ctx, cleared, links, args, log):
+    """Drain the cleared stations INTERLEAVED: a pool of workers over a domain-round-robin
+    queue, capped at --per-domain tabs per station.
+
+    PAUSE-ON-WALL: if a station's wall re-appears mid-drain (--wall-kill same-word-count
+    non-ok in a row -- clearance lapsed), the WHOLE drain pauses, the wall is brought to the
+    front, and you press-and-hold to clear it; then it resumes. If a wall won't clear even
+    after your hold --give-up times in a row, the IP is flagged at the vendor and it stops
+    (resumable). Returns (results, stopped)."""
     work = interleave(cleared)
     queue = asyncio.Queue()
     for r in work:
         queue.put_nowait(r)
-    dom_sems = {d: asyncio.Semaphore(per_domain) for d in cleared}
+    dom_sems = {d: asyncio.Semaphore(args.per_domain) for d in cleared}
     dead, streak, last, results = set(), defaultdict(int), {}, []
+    gate = asyncio.Event(); gate.set()          # set = running; cleared = paused
+    rlock = asyncio.Lock()
+    stop, failed = [False], [0]
 
     async def worker():
         while True:
+            if stop[0]:
+                return
+            await gate.wait()                    # hold here while the run is paused
             try:
                 r = queue.get_nowait()
             except asyncio.QueueEmpty:
                 return
             dom, u, link = r["domain"], r["uuid"], links.get(r["uuid"])
-            if dom in dead or not link:
+            if stop[0] or dom in dead or not link:
                 rr = dict(uuid=u, domain=dom, mbfc_bin=r.get("mbfc_bin"),
                           tier="2", status="skipped", n_words="0")
             else:
                 w = {"uuid": u, "link": link, "source.domain": dom,
                      "mbfc_bin": r.get("mbfc_bin")}
                 rr = await sw.scrape_one(ctx, w, dom_sems[dom])
-                if wall_kill:
-                    if rr["status"] == "ok":
-                        streak[dom] = 0
-                    elif last.get(dom) == rr["n_words"]:
+                if rr["status"] == "ok":
+                    streak[dom] = 0
+                else:
+                    if last.get(dom) == rr["n_words"]:
                         streak[dom] += 1
                     else:
                         streak[dom], last[dom] = 1, rr["n_words"]
-                    if streak[dom] >= wall_kill and dom not in dead:
-                        dead.add(dom)
-                        log(f"     WALL re-appeared on {dom} -- skipping its remaining URLs")
+                    if streak[dom] >= args.wall_kill and dom not in dead:
+                        async with rlock:        # one re-solve at a time; everyone else pauses
+                            if dom not in dead and not stop[0]:
+                                gate.clear()
+                                log(f"\n  ⏸  WALL on {dom} -- PAUSED. Press-and-hold to clear "
+                                    f"it in the window (up to {args.solve_wait}s)...")
+                                if await solve_domain(ctx, dom, args.solve_wait, log):
+                                    streak[dom], failed[0] = 0, 0
+                                    log(f"  ▶  {dom} cleared -- resuming\n")
+                                else:
+                                    dead.add(dom); failed[0] += 1
+                                    log(f"  ✗  {dom} wouldn't clear -- skipping it "
+                                        f"({failed[0]} in a row)")
+                                    if failed[0] >= args.give_up:
+                                        stop[0] = True
+                                        log(f"\n  {failed[0]} walls in a row wouldn't clear "
+                                            f"even with a hold -- the IP is flagged at the bot "
+                                            f"vendor. Stopping (resumable: take a break or hop "
+                                            f"VPN, then rerun).")
+                                gate.set()
             results.append(rr)
             queue.task_done()
 
-    await asyncio.gather(*[worker() for _ in range(conc)])
-    return results
+    await asyncio.gather(*[worker() for _ in range(args.concurrency)])
+    return results, stop[0]
 
 
 async def run(args, log):
@@ -196,9 +226,8 @@ async def run(args, log):
                     continue
                 ncle = sum(len(v) for v in cleared.values())
                 log(f"  draining {ncle:,} URLs across {len(cleared)} cleared stations, "
-                    f"interleaved ...")
-                results = await drain_interleaved(ctx, cleared, links, args.per_domain,
-                                                  args.concurrency, args.wall_kill, log)
+                    f"interleaved (pause-on-wall) ...")
+                results, stopped = await drain_interleaved(ctx, cleared, links, args, log)
                 for rr in results:
                     ledger[rr["uuid"]] = rr
                     rec_ok[0] += rr["status"] == "ok"
@@ -206,14 +235,13 @@ async def run(args, log):
                 nok = sum(1 for rr in results if rr["status"] == "ok")
                 log(f"  round {rnd}: {nok:,}/{len(results):,} ok | total recovered "
                     f"{rec_ok[0]:,} | {(time.time()-t0)/60:.0f} min\n")
-                if nok == 0:
-                    dead_rounds += 1
-                    if dead_rounds >= args.give_up:
-                        log(f"\n  {dead_rounds} rounds yielded nothing -- IP flagged. Stopping "
-                            f"(resumable: hop VPN region and rerun).")
-                        break
-                else:
-                    dead_rounds = 0
+                if stopped:                            # drain hit the flagged-IP give-up
+                    break
+                dead_rounds = 0 if nok else dead_rounds + 1
+                if dead_rounds >= args.give_up:
+                    log(f"\n  {dead_rounds} rounds yielded nothing -- IP flagged. Stopping "
+                        f"(resumable: take a break or hop VPN, then rerun).")
+                    break
         finally:
             sd.write_ledger(ledger)
             await ctx.close()
