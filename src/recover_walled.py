@@ -3,30 +3,34 @@
 Attended recovery of bot-walled domains -- the press-and-hold pool the unattended swarm
 auto-skipped (mostly Nexstar/local-TV; the center/LB bin).
 
-INTERLEAVED batched flow (the default): bot walls are keyed PER-DOMAIN and rate limits bite
-per-domain, so we spread load WIDE instead of hammering one station. Each round:
+INTERLEAVED batched flow: bot walls are keyed PER-DOMAIN and rate limits bite per-domain, so
+we spread load WIDE instead of hammering one station. Each round:
 
   1. SEED  -- you press-and-hold a BATCH of stations' homepages (one hold each), seeding
               their clearance cookies into the profile;
-  2. DRAIN -- it drains ALL the cleared stations' URLs INTERLEAVED (round-robin by domain)
-              at a low per-domain cap (--per-domain) with high aggregate concurrency
-              (--concurrency) -- so each station sees a gentle trickle while the pool runs
-              wide. Draining right after the solve limits clearance-cookie expiry;
+  2. DRAIN -- it drains ALL the cleared stations' URLs INTERLEAVED (round-robin by domain) at
+              a low per-domain cap (--per-domain) with high aggregate concurrency
+              (--concurrency). A fresh tab per URL streams continuously: as one finishes its
+              station's slot frees and the next flows in (no synchronized wave-stalls);
   3. next batch.
 
-PAUSE-ON-WALL: if a station's wall re-appears mid-drain (wall_kill same-word-count non-ok in
-a row -- the clearance lapsed), the WHOLE drain PAUSES, brings the wall to the front, and
-waits for you to press-and-hold to clear it, then resumes -- so a flagged clearance is a
-"clear it and continue", not a dropped station or a VPN hop. FALLBACK: if a wall won't clear
-even after your hold --give-up times in a row, the IP is genuinely flagged at the vendor and
-it stops (resumable: a break or VPN hop resets it) rather than trapping you in a hold loop.
+PAUSE-ON-WALL: if a station's wall re-appears mid-drain (--wall-kill same-word-count non-ok
+in a row -- clearance lapsed), the WHOLE drain PAUSES, brings the wall to the front, and
+waits for your press-and-hold; then it resumes -- "clear it and continue", not a dropped
+station or a VPN hop. FALLBACK: if a wall won't clear even after your hold --give-up times in
+a row, the IP is genuinely flagged at the vendor -> it stops (resumable; a break or VPN hop
+resets it) rather than trapping you in a hold loop.
 
-NOTE: spreading beats hammering, but it can't beat the shared-vendor IP ceiling -- the
-press-and-hold sites share a bot vendor (HUMAN Security) that pools IP reputation across all
-its customer sites, so one IP only buys a bounded chunk. A fresh VPN exit IP resets it.
+Audio is muted at the browser level (--mute-audio) so autoplay can't blast you. Checkpoints
+every 100 completions -> a Ctrl-C never loses the round. NOTE: spreading beats hammering but
+can't beat the shared bot-vendor IP ceiling; a fresh VPN exit IP resets it.
+
+NOTE on focus: a headed Chrome on macOS grabs window focus when it opens tabs and when the
+solve prompt comes forward -- there's no clean API to stop that. Lower --concurrency for a
+smaller startup burst; otherwise run it in its own Space (or just when you're free).
 
   python3 src/recover_walled.py --bin LB --list            # preview the plan (no browser)
-  python3 src/recover_walled.py --bin LB                   # interleaved, all defaults
+  python3 src/recover_walled.py --bin LB                   # interleaved, audio muted
   python3 src/recover_walled.py --bin LB --batch 12 --per-domain 2 --concurrency 24
   python3 src/recover_walled.py --domains wgntv.com,ktla.com
 """
@@ -39,37 +43,12 @@ from collections import defaultdict, deque
 
 import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
-import pilot_scrape as t1
 import scrape_browser as t2
 import scrape_browser_async as sw
 import scrape_driver as sd
 from patchright.async_api import async_playwright
 
 SOLVE_POLL = 5      # seconds between checks while you solve
-
-
-async def scrape_reuse(page, row, dom_sem):
-    """Scrape one URL on an EXISTING tab (navigate, don't open/close) -- so the drain doesn't
-    spawn a fresh tab per URL and steal window focus hundreds of times. Mirrors
-    scrape_browser_async.scrape_one otherwise. Returns the ledger record."""
-    rec = dict(uuid=row["uuid"], domain=row["source.domain"],
-               mbfc_bin=row["mbfc_bin"], tier="2", status="", n_words="0")
-    async with dom_sem:
-        try:
-            html, err = await asyncio.wait_for(sw.render(page, row["link"]), sw.PER_URL_TIMEOUT)
-        except asyncio.TimeoutError:
-            html, err = None, "timeout"
-        except Exception as e:
-            html, err = None, type(e).__name__
-    if html:
-        text, _ = t1.extract(html)
-        nw, st = sd.classify(text)
-        rec["n_words"], rec["status"] = str(nw), st
-        if st == "ok":
-            sd.save_text(row["uuid"], text)
-    else:
-        rec["status"] = "blocked" if err == "blocked" else "nav_error"
-    return rec
 
 
 def plan(args):
@@ -92,9 +71,9 @@ def plan(args):
     return by, order, ledger
 
 
-async def solve_domain(pg, dom, solve_wait, log):
-    """Navigate the (reused) solve tab to the homepage, bring it forward, poll while you
-    press-and-hold. True if cleared. Reuses one tab so no tab is created per solve."""
+async def solve_domain(ctx, dom, solve_wait, log):
+    """Open the homepage, bring it forward, poll while you press-and-hold. True if cleared."""
+    pg = await ctx.new_page()
     try:
         await pg.goto(f"https://www.{dom}/", wait_until="domcontentloaded",
                       timeout=sw.NAV_TIMEOUT)
@@ -113,6 +92,11 @@ async def solve_domain(pg, dom, solve_wait, log):
     except Exception as e:
         log(f"     homepage {type(e).__name__}")
         return False
+    finally:
+        try:
+            await pg.close()
+        except Exception:
+            pass
 
 
 def interleave(by_dom):
@@ -129,17 +113,16 @@ def interleave(by_dom):
     return out
 
 
-async def drain_interleaved(pool, solve_pg, cleared, links, ledger, args, log):
-    """Drain the cleared stations INTERLEAVED over a fixed pool of reused tabs (no tab is
-    created mid-run -> no focus-stealing per URL), capped at --per-domain tabs per station.
-    Writes results straight into `ledger` and CHECKPOINTS every 100 completions so a Ctrl-C /
-    interruption never loses the round.
+async def drain_interleaved(ctx, cleared, links, ledger, args, log):
+    """Drain the cleared stations INTERLEAVED: a pool of workers over a domain-round-robin
+    queue, each opening a fresh tab per URL (continuous flow), capped at --per-domain tabs per
+    station. Writes results straight into `ledger` and CHECKPOINTS every 100 completions so a
+    Ctrl-C never loses the round.
 
     PAUSE-ON-WALL: if a station's wall re-appears mid-drain (--wall-kill same-word-count
-    non-ok in a row -- clearance lapsed), the WHOLE drain pauses, the wall is brought to the
-    front, and you press-and-hold to clear it; then it resumes. If a wall won't clear even
-    after your hold --give-up times in a row, the IP is flagged at the vendor and it stops
-    (resumable). Returns (n_ok, stopped)."""
+    non-ok in a row), the WHOLE drain pauses, brings the wall to the front, and waits for your
+    press-and-hold, then resumes. If a wall won't clear after your hold --give-up times in a
+    row, the IP is flagged -> stop. Returns (n_ok, stopped)."""
     work = interleave(cleared)
     queue = asyncio.Queue()
     for r in work:
@@ -150,7 +133,7 @@ async def drain_interleaved(pool, solve_pg, cleared, links, ledger, args, log):
     rlock = asyncio.Lock()
     stop, failed, done, okc = [False], [0], [0], [0]
 
-    async def worker(page):
+    async def worker():
         while True:
             if stop[0]:
                 return
@@ -166,7 +149,7 @@ async def drain_interleaved(pool, solve_pg, cleared, links, ledger, args, log):
             else:
                 w = {"uuid": u, "link": link, "source.domain": dom,
                      "mbfc_bin": r.get("mbfc_bin")}
-                rr = await scrape_reuse(page, w, dom_sems[dom])     # reuse this worker's tab
+                rr = await sw.scrape_one(ctx, w, dom_sems[dom])      # fresh tab per URL
                 if rr["status"] == "ok":
                     streak[dom] = 0
                 else:
@@ -180,7 +163,7 @@ async def drain_interleaved(pool, solve_pg, cleared, links, ledger, args, log):
                                 gate.clear()
                                 log(f"\n  ⏸  WALL on {dom} -- PAUSED. Press-and-hold to clear "
                                     f"it in the window (up to {args.solve_wait}s)...")
-                                if await solve_domain(solve_pg, dom, args.solve_wait, log):
+                                if await solve_domain(ctx, dom, args.solve_wait, log):
                                     streak[dom], failed[0] = 0, 0
                                     log(f"  ▶  {dom} cleared -- resuming\n")
                                 else:
@@ -194,7 +177,7 @@ async def drain_interleaved(pool, solve_pg, cleared, links, ledger, args, log):
                                             f"vendor. Stopping (resumable: take a break or hop "
                                             f"VPN, then rerun).")
                                 gate.set()
-            ledger[rr["uuid"]] = rr              # persist into the shared ledger immediately
+            ledger[rr["uuid"]] = rr              # persist immediately
             done[0] += 1; okc[0] += rr["status"] == "ok"
             if done[0] % 100 == 0:               # checkpoint so an interruption loses nothing
                 sd.write_ledger(ledger)
@@ -202,8 +185,8 @@ async def drain_interleaved(pool, solve_pg, cleared, links, ledger, args, log):
                     f"{len(dead)} walled-off")
             queue.task_done()
 
-    n = min(len(pool), max(1, len(work)))                            # use the persistent pool
-    await asyncio.gather(*[worker(pool[i]) for i in range(n)])
+    n = min(args.concurrency, max(1, len(work)))
+    await asyncio.gather(*[worker() for _ in range(n)])
     sd.write_ledger(ledger)
     return okc[0], stop[0]
 
@@ -223,7 +206,6 @@ async def run(args, log):
     log(f"recovering up to {total:,} URLs across {len(order)} stations, INTERLEAVED "
         f"(batch {args.batch}, cap {args.per_domain}/domain, {args.concurrency} total)\n")
 
-    uuids = {r["uuid"] for d in order for r in by[d]}
     links = pd.read_csv(sd.SCRAPE_LIST, dtype=str,
                         usecols=["uuid", "link"]).set_index("uuid")["link"].to_dict()
     os.makedirs(sd.FULLTEXT_DIR, exist_ok=True)
@@ -232,13 +214,8 @@ async def run(args, log):
     async with async_playwright() as p:
         ctx = await p.chromium.launch_persistent_context(
             t2.PROFILE_DIR, channel="chrome", headless=False, no_viewport=True,
-            args=["--mute-audio"])             # silence autoplay audio that slips the media block
+            args=["--mute-audio"])             # silence autoplay that slips the media block
         await ctx.route("**/*", sw.block_assets)
-        # Open every tab we'll use ONCE, up front, then only ever navigate them -- so Chrome
-        # never creates a tab mid-run (that's what kept stealing focus). solve_pg is the one
-        # tab that gets brought forward for your press-and-holds.
-        pool = [await ctx.new_page() for _ in range(args.concurrency)]
-        solve_pg = await ctx.new_page()
         try:
             for start in range(0, len(order), args.batch):
                 batch = order[start:start + args.batch]
@@ -247,7 +224,7 @@ async def run(args, log):
                 cleared = {}
                 for dom in batch:
                     log(f"  {dom}  ({len(by[dom])} URLs)")
-                    if await solve_domain(solve_pg, dom, args.solve_wait, log):
+                    if await solve_domain(ctx, dom, args.solve_wait, log):
                         cleared[dom] = by[dom]
                     else:
                         log(f"     still blocked -- skipping {dom}")
@@ -262,12 +239,11 @@ async def run(args, log):
                 ncle = sum(len(v) for v in cleared.values())
                 log(f"  draining {ncle:,} URLs across {len(cleared)} cleared stations, "
                     f"interleaved (pause-on-wall) ...")
-                nok, stopped = await drain_interleaved(pool, solve_pg, cleared, links,
-                                                       ledger, args, log)
+                nok, stopped = await drain_interleaved(ctx, cleared, links, ledger, args, log)
                 rec_ok[0] += nok
                 log(f"  round {rnd}: {nok:,}/{ncle:,} ok | total recovered "
                     f"{rec_ok[0]:,} | {(time.time()-t0)/60:.0f} min\n")
-                if stopped:                            # drain hit the flagged-IP give-up
+                if stopped:
                     break
                 dead_rounds = 0 if nok else dead_rounds + 1
                 if dead_rounds >= args.give_up:
@@ -294,9 +270,10 @@ def main():
     ap.add_argument("--solve-wait", type=int, default=120,
                     help="seconds to wait for your press-and-hold per station")
     ap.add_argument("--wall-kill", type=int, default=3,
-                    help="drop a station if its wall re-appears K-in-a-row (same word count)")
-    ap.add_argument("--give-up", type=int, default=2,
-                    help="stop after this many rounds that clear/yield nothing (IP flagged)")
+                    help="pause to re-solve a station if its wall re-appears K-in-a-row")
+    ap.add_argument("--give-up", type=int, default=3,
+                    help="stop after this many walls that won't clear / rounds that yield "
+                         "nothing (the IP is flagged)")
     ap.add_argument("--list", action="store_true", help="print the plan and exit (no browser)")
     args = ap.parse_args()
     if not args.bin and not args.domains:
