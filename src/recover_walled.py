@@ -109,24 +109,25 @@ def interleave(by_dom):
     return out
 
 
-async def drain_interleaved(ctx, cleared, links, args, log):
+async def drain_interleaved(ctx, cleared, links, ledger, args, log):
     """Drain the cleared stations INTERLEAVED: a pool of workers over a domain-round-robin
-    queue, capped at --per-domain tabs per station.
+    queue, capped at --per-domain tabs per station. Writes results straight into `ledger` and
+    CHECKPOINTS every 100 completions so a Ctrl-C / interruption never loses the round.
 
     PAUSE-ON-WALL: if a station's wall re-appears mid-drain (--wall-kill same-word-count
     non-ok in a row -- clearance lapsed), the WHOLE drain pauses, the wall is brought to the
     front, and you press-and-hold to clear it; then it resumes. If a wall won't clear even
     after your hold --give-up times in a row, the IP is flagged at the vendor and it stops
-    (resumable). Returns (results, stopped)."""
+    (resumable). Returns (n_ok, stopped)."""
     work = interleave(cleared)
     queue = asyncio.Queue()
     for r in work:
         queue.put_nowait(r)
     dom_sems = {d: asyncio.Semaphore(args.per_domain) for d in cleared}
-    dead, streak, last, results = set(), defaultdict(int), {}, []
+    dead, streak, last = set(), defaultdict(int), {}
     gate = asyncio.Event(); gate.set()          # set = running; cleared = paused
     rlock = asyncio.Lock()
-    stop, failed = [False], [0]
+    stop, failed, done, okc = [False], [0], [0], [0]
 
     async def worker():
         while True:
@@ -172,11 +173,17 @@ async def drain_interleaved(ctx, cleared, links, args, log):
                                             f"vendor. Stopping (resumable: take a break or hop "
                                             f"VPN, then rerun).")
                                 gate.set()
-            results.append(rr)
+            ledger[rr["uuid"]] = rr              # persist into the shared ledger immediately
+            done[0] += 1; okc[0] += rr["status"] == "ok"
+            if done[0] % 100 == 0:               # checkpoint so an interruption loses nothing
+                sd.write_ledger(ledger)
+                log(f"     ...{done[0]:,}/{len(work):,} | {okc[0]:,} ok | "
+                    f"{len(dead)} walled-off")
             queue.task_done()
 
     await asyncio.gather(*[worker() for _ in range(args.concurrency)])
-    return results, stop[0]
+    sd.write_ledger(ledger)
+    return okc[0], stop[0]
 
 
 async def run(args, log):
@@ -227,13 +234,9 @@ async def run(args, log):
                 ncle = sum(len(v) for v in cleared.values())
                 log(f"  draining {ncle:,} URLs across {len(cleared)} cleared stations, "
                     f"interleaved (pause-on-wall) ...")
-                results, stopped = await drain_interleaved(ctx, cleared, links, args, log)
-                for rr in results:
-                    ledger[rr["uuid"]] = rr
-                    rec_ok[0] += rr["status"] == "ok"
-                sd.write_ledger(ledger)
-                nok = sum(1 for rr in results if rr["status"] == "ok")
-                log(f"  round {rnd}: {nok:,}/{len(results):,} ok | total recovered "
+                nok, stopped = await drain_interleaved(ctx, cleared, links, ledger, args, log)
+                rec_ok[0] += nok
+                log(f"  round {rnd}: {nok:,}/{ncle:,} ok | total recovered "
                     f"{rec_ok[0]:,} | {(time.time()-t0)/60:.0f} min\n")
                 if stopped:                            # drain hit the flagged-IP give-up
                     break
