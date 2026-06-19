@@ -27,6 +27,9 @@ Usage:
   python3 src/scrape_driver.py --domains nytimes.com --solve-wait 120
   # ...then the rest, fully unattended (NYT already in the ledger; skip it here too):
   python3 src/scrape_driver.py --exclude-domains nytimes.com
+  # MOP-UP after the unattended swarm: re-try the flagship walls it skipped, solving by hand:
+  python3 src/scrape_driver.py --domains bloomberg.com,nytimes.com,wsj.com,washingtonpost.com \
+                               --retry-blocked --solve-wait 120
 """
 import argparse
 import os
@@ -121,11 +124,21 @@ def run_tier1(frame, ledger, workers, log):
     log(f"Tier 1 done: {ok:,} ok so far")
 
 
-def run_tier2(frame, ledger, solve_wait, limit, log):
-    """Browser fallback for Tier-1 non-ok URLs not yet tried at Tier 2."""
-    cand = [r for _, r in frame.iterrows()
-            if ledger.get(r["uuid"], {}).get("status") != "ok"
-            and ledger.get(r["uuid"], {}).get("tier") == "1"]
+def run_tier2(frame, ledger, solve_wait, limit, log, retry_blocked=False):
+    """Browser fallback for Tier-1 non-ok URLs not yet tried at Tier 2.
+
+    retry_blocked=True is the MOP-UP mode: re-attempt URLs that already failed AT Tier 2
+    (status blocked/thin/nav_error, tier==2) -- e.g. the flagship press-and-hold walls the
+    unattended swarm skipped. Normal mode requires tier==1 (don't re-hammer); mop-up drops
+    that so a later attended `--solve-wait` pass can clear them. Pair it with --domains to
+    target just the outlets worth re-trying (the flagships)."""
+    if retry_blocked:
+        cand = [r for _, r in frame.iterrows()
+                if ledger.get(r["uuid"], {}).get("status") not in (None, "ok")]
+    else:
+        cand = [r for _, r in frame.iterrows()
+                if ledger.get(r["uuid"], {}).get("status") != "ok"
+                and ledger.get(r["uuid"], {}).get("tier") == "1"]
     if limit:
         cand = cand[:limit]
     if not cand:
@@ -217,6 +230,10 @@ def main():
     ap.add_argument("--tier2-limit", type=int, default=0, help="cap Tier-2 attempts")
     ap.add_argument("--solve-wait", type=int, default=0,
                     help="seconds to pause on a blocked homepage for a manual CAPTCHA solve")
+    ap.add_argument("--retry-blocked", action="store_true",
+                    help="MOP-UP: re-attempt URLs that already failed at Tier 2 (blocked/thin "
+                         "flagship walls the swarm skipped). Skips Tier 1; pair with --domains "
+                         "+ --solve-wait to clear flagship press-and-holds by hand.")
     args = ap.parse_args()
     os.makedirs(FULLTEXT_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)
@@ -228,9 +245,11 @@ def main():
     ledger = load_ledger()
     log(f"frame: {len(frame):,} URLs | ledger has {len(ledger):,} prior outcomes")
 
-    run_tier1(frame, ledger, args.tier1_workers, log)
+    if not args.retry_blocked:                 # mop-up candidates are already in the ledger
+        run_tier1(frame, ledger, args.tier1_workers, log)
     if not args.no_tier2:
-        run_tier2(frame, ledger, args.solve_wait, args.tier2_limit, log)
+        run_tier2(frame, ledger, args.solve_wait, args.tier2_limit, log,
+                  retry_blocked=args.retry_blocked)
     report(frame, ledger, log)
 
 
