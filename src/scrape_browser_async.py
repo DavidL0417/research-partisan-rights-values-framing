@@ -246,6 +246,14 @@ async def run(args, log):
         log("  WARNING: no auth cookies in the profile -- flagships will return thin. "
             "Run `python3 src/scrape_browser.py --login` first.")
 
+    # wall auto-skip: K consecutive non-ok results from a domain with the SAME word count
+    # (a press-and-hold/captcha/error page returns the identical page every time, so n_words
+    # repeats) means the domain has walled or broken us -> stop spending tabs on it and skip
+    # its remaining URLs. Genuine short articles vary in length, so they don't trip it.
+    dead = set()                       # domains ruled a wall
+    wall_streak = defaultdict(int)     # consecutive same-word-count non-ok per domain
+    wall_last = {}                     # the word count of that streak
+    skipped = [0]
     counter, t_start = [0], time.time()
     lock = asyncio.Lock()
 
@@ -255,7 +263,25 @@ async def run(args, log):
                 row = queue.get_nowait()
             except asyncio.QueueEmpty:
                 return
-            rec = await scrape_one(ctx, row, dom_sems[row["source.domain"]])
+            dom = row["source.domain"]
+            if dom in dead:                        # already ruled a wall -> don't open a tab
+                rec = dict(uuid=row["uuid"], domain=dom, mbfc_bin=row["mbfc_bin"],
+                           tier="2", status="skipped", n_words="0")
+                skipped[0] += 1
+            else:
+                rec = await scrape_one(ctx, row, dom_sems[dom])
+                if args.wall_kill:                 # update the wall detector (sync -> atomic)
+                    if rec["status"] == "ok":
+                        wall_streak[dom] = 0
+                    else:
+                        if wall_last.get(dom) == rec["n_words"]:
+                            wall_streak[dom] += 1
+                        else:
+                            wall_streak[dom], wall_last[dom] = 1, rec["n_words"]
+                        if wall_streak[dom] >= args.wall_kill and dom not in dead:
+                            dead.add(dom)
+                            log(f"  WALL {dom}: {wall_streak[dom]}x non-ok @ "
+                                f"{rec['n_words']}w -> skipping its remaining URLs")
             ledger[rec["uuid"]] = rec
             async with lock:
                 counter[0] += 1
@@ -264,8 +290,9 @@ async def run(args, log):
                     sd.write_ledger(ledger)
                     ok = sum(1 for r in ledger.values() if r["status"] == "ok")
                     rate = n / max(1e-6, time.time() - t_start)
-                    log(f"  ...{n:,}/{len(work):,} done | {ok:,} ok | "
-                        f"{rate:.1f} url/s | eta {(len(work)-n)/max(rate,1e-6)/60:.0f} min")
+                    log(f"  ...{n:,}/{len(work):,} done | {ok:,} ok | {skipped[0]:,} skipped "
+                        f"| {len(dead)} walls | {rate:.1f} url/s | "
+                        f"eta {(len(work)-n)/max(rate,1e-6)/60:.0f} min")
             queue.task_done()
 
     async with async_playwright() as p:
@@ -280,7 +307,8 @@ async def run(args, log):
         finally:
             sd.write_ledger(ledger)
             await ctx.close()
-    log(f"done in {(time.time()-t_start)/60:.1f} min")
+    log(f"done in {(time.time()-t_start)/60:.1f} min | {len(dead)} domains walled-off, "
+        f"{skipped[0]:,} URLs skipped (recover later with scrape_driver --retry-blocked)")
     return frame, ledger
 
 
@@ -299,6 +327,10 @@ def main():
     ap.add_argument("--sample-per-bin", type=int, default=0,
                     help="TEST: sample N URLs/bin from the list (ignores residual logic)")
     ap.add_argument("--limit", type=int, default=0, help="TEST: cap total URLs")
+    ap.add_argument("--wall-kill", type=int, default=3,
+                    help="after K consecutive non-ok results with the SAME word count (a "
+                         "press-and-hold/captcha/error page repeats verbatim), declare the "
+                         "domain a wall and skip its remaining URLs. 0 disables.")
     ap.add_argument("--headless", action="store_true",
                     help="run headless (fails on Akamai/flagships; debug only)")
     ap.add_argument("--dry-run", action="store_true",
