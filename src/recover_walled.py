@@ -92,9 +92,9 @@ def plan(args):
     return by, order, ledger
 
 
-async def solve_domain(ctx, dom, solve_wait, log):
-    """Open the homepage, bring it forward, poll while you press-and-hold. True if cleared."""
-    pg = await ctx.new_page()
+async def solve_domain(pg, dom, solve_wait, log):
+    """Navigate the (reused) solve tab to the homepage, bring it forward, poll while you
+    press-and-hold. True if cleared. Reuses one tab so no tab is created per solve."""
     try:
         await pg.goto(f"https://www.{dom}/", wait_until="domcontentloaded",
                       timeout=sw.NAV_TIMEOUT)
@@ -113,11 +113,6 @@ async def solve_domain(ctx, dom, solve_wait, log):
     except Exception as e:
         log(f"     homepage {type(e).__name__}")
         return False
-    finally:
-        try:
-            await pg.close()
-        except Exception:
-            pass
 
 
 def interleave(by_dom):
@@ -134,10 +129,11 @@ def interleave(by_dom):
     return out
 
 
-async def drain_interleaved(ctx, cleared, links, ledger, args, log):
-    """Drain the cleared stations INTERLEAVED: a pool of workers over a domain-round-robin
-    queue, capped at --per-domain tabs per station. Writes results straight into `ledger` and
-    CHECKPOINTS every 100 completions so a Ctrl-C / interruption never loses the round.
+async def drain_interleaved(pool, solve_pg, cleared, links, ledger, args, log):
+    """Drain the cleared stations INTERLEAVED over a fixed pool of reused tabs (no tab is
+    created mid-run -> no focus-stealing per URL), capped at --per-domain tabs per station.
+    Writes results straight into `ledger` and CHECKPOINTS every 100 completions so a Ctrl-C /
+    interruption never loses the round.
 
     PAUSE-ON-WALL: if a station's wall re-appears mid-drain (--wall-kill same-word-count
     non-ok in a row -- clearance lapsed), the WHOLE drain pauses, the wall is brought to the
@@ -184,7 +180,7 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
                                 gate.clear()
                                 log(f"\n  ⏸  WALL on {dom} -- PAUSED. Press-and-hold to clear "
                                     f"it in the window (up to {args.solve_wait}s)...")
-                                if await solve_domain(ctx, dom, args.solve_wait, log):
+                                if await solve_domain(solve_pg, dom, args.solve_wait, log):
                                     streak[dom], failed[0] = 0, 0
                                     log(f"  ▶  {dom} cleared -- resuming\n")
                                 else:
@@ -206,16 +202,8 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
                     f"{len(dead)} walled-off")
             queue.task_done()
 
-    n_pages = min(args.concurrency, max(1, len(work)))               # don't over-open tabs
-    pages = [await ctx.new_page() for _ in range(n_pages)]            # opened ONCE, reused
-    try:
-        await asyncio.gather(*[worker(p) for p in pages])
-    finally:
-        for p in pages:
-            try:
-                await p.close()
-            except Exception:
-                pass
+    n = min(len(pool), max(1, len(work)))                            # use the persistent pool
+    await asyncio.gather(*[worker(pool[i]) for i in range(n)])
     sd.write_ledger(ledger)
     return okc[0], stop[0]
 
@@ -243,8 +231,14 @@ async def run(args, log):
     rec_ok, t0, dead_rounds = [0], time.time(), 0
     async with async_playwright() as p:
         ctx = await p.chromium.launch_persistent_context(
-            t2.PROFILE_DIR, channel="chrome", headless=False, no_viewport=True)
+            t2.PROFILE_DIR, channel="chrome", headless=False, no_viewport=True,
+            args=["--mute-audio"])             # silence autoplay audio that slips the media block
         await ctx.route("**/*", sw.block_assets)
+        # Open every tab we'll use ONCE, up front, then only ever navigate them -- so Chrome
+        # never creates a tab mid-run (that's what kept stealing focus). solve_pg is the one
+        # tab that gets brought forward for your press-and-holds.
+        pool = [await ctx.new_page() for _ in range(args.concurrency)]
+        solve_pg = await ctx.new_page()
         try:
             for start in range(0, len(order), args.batch):
                 batch = order[start:start + args.batch]
@@ -253,7 +247,7 @@ async def run(args, log):
                 cleared = {}
                 for dom in batch:
                     log(f"  {dom}  ({len(by[dom])} URLs)")
-                    if await solve_domain(ctx, dom, args.solve_wait, log):
+                    if await solve_domain(solve_pg, dom, args.solve_wait, log):
                         cleared[dom] = by[dom]
                     else:
                         log(f"     still blocked -- skipping {dom}")
@@ -268,7 +262,8 @@ async def run(args, log):
                 ncle = sum(len(v) for v in cleared.values())
                 log(f"  draining {ncle:,} URLs across {len(cleared)} cleared stations, "
                     f"interleaved (pause-on-wall) ...")
-                nok, stopped = await drain_interleaved(ctx, cleared, links, ledger, args, log)
+                nok, stopped = await drain_interleaved(pool, solve_pg, cleared, links,
+                                                       ledger, args, log)
                 rec_ok[0] += nok
                 log(f"  round {rnd}: {nok:,}/{ncle:,} ok | total recovered "
                     f"{rec_ok[0]:,} | {(time.time()-t0)/60:.0f} min\n")
