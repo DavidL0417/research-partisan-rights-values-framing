@@ -86,7 +86,8 @@ ideologically different U.S. news outlets frame the same policy controversies th
 - **PVD baseline-then-flip figure (2026-06-18):** `src/build_fig_baseline_flip.py` → `results/pvd_word_baseline_flip.html`
   — per word: a **baseline bar** (overall lean) above **per-issue dots**, so you see when the aggregate *hides*
   a flip (e.g. *crisis* reads right overall but that's only immigration). **Colour = left/right**, **shape = issue**
-  (●▲■). 6 curated words; numbers derived live from the overall + per-issue CSVs (≥40/side/issue gate). Earlier
+  (●▲■). 10 curated words (8 flippers ordered by how many issues cross the baseline, + 2 controls); numbers
+  derived live from the overall + per-issue CSVs (≥40/side/issue gate). Earlier
   exploratory figures (`build_fig_rotation.py` dumbbell, `build_fig_heatmap.py` grid) were pruned — recover from
   git history if needed.
 - **⚠️ Salience ≠ endorsement (decision 2026-06-18):** PVD counts measure which values a text *foregrounds*,

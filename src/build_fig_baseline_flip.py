@@ -47,9 +47,11 @@ RELIABILITY_MIN = 40
 OUT_HTML = config.REPO_ROOT / "results" / "pvd_word_baseline_flip.html"
 
 # Curated. The grouping is editorial; numbers are derived from the CSVs. The first
-# group's rows are re-sorted by how badly the headline misleads (max |issue − baseline|).
+# group's rows are re-sorted by how badly the headline misleads: primarily by how
+# many issues CROSS to the opposite side of the baseline, then by max deviation.
 GROUPS = [
-    ("The headline hides a flip", ["crisis", "church", "fairness", "parents"]),
+    ("The headline hides a flip",
+     ["crisis", "wages", "father", "dignity", "humanity", "church", "fairness", "parents"]),
     ("Consistent — no flip", ["care", "radical"]),
 ]
 
@@ -98,9 +100,14 @@ def build_payload(alldf: pd.DataFrame, issue: dict[str, pd.DataFrame]) -> dict:
             lrs = [round(float(issue[iss].loc[w, "log2_ratio"]), 3) for iss in ISSUES]
             rows.append({"w": w, "val": str(alldf.loc[w, "value"]), "ov": ov,
                          "imm": lrs[0], "rep": lrs[1], "lgb": lrs[2]})
-        if gi == 0:   # order the flippers by how far an issue strays from the baseline
-            rows.sort(key=lambda r: max(abs(r["imm"] - r["ov"]), abs(r["rep"] - r["ov"]),
-                                        abs(r["lgb"] - r["ov"])), reverse=True)
+        if gi == 0:   # flippers first by # of issues crossing the baseline, then by deviation
+            def _rank(r):
+                issues = (r["imm"], r["rep"], r["lgb"])
+                crosses = sum(1 for v in issues
+                              if (v > 0.1 and r["ov"] < -0.1) or (v < -0.1 and r["ov"] > 0.1))
+                decept = max(abs(v - r["ov"]) for v in issues)
+                return (crosses, decept)
+            rows.sort(key=_rank, reverse=True)
         if rows:
             groups.append({"h": header, "words": rows})
     if dropped:
