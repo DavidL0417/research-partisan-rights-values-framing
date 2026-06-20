@@ -122,16 +122,19 @@ async def auto_press_hold(page, log, attempts=2):
 
 
 def plan(args):
-    """Return (rows-by-domain, ordered domain list biggest-first, ledger). Targets = not-ok
-    Tier-2 rows for the chosen --bin / --domains."""
+    """Return (rows-by-domain, ordered domain list biggest-first, ledger). Targets = not-ok.
+    --domains: ALL non-ok rows for those outlets, ANY tier -- so tier-1-only flagships like NYT
+    (5k URLs stuck at tier-1 http_error, never tried at tier-2) get recovered too. --bin: just
+    the tier-2 walled pool (don't drag in a whole bin's tier-1 residual)."""
     ledger = sd.load_ledger()
-    rows = [r for r in ledger.values()
-            if r.get("tier") == "2" and r.get("status") not in (None, "ok")]
-    if args.bin:
-        rows = [r for r in rows if r.get("mbfc_bin") == args.bin]
+    nonok = [r for r in ledger.values() if r.get("status") not in (None, "ok")]
     if args.domains:
         doms = {d.strip() for d in args.domains.split(",") if d.strip()}
-        rows = [r for r in rows if r.get("domain") in doms]
+        rows = [r for r in nonok if r.get("domain") in doms]
+    elif args.bin:
+        rows = [r for r in nonok if r.get("mbfc_bin") == args.bin and r.get("tier") == "2"]
+    else:
+        rows = []
     by = defaultdict(list)
     for r in rows:
         by[r["domain"]].append(r)

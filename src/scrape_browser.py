@@ -84,6 +84,7 @@ BLOCK_MARKERS = (                              # challenge / access-denied inter
     "verify you are human", "are you a human", "enable javascript and cookies",
     "px-captcha", "/sorry/index", "reference #", "request unsuccessful",
     "press & hold", "press and hold", "humansecurity",   # HUMAN/PerimeterX press-and-hold
+    "datadome", "captcha-delivery", "geo.captcha",        # NYT DataDome CAPTCHA
 )
 
 
