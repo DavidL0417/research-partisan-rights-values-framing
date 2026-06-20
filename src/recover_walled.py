@@ -23,13 +23,14 @@ won't clear even after your hold --give-up times in a row, the IP is genuinely f
 vendor -> it stops (resumable; a break or VPN hop resets it) rather than trapping you in a
 hold loop.
 
-PAUSE-ON-THIN: bot walls repeat verbatim (same word count), but a metered SOFT wall / a JS
-under-render hands back a SHORT-but-varying page -- so the same-word rule misses it (the NYT
-case). After --thin-kill 'thin' results in a row from one station, the drain likewise PAUSES
-and reopens that article so you can reload (or press-and-hold) until it renders the FULL text,
-then resumes and re-captures it. Unlike a wall, a thin pause NEVER kills the domain: if it
-won't go full after MAX_RESOLVES nags (e.g. you stepped away), it stops pausing that station
-and just lets its thin URLs flow past -- so a few stubborn articles can't strand NYT.
+PAUSE-ON-THIN (OPT-IN, --thin-kill K, default OFF): a JS UNDER-RENDER / metered soft-wall can
+hand back a SHORT-but-varying page that the same-word wall rule misses. With --thin-kill K the
+drain PAUSES after K 'thin' results in a row from a station and reopens that article so you can
+RELOAD until it renders full, then re-captures it. NEVER kills the domain (after MAX_RESOLVES
+vain nags it stops pausing that station and lets its thin flow). OFF by default: most 'thin' is
+genuinely short -- NYT video pages, teasers, briefs -- that NO reload can fix (a NYT video page
+loads fully with just a caption; reloading it forever is pointless). Pausing on those only
+stalls the run, so enable --thin-kill ONLY for domains you know truly under-render.
 
 Audio is muted at the browser level (--mute-audio) so autoplay can't blast you. Checkpoints
 every 100 completions -> a Ctrl-C never loses the round. NOTE: spreading beats hammering but
@@ -277,7 +278,8 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
                     # the same-word rule misses it -- this is the NYT case David flagged).
                     thinrun[dom] = thinrun[dom] + 1 if rr["status"] == "thin" else 0
                     walled = streak[dom] >= args.wall_kill
-                    thinned = thinrun[dom] >= args.thin_kill and dom not in nopause
+                    thinned = (args.thin_kill and thinrun[dom] >= args.thin_kill
+                               and dom not in nopause)
                     if (walled or thinned) and dom not in dead:
                         async with rlock:        # one re-solve at a time; everyone else pauses
                             if dom not in dead and not stop[0]:
@@ -414,11 +416,15 @@ def main():
     ap.add_argument("--wall-kill", type=int, default=3,
                     help="pause to re-solve a station if its wall re-appears K-in-a-row "
                          "(same word count = an identical bot-wall page)")
-    ap.add_argument("--thin-kill", type=int, default=3,
-                    help="pause the whole run after K 'thin' (under-rendered) results in a row "
-                         "from one station and reopen the article so you can reload/solve it "
-                         "until it renders full (the NYT/metered-soft-wall case). Never kills "
-                         "the domain -- after MAX_RESOLVES vain pauses it just lets thin flow.")
+    ap.add_argument("--thin-kill", type=int, default=0,
+                    help="OPT-IN (0 = off). Pause the whole run after K 'thin' results in a row "
+                         "from one station and reopen the article so you can RELOAD it until it "
+                         "renders full -- only useful for domains that genuinely UNDER-RENDER "
+                         "(clearance-lapse thin that reload fixes, e.g. some TEGNA stations). "
+                         "OFF by default because most 'thin' is genuinely short (video pages, "
+                         "teasers, briefs) that no reload can fix -- pausing on those just "
+                         "stalls the run. Never kills the domain (after MAX_RESOLVES vain pauses "
+                         "it stops pausing that station and lets its thin flow).")
     ap.add_argument("--give-up", type=int, default=3,
                     help="stop after this many walls that won't clear / rounds that yield "
                          "nothing (the IP is flagged)")
