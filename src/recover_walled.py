@@ -37,6 +37,7 @@ smaller startup burst; otherwise run it in its own Space (or just when you're fr
 import argparse
 import asyncio
 import os
+import random
 import sys
 import time
 from collections import defaultdict, deque
@@ -49,6 +50,73 @@ import scrape_driver as sd
 from patchright.async_api import async_playwright
 
 SOLVE_POLL = 5      # seconds between checks while you solve
+# challenge-widget iframe URL fingerprints (HUMAN Security / PerimeterX press-and-hold)
+CHALLENGE_HOSTS = ("humansecurity", "perimeterx", "px-cloud", "px-cdn", "pxchk",
+                   "captcha", "challenge")
+
+
+async def _challenge_xy(page):
+    """Best-effort center of the press-and-hold widget: the challenge iframe's box, else a
+    matching element, else the viewport center (these pages center the button)."""
+    for f in page.frames:
+        u = (f.url or "").lower()
+        if any(h in u for h in CHALLENGE_HOSTS):
+            try:
+                box = await (await f.frame_element()).bounding_box()
+                if box:
+                    return box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+            except Exception:
+                pass
+    for sel in ('#px-captcha', '[id*="px-captcha"]', '[id*="challenge"]',
+                'text=/press\\s*&?\\s*(and)?\\s*hold/i'):
+        try:
+            el = await page.query_selector(sel)
+            box = el and await el.bounding_box()
+            if box:
+                return box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        except Exception:
+            pass
+    try:
+        w, h = await page.evaluate("() => [innerWidth, innerHeight]")
+        return w / 2, h / 2
+    except Exception:
+        return None
+
+
+async def auto_press_hold(page, log, attempts=2):
+    """Scripted, human-ish press-and-hold: curve the cursor in, hold ~8-12s with tiny jitter,
+    release, re-check. Best-effort -- HUMAN Security is built to resist this. True if cleared."""
+    for a in range(1, attempts + 1):
+        xy = await _challenge_xy(page)
+        if not xy:
+            return False
+        x, y = xy
+        await page.mouse.move(x - 45, y - 30)                 # approach with a few steps
+        for i in range(1, 6):
+            await page.mouse.move(x - 45 + 45 * i / 5, y - 30 + 30 * i / 5)
+            await page.wait_for_timeout(random.randint(15, 55))
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        held = 0.0
+        target = random.uniform(8.0, 12.0)
+        while held < target:                                  # hold with micro-jitter
+            dt = random.uniform(0.3, 0.7)
+            await page.wait_for_timeout(int(dt * 1000))
+            held += dt
+            try:
+                await page.mouse.move(x + random.uniform(-1.5, 1.5),
+                                      y + random.uniform(-1.5, 1.5))
+            except Exception:
+                break
+        await page.mouse.up()
+        await page.wait_for_timeout(3000)
+        try:
+            if not t2.looks_blocked(await page.content()):
+                return True
+        except Exception:
+            pass
+        log(f"     auto-hold attempt {a}/{attempts} didn't clear")
+    return False
 
 
 def plan(args):
@@ -71,23 +139,28 @@ def plan(args):
     return by, order, ledger
 
 
-async def solve_domain(ctx, dom, solve_wait, log):
-    """Open the homepage, bring it forward, poll while you press-and-hold. True if cleared."""
+async def solve_domain(ctx, dom, solve_wait, log, auto=False):
+    """Open the homepage; clear its press-and-hold. auto=False: bring it forward and poll
+    while YOU hold. auto=True: attempt the scripted hold (unattended). True if cleared."""
     pg = await ctx.new_page()
     try:
         await pg.goto(f"https://www.{dom}/", wait_until="domcontentloaded",
                       timeout=sw.NAV_TIMEOUT)
         await pg.wait_for_timeout(sw.WARMUP_MS)
+        if not t2.looks_blocked(await pg.content()):
+            return True
+        if auto:
+            log(f"     auto-solving press-and-hold for {dom} ...")
+            return await auto_press_hold(pg, log)
         try:
             await pg.bring_to_front()
         except Exception:
             pass
-        if t2.looks_blocked(await pg.content()):
-            log(f"     >>> PRESS-AND-HOLD for {dom} in the window (up to {solve_wait}s)...")
-            for _ in range(max(1, solve_wait // SOLVE_POLL)):
-                await pg.wait_for_timeout(SOLVE_POLL * 1000)
-                if not t2.looks_blocked(await pg.content()):
-                    break
+        log(f"     >>> PRESS-AND-HOLD for {dom} in the window (up to {solve_wait}s)...")
+        for _ in range(max(1, solve_wait // SOLVE_POLL)):
+            await pg.wait_for_timeout(SOLVE_POLL * 1000)
+            if not t2.looks_blocked(await pg.content()):
+                break
         return not t2.looks_blocked(await pg.content())
     except Exception as e:
         log(f"     homepage {type(e).__name__}")
@@ -163,7 +236,7 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
                                 gate.clear()
                                 log(f"\n  ⏸  WALL on {dom} -- PAUSED. Press-and-hold to clear "
                                     f"it in the window (up to {args.solve_wait}s)...")
-                                if await solve_domain(ctx, dom, args.solve_wait, log):
+                                if await solve_domain(ctx, dom, args.solve_wait, log, auto=args.auto_solve):
                                     streak[dom], failed[0] = 0, 0
                                     log(f"  ▶  {dom} cleared -- resuming\n")
                                 else:
@@ -224,7 +297,7 @@ async def run(args, log):
                 cleared = {}
                 for dom in batch:
                     log(f"  {dom}  ({len(by[dom])} URLs)")
-                    if await solve_domain(ctx, dom, args.solve_wait, log):
+                    if await solve_domain(ctx, dom, args.solve_wait, log, auto=args.auto_solve):
                         cleared[dom] = by[dom]
                     else:
                         log(f"     still blocked -- skipping {dom}")
@@ -274,6 +347,9 @@ def main():
     ap.add_argument("--give-up", type=int, default=3,
                     help="stop after this many walls that won't clear / rounds that yield "
                          "nothing (the IP is flagged)")
+    ap.add_argument("--auto-solve", action="store_true",
+                    help="UNATTENDED: script the press-and-hold instead of waiting for you "
+                         "(best-effort; HUMAN Security may defeat it -- circuit-breaker stops it).")
     ap.add_argument("--list", action="store_true", help="print the plan and exit (no browser)")
     args = ap.parse_args()
     if not args.bin and not args.domains:
