@@ -15,11 +15,21 @@ we spread load WIDE instead of hammering one station. Each round:
   3. next batch.
 
 PAUSE-ON-WALL: if a station's wall re-appears mid-drain (--wall-kill same-word-count non-ok
-in a row -- clearance lapsed), the WHOLE drain PAUSES, brings the wall to the front, and
-waits for your press-and-hold; then it resumes -- "clear it and continue", not a dropped
-station or a VPN hop. FALLBACK: if a wall won't clear even after your hold --give-up times in
-a row, the IP is genuinely flagged at the vendor -> it stops (resumable; a break or VPN hop
-resets it) rather than trapping you in a hold loop.
+in a row -- clearance lapsed), the WHOLE drain PAUSES, reopens the ACTUAL failing article (not
+the homepage -- some sites clear the homepage but keep article walls, so a homepage solve
+falsely "succeeds"), brings it to the front, and waits for your press-and-hold; then it
+resumes -- "clear it and continue", not a dropped station or a VPN hop. FALLBACK: if a wall
+won't clear even after your hold --give-up times in a row, the IP is genuinely flagged at the
+vendor -> it stops (resumable; a break or VPN hop resets it) rather than trapping you in a
+hold loop.
+
+PAUSE-ON-THIN: bot walls repeat verbatim (same word count), but a metered SOFT wall / a JS
+under-render hands back a SHORT-but-varying page -- so the same-word rule misses it (the NYT
+case). After --thin-kill 'thin' results in a row from one station, the drain likewise PAUSES
+and reopens that article so you can reload (or press-and-hold) until it renders the FULL text,
+then resumes and re-captures it. Unlike a wall, a thin pause NEVER kills the domain: if it
+won't go full after MAX_RESOLVES nags (e.g. you stepped away), it stops pausing that station
+and just lets its thin URLs flow past -- so a few stubborn articles can't strand NYT.
 
 Audio is muted at the browser level (--mute-audio) so autoplay can't blast you. Checkpoints
 every 100 completions -> a Ctrl-C never loses the round. NOTE: spreading beats hammering but
@@ -144,31 +154,54 @@ def plan(args):
     return by, order, ledger
 
 
-async def solve_domain(ctx, dom, solve_wait, log, auto=False):
-    """Open the homepage; clear its press-and-hold. auto=False: bring it forward and poll
-    while YOU hold. auto=True: attempt the scripted hold (unattended). True if cleared."""
-    pg = await ctx.new_page()
+async def _page_state(pg):
+    """Classify the LIVE page exactly as the scraper would: 'blocked' (bot wall / too short
+    to be content), else extract + classify -> 'ok' (>=MIN_WORDS) / 'thin' / 'no_extract'."""
     try:
-        await pg.goto(f"https://www.{dom}/", wait_until="domcontentloaded",
-                      timeout=sw.NAV_TIMEOUT)
+        html = await pg.content()
+    except Exception:
+        return "blocked"
+    if t2.looks_blocked(html):
+        return "blocked"
+    try:
+        text, _ = sw.t1.extract(html)
+    except Exception:
+        text = ""
+    return sd.classify(text)[1]
+
+
+async def solve_domain(ctx, dom, solve_wait, log, auto=False, url=None):
+    """Open a page on the domain and wait until it renders a FULL article. With `url` we open
+    the ACTUAL failing article, not the homepage -- so a press-and-hold is solved where the
+    wall really is (e.g. Bloomberg's homepage clears but its articles don't, so a homepage
+    solve falsely "succeeds"), and a 'thin' under-render gets a window to RELOAD into the full
+    text. auto=False: bring it forward and poll while YOU hold/reload. auto=True: scripted hold
+    (unattended; only meaningful for a press-and-hold wall). True once the page reads as ok."""
+    pg = await ctx.new_page()
+    target = url or f"https://www.{dom}/"
+    try:
+        await pg.goto(target, wait_until="domcontentloaded", timeout=sw.NAV_TIMEOUT)
         await pg.wait_for_timeout(sw.WARMUP_MS)
-        if not t2.looks_blocked(await pg.content()):
+        st = await _page_state(pg)
+        if st == "ok":
             return True
-        if auto:
+        if auto and st == "blocked":
             log(f"     auto-solving press-and-hold for {dom} ...")
             return await auto_press_hold(pg, log)
         try:
             await pg.bring_to_front()
         except Exception:
             pass
-        log(f"     >>> PRESS-AND-HOLD for {dom} in the window (up to {solve_wait}s)...")
+        what = ("PRESS-AND-HOLD" if st == "blocked"
+                else "RELOAD until the full article loads")
+        log(f"     >>> {what} for {dom} in the window (up to {solve_wait}s)...")
         for _ in range(max(1, solve_wait // SOLVE_POLL)):
             await pg.wait_for_timeout(SOLVE_POLL * 1000)
-            if not t2.looks_blocked(await pg.content()):
-                break
-        return not t2.looks_blocked(await pg.content())
+            if await _page_state(pg) == "ok":
+                return True
+        return False
     except Exception as e:
-        log(f"     homepage {type(e).__name__}")
+        log(f"     {url or dom} {type(e).__name__}")
         return False
     finally:
         try:
@@ -207,6 +240,10 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
         queue.put_nowait(r)
     dom_sems = {d: asyncio.Semaphore(args.per_domain) for d in cleared}
     dead, streak, last, resolves = set(), defaultdict(int), {}, defaultdict(int)
+    thinrun = defaultdict(int)                   # consecutive 'thin' results (word count varies,
+                                                 # so tracked apart from the same-word wall rule)
+    nopause = set()                              # domains we've stopped THIN-pausing (gave up
+                                                 # re-soliciting a reload -> let thin URLs flow)
     gate = asyncio.Event(); gate.set()          # set = running; cleared = paused
     rlock = asyncio.Lock()
     stop, failed, done, okc = [False], [0], [0], [0]
@@ -229,28 +266,41 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
                      "mbfc_bin": r.get("mbfc_bin")}
                 rr = await sw.scrape_one(ctx, w, dom_sems[dom])      # fresh tab per URL
                 if rr["status"] == "ok":
-                    streak[dom] = 0
+                    streak[dom] = thinrun[dom] = 0
                 else:
+                    # standing rule: an identical page repeating verbatim == bot wall.
                     if last.get(dom) == rr["n_words"]:
                         streak[dom] += 1
                     else:
                         streak[dom], last[dom] = 1, rr["n_words"]
-                    if streak[dom] >= args.wall_kill and dom not in dead:
+                    # NEW: thin-in-a-row (under-render / metered soft-wall; word counts vary so
+                    # the same-word rule misses it -- this is the NYT case David flagged).
+                    thinrun[dom] = thinrun[dom] + 1 if rr["status"] == "thin" else 0
+                    walled = streak[dom] >= args.wall_kill
+                    thinned = thinrun[dom] >= args.thin_kill and dom not in nopause
+                    if (walled or thinned) and dom not in dead:
                         async with rlock:        # one re-solve at a time; everyone else pauses
                             if dom not in dead and not stop[0]:
                                 gate.clear()
                                 resolves[dom] += 1
-                                log(f"\n  ⏸  WALL on {dom} -- PAUSED. Press-and-hold to clear "
-                                    f"it in the window (up to {args.solve_wait}s)...")
+                                tag = (f"WALL ({streak[dom]}x @ {rr['n_words']}w)" if walled
+                                       else f"THIN ({thinrun[dom]} in a row)")
+                                log(f"\n  ⏸  {tag} on {dom} -- PAUSED. Clear it on the article "
+                                    f"in the window (up to {args.solve_wait}s)...")
+                                # solve on the ACTUAL failing URL, not the homepage
                                 if await solve_domain(ctx, dom, args.solve_wait, log,
-                                                      auto=args.auto_solve):
-                                    streak[dom], failed[0] = 0, 0
+                                                      auto=args.auto_solve, url=link):
+                                    streak[dom] = thinrun[dom] = failed[0] = 0
                                     log(f"  ▶  {dom} cleared -- resuming\n")
-                                    if resolves[dom] >= MAX_RESOLVES:    # keeps re-walling
-                                        dead.add(dom)
+                                    queue.put_nowait(r)      # re-capture the URL now it's clear
+                                    if walled and resolves[dom] >= MAX_RESOLVES:
+                                        dead.add(dom)        # clearance won't stick
                                         log(f"  {dom} re-walled {resolves[dom]}x -- skipping "
                                             f"its rest (clearance won't stick)")
-                                else:
+                                    gate.set()
+                                    queue.task_done()
+                                    continue                 # don't persist the failed result
+                                elif walled:                 # genuine bot wall -> skip domain
                                     dead.add(dom); failed[0] += 1
                                     log(f"  ✗  {dom} wouldn't clear -- skipping it "
                                         f"({failed[0]} in a row)")
@@ -260,6 +310,14 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
                                             f"even with a hold -- the IP is flagged at the bot "
                                             f"vendor. Stopping (resumable: take a break or hop "
                                             f"VPN, then rerun).")
+                                else:                        # thin timed out -- never kill the
+                                    thinrun[dom] = 0         # domain (NYT); just move on, and
+                                    if resolves[dom] >= MAX_RESOLVES:   # stop nagging if away
+                                        nopause.add(dom)
+                                        log(f"  …{dom} still thin after {resolves[dom]} pauses "
+                                            f"-- will stop pausing it (its URLs flow on)")
+                                    else:
+                                        log(f"  …{dom} still thin -- moving on")
                                 gate.set()
             ledger[rr["uuid"]] = rr              # persist immediately
             done[0] += 1; okc[0] += rr["status"] == "ok"
@@ -354,7 +412,13 @@ def main():
     ap.add_argument("--solve-wait", type=int, default=120,
                     help="seconds to wait for your press-and-hold per station")
     ap.add_argument("--wall-kill", type=int, default=3,
-                    help="pause to re-solve a station if its wall re-appears K-in-a-row")
+                    help="pause to re-solve a station if its wall re-appears K-in-a-row "
+                         "(same word count = an identical bot-wall page)")
+    ap.add_argument("--thin-kill", type=int, default=3,
+                    help="pause the whole run after K 'thin' (under-rendered) results in a row "
+                         "from one station and reopen the article so you can reload/solve it "
+                         "until it renders full (the NYT/metered-soft-wall case). Never kills "
+                         "the domain -- after MAX_RESOLVES vain pauses it just lets thin flow.")
     ap.add_argument("--give-up", type=int, default=3,
                     help="stop after this many walls that won't clear / rounds that yield "
                          "nothing (the IP is flagged)")
