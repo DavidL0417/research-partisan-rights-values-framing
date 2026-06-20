@@ -50,6 +50,8 @@ import scrape_driver as sd
 from patchright.async_api import async_playwright
 
 SOLVE_POLL = 5      # seconds between checks while you solve
+MAX_RESOLVES = 3    # give up on a station after this many pause-solve cycles (clearance won't
+                    # stick -> stop re-solving it, esp. in --auto-solve so it can't loop)
 # challenge-widget iframe URL fingerprints (HUMAN Security / PerimeterX press-and-hold)
 CHALLENGE_HOSTS = ("humansecurity", "perimeterx", "px-cloud", "px-cdn", "pxchk",
                    "captcha", "challenge")
@@ -201,7 +203,7 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
     for r in work:
         queue.put_nowait(r)
     dom_sems = {d: asyncio.Semaphore(args.per_domain) for d in cleared}
-    dead, streak, last = set(), defaultdict(int), {}
+    dead, streak, last, resolves = set(), defaultdict(int), {}, defaultdict(int)
     gate = asyncio.Event(); gate.set()          # set = running; cleared = paused
     rlock = asyncio.Lock()
     stop, failed, done, okc = [False], [0], [0], [0]
@@ -234,11 +236,17 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
                         async with rlock:        # one re-solve at a time; everyone else pauses
                             if dom not in dead and not stop[0]:
                                 gate.clear()
+                                resolves[dom] += 1
                                 log(f"\n  ⏸  WALL on {dom} -- PAUSED. Press-and-hold to clear "
                                     f"it in the window (up to {args.solve_wait}s)...")
-                                if await solve_domain(ctx, dom, args.solve_wait, log, auto=args.auto_solve):
+                                if await solve_domain(ctx, dom, args.solve_wait, log,
+                                                      auto=args.auto_solve):
                                     streak[dom], failed[0] = 0, 0
                                     log(f"  ▶  {dom} cleared -- resuming\n")
+                                    if resolves[dom] >= MAX_RESOLVES:    # keeps re-walling
+                                        dead.add(dom)
+                                        log(f"  {dom} re-walled {resolves[dom]}x -- skipping "
+                                            f"its rest (clearance won't stick)")
                                 else:
                                     dead.add(dom); failed[0] += 1
                                     log(f"  ✗  {dom} wouldn't clear -- skipping it "
