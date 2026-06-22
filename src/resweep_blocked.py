@@ -46,9 +46,14 @@ def select(ledger, args):
 
 
 def sweep_domain(dom, rows, links, wall_kill):
-    """Sequential per-domain pass with the standing 3x same-word-count wall skip. Returns a list
-    of (uuid, status, n_words, mbfc_bin, text_or_None) -- text only when it came back ok."""
-    out, streak, last = [], 0, None
+    """Sequential per-domain pass. Returns a list of (uuid, status, n_words, mbfc_bin,
+    text_or_None) -- text only when it came back ok.
+
+    Skip the domain's rest only after `wall_kill` consecutive HARD blocks (a real wall returns
+    a challenge for everything). 404s and thin are scattered dead-links / short pages, NOT a
+    wall signal -- counting them (as the first version did) prematurely killed domains like
+    oregonlive that are mostly accessible. ok resets the streak; thin/http_error are neutral."""
+    out, streak = [], 0
     for r in rows:
         u = r["uuid"]
         url = links.get(u)
@@ -73,12 +78,12 @@ def sweep_domain(dom, rows, links, wall_kill):
                 text = None
         out.append((u, st, nw, r.get("mbfc_bin"), text))
         if st == "ok":
-            streak, last = 0, None
-        else:                                  # same identical page repeating == real wall
-            streak = streak + 1 if last == nw else 1
-            last = nw
-            if streak >= wall_kill:
-                break                          # leave the rest untouched (recoverable later)
+            streak = 0
+        elif st == "blocked":                  # only a HARD wall counts toward the skip
+            streak += 1
+            if wall_kill and streak >= wall_kill:
+                break                          # genuinely walled -> leave rest for Tier-2
+        # thin / http_error / fetch_error: neither confirm nor deny a wall -> streak unchanged
     return out
 
 
