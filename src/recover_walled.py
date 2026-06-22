@@ -67,6 +67,37 @@ MAX_RESOLVES = 3    # give up on a station after this many pause-solve cycles (c
 CHALLENGE_HOSTS = ("humansecurity", "perimeterx", "px-cloud", "px-cdn", "pxchk",
                    "captcha", "challenge")
 
+# --- manual "this domain is fine" bypass -------------------------------------------------- #
+# While seeding/solving, press Enter in the terminal to mark the domain currently in front as
+# already-accessible -- overriding a FALSE 'blocked' read (looks_blocked tripping on a page you
+# can plainly see loaded). Provisional by nature: if that domain later trips the wall detector
+# during the drain, it re-blocks and pauses as usual ("only until it bot-blocks us again").
+_enter = asyncio.Event()
+_ENTER_ON = False                  # True once a tty stdin listener is wired (else the hint hides)
+
+
+def _install_enter_listener():
+    """Wire Enter-key presses on stdin into _enter. No-op (returns False) when stdin isn't an
+    interactive tty -- e.g. an unattended background run -- so it never interferes there."""
+    global _ENTER_ON
+    if not sys.stdin or not sys.stdin.isatty():
+        return False
+    try:
+        loop = asyncio.get_running_loop()
+
+        def _on_stdin():
+            try:
+                sys.stdin.readline()       # consume the line so the reader doesn't re-fire
+            except Exception:
+                pass
+            _enter.set()
+
+        loop.add_reader(sys.stdin.fileno(), _on_stdin)
+        _ENTER_ON = True
+        return True
+    except Exception:
+        return False
+
 
 async def _challenge_xy(page):
     """Best-effort center of the press-and-hold widget: the challenge iframe's box, else a
@@ -171,20 +202,28 @@ async def _page_state(pg):
     return sd.classify(text)[1]
 
 
-async def solve_domain(ctx, dom, solve_wait, log, auto=False, url=None):
-    """Open a page on the domain and wait until it renders a FULL article. With `url` we open
-    the ACTUAL failing article, not the homepage -- so a press-and-hold is solved where the
-    wall really is (e.g. Bloomberg's homepage clears but its articles don't, so a homepage
-    solve falsely "succeeds"), and a 'thin' under-render gets a window to RELOAD into the full
-    text. auto=False: bring it forward and poll while YOU hold/reload. auto=True: scripted hold
-    (unattended; only meaningful for a press-and-hold wall). True once the page reads as ok."""
+async def solve_domain(ctx, dom, solve_wait, log, auto=False, url=None, need_full=False):
+    """Open a page on the domain and wait until it's usable, then return True.
+
+    need_full=False (homepage SEED, or a press-and-hold re-solve): "usable" = simply NOT blocked.
+        A homepage has no 200-word article body, so requiring a FULL article here was the bug
+        that made plainly-accessible homepages sit at "waiting for authorization" then skip.
+    need_full=True (a THIN under-render pause): "usable" = renders the FULL article (>=MIN_WORDS),
+        giving you a window to RELOAD it into the real text.
+
+    With `url` we open the ACTUAL failing article, not the homepage (some sites clear the
+    homepage but keep article walls, e.g. Bloomberg). auto=True scripts the hold (unattended).
+    You can also press Enter in the terminal to mark the domain already-fine (manual override)."""
+    def _usable(st):
+        return st == "ok" if need_full else st != "blocked"
+
     pg = await ctx.new_page()
     target = url or f"https://www.{dom}/"
     try:
         await pg.goto(target, wait_until="domcontentloaded", timeout=sw.NAV_TIMEOUT)
         await pg.wait_for_timeout(sw.WARMUP_MS)
         st = await _page_state(pg)
-        if st == "ok":
+        if _usable(st):
             return True
         if auto and st == "blocked":
             log(f"     auto-solving press-and-hold for {dom} ...")
@@ -193,12 +232,21 @@ async def solve_domain(ctx, dom, solve_wait, log, auto=False, url=None):
             await pg.bring_to_front()
         except Exception:
             pass
-        what = ("PRESS-AND-HOLD" if st == "blocked"
-                else "RELOAD until the full article loads")
-        log(f"     >>> {what} for {dom} in the window (up to {solve_wait}s)...")
+        hint = "   [or press Enter here if it already looks fine]" if _ENTER_ON else ""
+        if st == "blocked":
+            log(f"     ⛔ {dom}: PRESS-AND-HOLD the wall in the window{hint} "
+                f"(up to {solve_wait}s)...")
+        else:
+            log(f"     ◻ {dom}: RELOAD until the full article loads in the window "
+                f"(up to {solve_wait}s)...")
+        _enter.clear()                            # drop any stale press from a prior domain
         for _ in range(max(1, solve_wait // SOLVE_POLL)):
             await pg.wait_for_timeout(SOLVE_POLL * 1000)
-            if await _page_state(pg) == "ok":
+            if _enter.is_set():                   # manual "this one's fine" override
+                _enter.clear()
+                log(f"     ⏭  you marked {dom} OK -- continuing (until it re-blocks)")
+                return True
+            if _usable(await _page_state(pg)):
                 return True
         return False
     except Exception as e:
@@ -289,9 +337,11 @@ async def drain_interleaved(ctx, cleared, links, ledger, args, log):
                                        else f"THIN ({thinrun[dom]} in a row)")
                                 log(f"\n  ⏸  {tag} on {dom} -- PAUSED. Clear it on the article "
                                     f"in the window (up to {args.solve_wait}s)...")
-                                # solve on the ACTUAL failing URL, not the homepage
+                                # solve on the ACTUAL failing URL, not the homepage; a thin
+                                # pause needs the FULL article back, a wall just needs unblocked
                                 if await solve_domain(ctx, dom, args.solve_wait, log,
-                                                      auto=args.auto_solve, url=link):
+                                                      auto=args.auto_solve, url=link,
+                                                      need_full=(thinned and not walled)):
                                     streak[dom] = thinrun[dom] = failed[0] = 0
                                     log(f"  ▶  {dom} cleared -- resuming\n")
                                     queue.put_nowait(r)      # re-capture the URL now it's clear
@@ -360,6 +410,9 @@ async def run(args, log):
             t2.PROFILE_DIR, channel="chrome", headless=False, no_viewport=True,
             args=["--mute-audio"])             # silence autoplay that slips the media block
         await ctx.route("**/*", sw.block_assets)
+        if _install_enter_listener():
+            log("  [tip] press Enter in this terminal to mark the domain in front as "
+                "already-fine\n")
         try:
             for start in range(0, len(order), args.batch):
                 batch = order[start:start + args.batch]
@@ -367,11 +420,12 @@ async def run(args, log):
                 log(f"=== round {rnd}: seed {len(batch)} stations (press-and-hold each) ===")
                 cleared = {}
                 for dom in batch:
-                    log(f"  {dom}  ({len(by[dom])} URLs)")
+                    log(f"  • {dom}  ({len(by[dom])} URLs)")
                     if await solve_domain(ctx, dom, args.solve_wait, log, auto=args.auto_solve):
                         cleared[dom] = by[dom]
+                        log(f"     ✓ {dom} accessible -- queued for drain")
                     else:
-                        log(f"     still blocked -- skipping {dom}")
+                        log(f"     ✗ {dom} blocked/timed out -- skipping")
                 if not cleared:
                     dead_rounds += 1
                     log(f"  round {rnd}: 0 stations cleared")
