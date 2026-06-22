@@ -57,6 +57,7 @@ Outputs:
 """
 import argparse
 import os
+import re
 import time
 from urllib.parse import urlparse
 
@@ -79,13 +80,35 @@ FLAGSHIPS = ["nytimes.com", "wsj.com", "washingtonpost.com", "bloomberg.com"]
 AUTH_SITES = FLAGSHIPS + ["dailywire.com", "theepochtimes.com"]
 WARMUP_MS = 8_000                              # homepage settle to clear the bot sensor
 RETRY_WAITS = (SETTLE_MS, 9_000, 14_000)       # escalating settle on a repeated challenge
-BLOCK_MARKERS = (                              # challenge / access-denied interstitials
+# Challenge detection is TWO-TIER on purpose. Bot-vendor SCRIPT/endpoint names ship on NORMAL
+# pages too -- e.g. Advance Local (oregonlive / al.com / masslive / nj.com / mlive / pennlive /
+# cleveland.com ...) embeds the DataDome script on EVERY article -- so the bare string
+# "datadome" is NOT evidence of a wall. Matching it blindly false-flagged thousands of
+# fully-accessible articles as `blocked` (and 3 in a row then tripped the same-word-count rule,
+# skipping whole domains). So we separate:
+STRONG_MARKERS = (             # interstitial TEXT that only shows ON a challenge/deny page
     "access denied", "pardon our interruption", "just a moment",
     "verify you are human", "are you a human", "enable javascript and cookies",
-    "px-captcha", "/sorry/index", "reference #", "request unsuccessful",
-    "press & hold", "press and hold", "humansecurity",   # HUMAN/PerimeterX press-and-hold
-    "datadome", "captcha-delivery", "geo.captcha",        # NYT DataDome CAPTCHA
+    "/sorry/index", "request unsuccessful",
+    "press & hold", "press and hold",                    # HUMAN/PerimeterX press-and-hold
 )
+SCRIPT_MARKERS = (             # vendor SCRIPT/endpoint names -- present on normal pages too
+    "datadome", "humansecurity", "captcha-delivery", "geo.captcha", "px-captcha",
+    "reference #",             # Akamai error ref (also weak: can appear in real copy)
+)
+BLOCK_MARKERS = STRONG_MARKERS + SCRIPT_MARKERS          # back-compat alias
+MIN_VISIBLE_WORDS = 50         # a bare challenge/deny interstitial carries almost no body text;
+                               # any real page (article + nav + footer) clears this easily
+
+_SCRIPT_STYLE_RE = re.compile(r"<(script|style|noscript)\b[^>]*>.*?</\1>", re.I | re.S)
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _visible_words(html):
+    """Rough count of human-visible words: drop <script>/<style> bodies and all tags, count
+    what's left. Cheap content/no-content discriminator (not a full extraction)."""
+    s = _SCRIPT_STYLE_RE.sub(" ", html)
+    return len(_TAG_RE.sub(" ", s).split())
 
 
 def open_context(p, user_data_dir, headless):
@@ -129,11 +152,21 @@ def login(user_data_dir, sites=AUTH_SITES):
 
 
 def looks_blocked(html):
-    """True if the page is a bot-challenge / access-denied interstitial, not content."""
+    """True only if the page is a bot-challenge / access-denied INTERSTITIAL, not real content.
+
+    - STRONG markers (interstitial text like 'press & hold', 'verify you are human') => wall.
+    - SCRIPT markers (vendor script names like 'datadome') => wall ONLY when the page also has
+      almost no visible body text. A real challenge page is nearly empty; an article that merely
+      *embeds* the vendor's script (Advance Local et al.) is full of text and is NOT a wall.
+    """
     if not html or len(html) < 2000:
         return True
     h = html[:6000].lower()
-    return any(m in h for m in BLOCK_MARKERS)
+    if any(m in h for m in STRONG_MARKERS):
+        return True
+    if any(m in h for m in SCRIPT_MARKERS):
+        return _visible_words(html) < MIN_VISIBLE_WORDS
+    return False
 
 
 def warm_up(pg, domains, log, solve_wait=0, solve_domains=None):
