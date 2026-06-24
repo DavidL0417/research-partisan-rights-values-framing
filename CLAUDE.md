@@ -71,13 +71,14 @@ ideologically different U.S. news outlets frame the same policy controversies th
   machine) → NYT babysit (`scrape_driver.py --domains nytimes.com --solve-wait 120`). Then the unstarted
   measurement half (Stage-2 issue-confirm, PVD, rights, affected parties, validation, aggregation) —
   buildable now on the 188K retrieved texts.
-- **PVD values track DONE + VALIDATED (2026-06-18):** `src/pvd_score.py` built per
+- **PVD values track DONE + VALIDATED + RE-RUN ON FULL CORPUS (2026-06-23):** `src/pvd_score.py` built per
   **[6.18 - PVD Values Track Build Brief.md](<6.18 - PVD Values Track Build Brief.md>)** (all 5 locked
-  decisions). Scored all 188,391 Tier-1 articles (~55s, deterministic, no LLM) → `data/processed/
-  pvd_scores.csv` + `outputs/reports/pvd_scores.txt`. **Known-groups decision gate PASSES 4/4** (left
-  L/LC lead universalism & benevolence; right R/RC lead security & tradition) → values arm banked.
-  Idempotent — re-run as-is after Tier-2. Remaining nice-to-haves: lemmatization sensitivity check;
-  re-run post-Tier-2. The other measurement arms (rights, affected parties) are still unstarted (LLM tracks).
+  decisions). Originally scored 188,391 Tier-1; **re-run on the full Tier-1+Tier-2 corpus → 222,805 articles**
+  (~72s, deterministic, no LLM) → `data/processed/pvd_scores.csv` + `outputs/reports/pvd_scores.txt`.
+  **Known-groups decision gate still PASSES 4/4 at full scale** (left L/LC lead universalism & benevolence;
+  right R/RC lead security & tradition) — Tier-2 did not perturb the values arm. Whole downstream chain
+  (`pvd_word_skew.py` → `build_fig_*`) also re-run. Remaining nice-to-have: lemmatization sensitivity check.
+  The other measurement arms (rights, affected parties) are still unstarted (LLM tracks) — that's the next half.
 - **PVD word-level diagnostic (2026-06-18):** `src/pvd_word_skew.py` — per-WORD left/right lean (left={L,LC},
   right={R,RC}) for all 1,068 dictionary words: log2 rate-ratio + Monroe et al. "Fightin' Words" log-odds z.
   Single pass emits **4 scopes** (whole corpus + per-issue immigration / reproductive_rights / lgbtq) →
