@@ -1,10 +1,10 @@
 PVD VALUES TRACK — SCORING REPORT
 ========================================================================
-articles scored ............. 188,391
-median total words/article .. 606
-median value-words/article .. 37
+articles scored ............. 222,805
+median total words/article .. 615
+median value-words/article .. 38
 articles with W == 0 ........ 0 (0.00%)
-articles with 0 value-words . 26 (0.01%)
+articles with 0 value-words . 30 (0.01%)
 
 Tokenizer: lowercase -> [a-z]+ runs (apostrophes/hyphens are boundaries).
 Matching:  exact word-form, no stemming (dict = full forms, 0 wildcards).
@@ -12,16 +12,16 @@ Matching:  exact word-form, no stemming (dict = full forms, 0 wildcards).
 PER-VALUE FREQUENCY (whole corpus)
 ------------------------------------------------------------------------
 value               total hits      mean APS      mean RES
-self_direction       1,234,253       0.00833      0.002091
-stimulation            439,414       0.00286     -0.003385
-hedonism               301,523       0.00208     -0.004159
-achievement            753,023       0.00517     -0.001072
-power                  922,451       0.00631      0.000068
-security             1,050,953       0.00742      0.001181
-conformity           1,547,674       0.01076      0.004519
-tradition              379,883       0.00245     -0.003792
-benevolence          1,128,958       0.00750      0.001261
-universalism         1,372,499       0.00953      0.003289
+self_direction       1,487,242       0.00832      0.002050
+stimulation            528,682       0.00286     -0.003406
+hedonism               361,095       0.00205     -0.004215
+achievement            907,814       0.00514     -0.001129
+power                1,120,103       0.00635      0.000082
+security             1,274,100       0.00755      0.001279
+conformity           1,874,518       0.01090      0.004636
+tradition              446,282       0.00237     -0.003892
+benevolence          1,343,235       0.00744      0.001174
+universalism         1,671,093       0.00969      0.003420
 
 KNOWN-GROUPS DECISION GATE  (mean RES by MBFC bin)
 ------------------------------------------------------------------------
@@ -29,11 +29,11 @@ Prediction: L/LC -> higher universalism & benevolence;
             R/RC -> higher security & tradition.
 
 bin           n  universalism   benevolence      security     tradition
-L        28,521      0.003717      0.001860      0.000381     -0.003940
-LC       46,110      0.003278      0.001753      0.000909     -0.003812
-LB       27,768      0.003976      0.001700      0.001688     -0.004284
-RC       26,214      0.002813      0.000774      0.001776     -0.004104
-R        59,778      0.002983      0.000605      0.001275     -0.003341
+L        29,869      0.004026      0.001831      0.000758     -0.004097
+LC       57,303      0.003377      0.001514      0.000886     -0.003840
+LB       41,840      0.004001      0.001431      0.001839     -0.004375
+RC       27,619      0.002877      0.000723      0.001663     -0.004110
+R        66,174      0.003043      0.000610      0.001339     -0.003447
 
 DIRECTIONAL CHECK  (left={L,LC} vs right={R,RC} cluster means)
   universalism  left>right  PASS
