@@ -49,9 +49,14 @@ OUT_HTML = config.REPO_ROOT / "results" / "pvd_word_baseline_flip.html"
 # Curated. The grouping is editorial; numbers are derived from the CSVs. The first
 # group's rows are re-sorted by how badly the headline misleads: primarily by how
 # many issues CROSS to the opposite side of the baseline, then by max deviation.
+# Balanced on purpose: the flip group holds an equal number of RIGHT-baseline words
+# (red bar, flips left — crisis/parents/barrier) and LEFT-baseline words (blue bar,
+# flips right — love/humanity/traditional), so the figure shows that the aggregate
+# hides flips on BOTH sides, not just the right. The controls are one-each too
+# (care left / radical right). Numbers are still derived live from the CSVs.
 GROUPS = [
     ("The headline hides a flip",
-     ["crisis", "wages", "father", "dignity", "humanity", "church", "fairness", "parents"]),
+     ["crisis", "parents", "barrier", "love", "humanity", "traditional"]),
     ("Consistent — no flip", ["care", "radical"]),
 ]
 
@@ -59,8 +64,8 @@ TITLE = "When the average lies — a word's overall lean vs. its lean by issue"
 SUBTITLE = (
     "The bar is each word's partisan lean across all coverage (the headline number); the dots show its lean "
     "within each issue. When the dots sit on the other side of “balanced” from the bar, the overall average "
-    "hides an issue-by-issue flip. 2023–2025. Source: SURG / CCPP Lab. Tentative — Tier-1 corpus; rerun after "
-    "Tier-2."
+    "hides an issue-by-issue flip. 2023–2025. Source: SURG / CCPP Lab. Full corpus (222,805 articles, "
+    "Tier-1 + Tier-2)."
 )
 
 
