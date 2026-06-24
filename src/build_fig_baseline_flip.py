@@ -49,15 +49,21 @@ OUT_HTML = config.REPO_ROOT / "results" / "pvd_word_baseline_flip.html"
 # Curated. The grouping is editorial; numbers are derived from the CSVs. The first
 # group's rows are re-sorted by how badly the headline misleads: primarily by how
 # many issues CROSS to the opposite side of the baseline, then by max deviation.
-# Balanced on purpose: the flip group holds an equal number of RIGHT-baseline words
-# (red bar, flips left — crisis/parents/barrier) and LEFT-baseline words (blue bar,
-# flips right — love/humanity/traditional), so the figure shows that the aggregate
-# hides flips on BOTH sides, not just the right. The controls are one-each too
-# (care left / radical right). Numbers are still derived live from the CSVs.
+# Balanced on purpose, and faithful to the data:
+#  - Flip group: equal RIGHT-baseline (crisis/parents/barrier, flip left) and
+#    LEFT-baseline (love/humanity/traditional, flip right) words. By construction
+#    flippers are WEAK-baseline on both sides (the floor effect — a strongly-leaning
+#    word is too far from balanced to cross): across all 619 reliable words only
+#    1/17 strong-left and 1/20 strong-right words flip, so there is NO representative
+#    "strong word that flips" on EITHER side to show here.
+#  - Controls: one STRONG, stable signature word per side — equality (2.4x left,
+#    never crosses) mirrored against radical (3x right, never crosses) — so the
+#    figure shows both poles own a strong consistent core, not just the right.
+# Numbers are still derived live from the CSVs.
 GROUPS = [
     ("The headline hides a flip",
      ["crisis", "parents", "barrier", "love", "humanity", "traditional"]),
-    ("Consistent — no flip", ["care", "radical"]),
+    ("Consistent — no flip", ["equality", "radical"]),
 ]
 
 TITLE = "When the average lies — a word's overall lean vs. its lean by issue"
