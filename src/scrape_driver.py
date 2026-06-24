@@ -237,6 +237,10 @@ def main():
                     help="MOP-UP: re-attempt URLs that already failed at Tier 2 (blocked/thin "
                          "flagship walls the swarm skipped). Skips Tier 1; pair with --domains "
                          "+ --solve-wait to clear flagship press-and-holds by hand.")
+    ap.add_argument("--report-only", action="store_true",
+                    help="Regenerate outputs/reports/scrape_retention.txt from the full ledger "
+                         "WITHOUT scraping. Use after recovery/mop-up runs (which only touch a "
+                         "subset) left the report reflecting that subset instead of the whole corpus.")
     args = ap.parse_args()
     os.makedirs(FULLTEXT_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)
@@ -247,6 +251,10 @@ def main():
     frame = load_frame(args)
     ledger = load_ledger()
     log(f"frame: {len(frame):,} URLs | ledger has {len(ledger):,} prior outcomes")
+
+    if args.report_only:                       # rebuild the report over the full frame, no scraping
+        report(frame, ledger, log)
+        return
 
     if not args.retry_blocked:                 # mop-up candidates are already in the ledger
         run_tier1(frame, ledger, args.tier1_workers, log)

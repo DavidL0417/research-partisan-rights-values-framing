@@ -2,47 +2,47 @@ FULL-TEXT RETENTION  (the sampling-frame balance check)
 
 == RETENTION BY MBFC BIN ==
 bin    attempted  retrieved  retention
-L         32,875     28,521      86.8%
-LC        61,820     46,104      74.6%
-LB        55,219     27,764      50.3%
-RC        30,860     26,214      84.9%
-R         73,114     59,778      81.8%
-ALL      253,888    188,381      74.2%
+L         32,875     29,869      90.9%
+LC        61,820     57,300      92.7%
+LB        55,219     41,832      75.8%
+RC        30,860     27,619      89.5%
+R         73,114     66,174      90.5%
+ALL      253,888    222,794      87.8%
 
-  LEFT-lean (L+LC) retention : 78.8%
-  RIGHT-lean (R+RC) retention: 82.7%
-  pole gap                   : 3.9 pts
+  LEFT-lean (L+LC) retention : 92.1%
+  RIGHT-lean (R+RC) retention: 90.2%
+  pole gap                   : 1.8 pts
 
 == RETRIEVED BY TIER ==
-  tier 1: 188,314
-  tier 2: 67
+  tier 1: 188,510
+  tier 2: 34,284
 
 == STATUS COUNTS ==
-  ok          : 188,381
-  http_error  : 32,554
-  thin        : 30,883
-  no_extract  : 1,344
-  fetch_error : 725
-  nav_error   : 1
+  ok          : 222,794
+  skipped     : 19,471
+  thin        : 10,478
+  blocked     : 1,024
+  nav_error   : 78
+  no_extract  : 43
 
 == WORST DOMAINS (>=10 attempts, lowest retention) ==
-  wcia.com                      0/159  = 0%
-  redvoicemedia.com             0/16   = 0%
-  qz.com                        0/10   = 0%
-  fourstateshomepage.com        0/27   = 0%
-  politicalflare.com            0/122  = 0%
-  policetribune.com             0/16   = 0%
-  cbs8.com                      0/97   = 0%
-  wlfi.com                      0/20   = 0%
-  palestinechronicle.com        0/16   = 0%
-  washingtonpress.com           0/195  = 0%
-  fox40.com                     0/24   = 0%
-  fox43.com                     0/17   = 0%
-  ourquadcities.com             0/13   = 0%
-  fox4now.com                   0/23   = 0%
-  wdtn.com                      0/66   = 0%
-  fox59.com                     0/102  = 0%
-  occupydemocrats.com           0/174  = 0%
-  wnct.com                      0/13   = 0%
-  wnep.com                      0/57   = 0%
+  telegraph.co.uk               0/33   = 0%
+  rochesterfirst.com            0/75   = 0%
+  counton2.com                  0/50   = 0%
+  thefederalistpapers.org       0/41   = 0%
+  thegailygrind.com             0/12   = 0%
+  thegreggjarrett.com           0/19   = 0%
+  wric.com                      0/73   = 0%
+  thejewishvoice.com            0/13   = 0%
+  theleoterrell.com             0/19   = 0%
+  thepoliticalinsider.com       0/216  = 0%
+  theragingpatriot.org          0/30   = 0%
+  triblive.com                  0/80   = 0%
+  tristatehomepage.com          0/85   = 0%
   christianpost.com             0/815  = 0%
+  uniteamericafirst.com         0/14   = 0%
+  verifythis.com                0/22   = 0%
+  centralillinoisproud.com      0/92   = 0%
+  wabcradio.com                 0/13   = 0%
+  wfmynews2.com                 0/87   = 0%
+  wlfi.com                      0/20   = 0%
