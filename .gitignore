@@ -45,4 +45,4 @@ outputs/diag/
 results/stance_pilot_coder.html
 
 # Coder's exported labels land here by default; the curated copy lives in data/pilot/
-/stance_pilot_labels.json
+/stance_pilot_labels*.json
