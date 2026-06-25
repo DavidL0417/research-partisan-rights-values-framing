@@ -1,7 +1,9 @@
-# Stance Codebook (PVD values audit) — v0.2
+# Stance Codebook (PVD values audit) — v0.2.1
 
-> **Status:** v0.2 (2026-06-24) — supersedes v0.1. **Two-axis redesign**, prompted by the pilot's very first
-> instance: **stance (valence)** and **voice (attribution)** are now coded **separately**. v0.1 crammed them
+> **Status:** v0.2.1 (2026-06-24). **v0.2.1 clarification:** code the paragraph's *own* framing — a face-neutral
+> passage is `neutral-reference`; never infer the article's thesis (rule of thumb: *"if you'd need to know who
+> wrote it, it's neutral-reference"*). See §1 rule 5, §3, §6g. **v0.2 redesign** (two axes + blind coding) was
+> prompted by the pilot's very first instance: **stance (valence)** and **voice (attribution)** are now coded **separately**. v0.1 crammed them
 > into one 5-way label, which forced a false either/or — "Critics of these restrictions argue they're
 > unworkable" is *both* `oppose-critique` *and* attributed. Also new: **coding is blind to outlet/pole**, so
 > stance is read from the text and only *then* compared to pole (using pole to pick a label is circular and
@@ -35,8 +37,12 @@ workhorse; this audit asks, sample by sample, whether its word-counts mean what 
    and voids the audit. We compare your stance labels to pole *afterward* — that comparison is the finding.
 4. **Stance and voice are independent.** An attributed quote still carries a valence — record both. ("Critics
    argue the restrictions are unworkable" = `oppose-critique` + `attributed`.)
-5. **Evidence from the paragraph; full article as context.** The article is provided so framing is understood,
-   but anchor the call in the paragraph being coded.
+5. **Code the paragraph's OWN framing; the article is context, not the verdict.** Anchor the call in the
+   paragraph being coded. Use the full article only to (a) resolve what a reference/pronoun points to or
+   (b) catch sarcasm that inverts the literal meaning — **not** to infer the article's overall thesis and
+   override a face-neutral paragraph. A neutrally-worded passage is `neutral-reference` even if you suspect the
+   wider article leans. **Rule of thumb: if you catch yourself thinking "I'd need to know who wrote this," the
+   answer is `neutral-reference`.**
 6. **The at-risk words are the point; flag ambiguity.** Sampling oversamples the flagged contradiction-words
    (*restrictions, health, marriage, parents, protect*…) — expect a value-word used *against* its value.
    Genuinely ambiguous cases get a **low-confidence** flag, never a forced guess.
@@ -74,7 +80,9 @@ workhorse; this audit asks, sample by sample, whether its word-counts mean what 
    - Not genuine → **`exclude`**. Stop (no voice needed).
 3. **Axis 1 — valence:** how does the paragraph frame the value? Positive → `endorse`; negative →
    `oppose-critique`; none/descriptive → `neutral-reference`. *(Code the valence the paragraph conveys, even if
-   it sits inside a quote — see Axis 2.)*
+   it sits inside a quote — see Axis 2.)* If the paragraph carries **no evaluative loading on its own**, it is
+   `neutral-reference` — a real, common, informative answer (likely the plurality), not a failure to decide.
+   When you genuinely can't tell even paragraph-intrinsically, use `neutral-reference` + **low confidence** + a note.
 4. **Axis 2 — voice:** is the value-talk the article's own narration (`outlet's own framing`) or in reported
    speech — quotes, "X said," "critics argue," "according to" (`attributed to a quoted source`)?
 5. Record **confidence** (§8) + a one-line **note** (especially for low-confidence / hard cases).
@@ -152,6 +160,13 @@ the **dominant** framing and set the **low-confidence / hard** flag. (We keep Ax
 **(f) Sarcasm / irony.** Code the *intended* stance ("what a *triumph* of **tradition**," said mockingly →
 oppose-critique). Flag low-confidence if the irony is uncertain.
 
+**(g) Paragraph-intrinsic — neutral is a real answer (the strawman trap).** Much news value-talk is neutral
+description (a bill's text, a lawsuit's claims, a procedural recap). Coding it `neutral-reference` is correct
+and expected — likely the plurality of labels. Do **not** try to divine whether a face-neutral paragraph is
+secretly a strawman for the article's opposing thesis: that requires guessing the author, it's unreliable, and
+it's not the construct. We measure whether *this passage* expresses a stance toward the value; "often it
+doesn't" is itself a finding about PVD salience (salience ≠ stance, made concrete).
+
 ---
 
 ## 7. Value reference (the five in scope) — to confirm genuine invocation
@@ -204,6 +219,11 @@ cases); kept separate from the held-out gold set.
 
 **Resolved in v0.2:** own-side vs other-side quotes (now just `attributed`, pole-independent); the
 attribution-vs-valence either/or (now two independent axes); circularity risk (blind coding).
+
+**Emerging finding (from pilot coding):** a large share of value-talk is paragraph-intrinsically
+*neutral/indeterminate* — PVD salience frequently carries **no clear stance**. Consider in v0.3 whether to
+split `neutral-reference` into "confident-neutral" vs "indeterminate / can't-tell" (confidence already
+partially captures this).
 
 **Still open:**
 1. **In the final salience-correction, how do `attributed` instances count** toward an outlet's value profile —

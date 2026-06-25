@@ -34,6 +34,29 @@ label?); neutral↔endorse/oppose threshold; exclude-by-type; real pilot paragra
 
 ---
 
+## stance_codebook.md — v0.2.1 (clarification) · 2026-06-24
+
+**Paragraph-intrinsic coding rule** — second issue surfaced by pilot coding: for many procedural/descriptive
+paragraphs the coder "genuinely cannot tell" the stance without guessing the article's thesis (and thus the
+author) — e.g. a neutral recap of a bill's text or a lawsuit's claims that might be a strawman for the
+article's opposing argument.
+
+**Clarification (no label change):** code the paragraph's **own framing**; a face-neutral passage is
+`neutral-reference` even if the wider article leans. The full article is context for resolving references and
+catching sarcasm **only** — never for importing the thesis onto a neutral paragraph. Rule of thumb: *"if you'd
+need to know who wrote it, it's neutral-reference."* Genuinely ambiguous → `neutral-reference` + low confidence
++ note. (Edits: §1 rule 5, §3 step 3, new §6g, §10.)
+
+**Why (triage cause: codebook design / ambiguity):** the unit is the paragraph, but coders were reaching for
+article-level rhetorical function — unreliable and not the construct. Paragraph-intrinsic coding is tractable,
+reproducible (matters for solo + for the LLM), and honest: "much PVD salience is neutral description" is the
+finding, not a failure.
+
+**Emerging finding:** likely plurality of value-talk is paragraph-intrinsically neutral/indeterminate →
+salience ≠ stance, made concrete. v0.3 may split `neutral-reference` into confident-neutral vs indeterminate.
+
+---
+
 ## stance_codebook.md — v0.1 · 2026-06-24
 
 **First draft (skeleton).** Stands up the **PVD stance audit** coding instrument — validates whether a PVD
