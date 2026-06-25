@@ -34,6 +34,26 @@ label?); neutral↔endorse/oppose threshold; exclude-by-type; real pilot paragra
 
 ---
 
+## stance_codebook.md — v0.2.2 (clarification) · 2026-06-24
+
+**"Citation-to-attack" case** — 3rd issue from pilot coding: a value word in the *other side's* mouth that the
+article then rebuts (conservative piece: "The Democrats say X… but that's fake news").
+
+**Clarification (no label change, new §6h):** code the attributed paragraph on its own — voice = `attributed`,
+stance = the valence the value carries *within that claim* (usually endorse/neutral). The rebuttal is a
+**separate paragraph = separate instance** (voice = outlet's own). Do **not** fold the rebuttal back to mark the
+first paragraph `oppose-critique`: **attacking the opponent's claim ≠ opposing the value** (the outlet may share
+the value and dispute only the facts — cf. §6a). The `attributed` flag — not the stance label — is what records
+that the count isn't the outlet's own endorsement, so `neutral`/`endorse` + `attributed` does not hide the
+outlet's hostility.
+
+**Why (triage cause: codebook design):** the coder worried that coding an opponent-attributed value word as
+neutral "hides" the outlet's obvious hostility. Resolved by clarifying the division of labor — stance = valence
+in the passage; voice = whose mouth — and the value≠opponent principle. Confirms the two-axis design (v0.2) was
+the right call: voice carries exactly this.
+
+---
+
 ## stance_codebook.md — v0.2.1 (clarification) · 2026-06-24
 
 **Paragraph-intrinsic coding rule** — second issue surfaced by pilot coding: for many procedural/descriptive

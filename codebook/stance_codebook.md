@@ -1,9 +1,11 @@
-# Stance Codebook (PVD values audit) — v0.2.1
+# Stance Codebook (PVD values audit) — v0.2.2
 
-> **Status:** v0.2.1 (2026-06-24). **v0.2.1 clarification:** code the paragraph's *own* framing — a face-neutral
-> passage is `neutral-reference`; never infer the article's thesis (rule of thumb: *"if you'd need to know who
-> wrote it, it's neutral-reference"*). See §1 rule 5, §3, §6g. **v0.2 redesign** (two axes + blind coding) was
-> prompted by the pilot's very first instance: **stance (valence)** and **voice (attribution)** are now coded **separately**. v0.1 crammed them
+> **Status:** v0.2.2 (2026-06-24). **v0.2.2:** "citation-to-attack" — value-talk in the opponent's mouth that
+> the article rebuts → code the attributed paragraph on its own (voice=`attributed`); attacking the opponent's
+> claim ≠ opposing the value; the rebuttal is a separate instance (§6h). **v0.2.1:** code the paragraph's *own*
+> framing — a face-neutral passage is `neutral-reference`; never infer the article's thesis (rule of thumb:
+> *"if you'd need to know who wrote it, it's neutral-reference"*; §1 rule 5, §3, §6g). **v0.2 redesign**
+> (two axes + blind coding) was prompted by the pilot's very first instance: **stance (valence)** and **voice (attribution)** are now coded **separately**. v0.1 crammed them
 > into one 5-way label, which forced a false either/or — "Critics of these restrictions argue they're
 > unworkable" is *both* `oppose-critique` *and* attributed. Also new: **coding is blind to outlet/pole**, so
 > stance is read from the text and only *then* compared to pole (using pole to pick a label is circular and
@@ -166,6 +168,15 @@ and expected — likely the plurality of labels. Do **not** try to divine whethe
 secretly a strawman for the article's opposing thesis: that requires guessing the author, it's unreliable, and
 it's not the construct. We measure whether *this passage* expresses a stance toward the value; "often it
 doesn't" is itself a finding about PVD salience (salience ≠ stance, made concrete).
+
+**(h) Value-talk in the opponent's mouth, then rebutted ("citation-to-attack").** When the value word sits in
+an *attributed* claim the article goes on to dispute ("Democrats say X… but that's false"), code the attributed
+paragraph **on its own**: voice = `attributed`; stance = the valence the value carries *within that claim*
+(usually `endorse` or `neutral`). The rebuttal is a **separate paragraph = a separate instance** (voice =
+outlet's own). Do **not** fold the rebuttal back to make the first paragraph `oppose-critique`: **attacking the
+opponent's claim is not the same as opposing the value** — the outlet may share the value and dispute only the
+facts (cf. §6a). The `attributed` flag is what records that this count is *not* the outlet's own endorsement,
+so coding the passage `neutral`/`endorse` + `attributed` does not "hide" the outlet's hostility — voice carries it.
 
 ---
 
