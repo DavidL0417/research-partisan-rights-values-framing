@@ -1,0 +1,26 @@
+{
+  "_about": "Curated pilot set for the PVD stance audit (codebook v0.1). References ONLY (no scraped text in git, per .gitignore policy). src/build_stance_pilot.py pulls the paragraph + full article from data/processed/fulltext/<uuid>.txt at build time, re-finding the first 25-90-word non-boilerplate paragraph containing `word` (same rule as candidate extraction). `purpose` = the boundary the instance is meant to probe; NOT shown to the coder (no label priming). Deliberately heavy on at-risk words + boundary cases (quote, false-trigger, sarcasm, right-opposes-restrictions).",
+  "version": "0.1",
+  "instances": [
+    {"uuid": "8f876330", "value": "conformity", "word": "restrictions", "pole": "LEFT", "purpose": "attributed-to-critics -> quote vs oppose"},
+    {"uuid": "703be860", "value": "conformity", "word": "restrictions", "pole": "LEFT", "purpose": "factual table -> neutral-reference"},
+    {"uuid": "c057f540", "value": "conformity", "word": "restrictions", "pole": "RIGHT", "purpose": "right OPPOSES restrictions (on enforcement) -> oppose from the expected-endorse pole"},
+    {"uuid": "bd765510", "value": "conformity", "word": "restrictions", "pole": "RIGHT", "purpose": "describing a law -> neutral vs endorse"},
+    {"uuid": "85d8afc0", "value": "conformity", "word": "conservative", "pole": "LEFT", "purpose": "'conservative' as a descriptor/label -> neutral, not endorsing conformity"},
+    {"uuid": "16ac5e80", "value": "security", "word": "health", "pole": "LEFT", "purpose": "health-data-as-safety -> endorse security (reassigned terrain)"},
+    {"uuid": "5b2479c0", "value": "security", "word": "health", "pole": "LEFT", "purpose": "premiums rising framed as bad -> endorse/oppose ambiguity"},
+    {"uuid": "0caddff0", "value": "security", "word": "health", "pole": "RIGHT", "purpose": "'Health and Human Services' proper noun -> EXCLUDE false trigger"},
+    {"uuid": "b402b3a0", "value": "security", "word": "health", "pole": "RIGHT", "purpose": "right outlet quoting HHS/Becerra -> quoting-other-side"},
+    {"uuid": "a9192f70", "value": "security", "word": "afraid", "pole": "LEFT", "purpose": "providers 'afraid' -> security threatened -> endorse"},
+    {"uuid": "d3952110", "value": "tradition", "word": "marriage", "pole": "LEFT", "purpose": "left outlet reporting Catholic marriage doctrine -> quote/neutral"},
+    {"uuid": "86c79bf0", "value": "tradition", "word": "marriage", "pole": "RIGHT", "purpose": "marriage-as-sacred -> endorse tradition"},
+    {"uuid": "4fd7fd80", "value": "tradition", "word": "marriage", "pole": "RIGHT", "purpose": "'defiance of Catholic teaching' -> endorse tradition via lament"},
+    {"uuid": "0011b2c0", "value": "benevolence", "word": "parents", "pole": "LEFT", "purpose": "immigrant parents arrested/separated -> endorse benevolence"},
+    {"uuid": "d7c3ca00", "value": "benevolence", "word": "parents", "pole": "RIGHT", "purpose": "'parents rights' (LGBTQ) -> endorse benevolence from right"},
+    {"uuid": "f476c1b0", "value": "universalism", "word": "protect", "pole": "RIGHT", "purpose": "right outlet describing Dems' 'protect abortion rights' -> quoting-other-side"},
+    {"uuid": "37bcf7f0", "value": "universalism", "word": "protect", "pole": "RIGHT", "purpose": "'protect Joe Biden' mocking tone -> sarcasm/oppose"},
+    {"uuid": "e9787c00", "value": "universalism", "word": "protect", "pole": "LEFT", "purpose": "ACLU 'protect everyone's rights' -> clear endorse"},
+    {"uuid": "4ad21070", "value": "tradition", "word": "marriage", "pole": "LEFT", "purpose": "same-sex unions context -> neutral/endorse (marriage-equality terrain)"},
+    {"uuid": "b9ed8ad0", "value": "benevolence", "word": "parents", "pole": "LEFT", "purpose": "supportive families of trans youth -> endorse benevolence"}
+  ]
+}

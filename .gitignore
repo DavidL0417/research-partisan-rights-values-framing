@@ -38,3 +38,8 @@ src/data/
 # diagnostics (blocked_*/thin_* page dumps, watchdog snapshots) are churn.
 outputs/logs/
 outputs/diag/
+
+# Stance-pilot coding tool embeds full scraped article text (keep text out of git,
+# like data/processed/). Reproducible from data/pilot/stance_pilot_instances.json
+# via src/build_stance_pilot.py. The coder's exported labels are committed separately.
+results/stance_pilot_coder.html
