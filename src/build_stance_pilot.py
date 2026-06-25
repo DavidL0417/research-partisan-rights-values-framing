@@ -80,10 +80,12 @@ def build():
              if ln.strip() == para else f"<p>{html.escape(ln.strip())}</p>")
             for ln in text.split("\n") if ln.strip()
         )
+        # BLIND CODING: outlet / bin / pole are intentionally NOT embedded for display
+        # (they would let the coder read stance off the publisher's ideology — circular).
+        # uuid is kept so labels rejoin pole/outlet from pvd_scores.csv post-hoc.
         data.append({
             "n": i, "uuid": full_uuid, "value": inst["value"], "word": inst["word"],
-            "pole": inst["pole"], "bin": mbfc_bin, "issue": issue, "outlet": outlet,
-            "para": para_html, "full": full_html,
+            "issue": issue, "para": para_html, "full": full_html,
         })
 
     html_out = TEMPLATE.replace("__DATA__", json.dumps(data, separators=(",", ":")))
@@ -146,8 +148,8 @@ textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border:0.5
 <h1>Stance Pilot — code these instances</h1>
 <p class="sub">For each (paragraph, value): what stance does the framing take toward <b>the value</b> (not the policy)? Codebook: <code>codebook/stance_codebook.md</code>. Autosaves locally — export when done.</p>
 <div class="legend">
-<b>endorse</b> = value treated as good/upheld · <b>oppose-critique</b> = value attacked · <b>neutral-reference</b> = mentioned, no valence · <b>quoting-other-side</b> = value-talk attributed to a reported source · <b>exclude</b> = not really this value (homonym/proper-noun/boilerplate).
-<br>🔑 Code the <b>value</b> (e.g. is <i>conformity</i> treated as good or bad here?), not whether you agree with the policy.
+<b>Two questions per item.</b> &nbsp;<b>① Stance toward the value:</b> endorse (good/upheld) · oppose-critique (attacked) · neutral-reference (mentioned, no valence) · exclude (not really this value — homonym / proper noun / boilerplate). &nbsp;<b>② Whose voice:</b> the outlet's own framing vs. attributed to a quoted source ("critics argue," "X said").
+<br>🔑 Code the <b>value</b> (is <i>conformity</i> treated as good or bad here?), not whether you agree with the policy. &nbsp;🙈 You're coding <b>blind to the outlet</b> — judge the text, not who published it.
 </div>
 <div class="bar"><span class="prog" id="prog">0 / 0 coded</span>
 <button class="btn" id="exp">⬇ Export JSON</button><button class="btn" id="cpy">⧉ Copy JSON</button></div>
@@ -155,9 +157,10 @@ textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border:0.5
 </div>
 <script>
 var D=__DATA__;
-var STANCES=[["endorse","endorse"],["oppose-critique","oppose-critique"],["neutral-reference","neutral-reference"],["quoting-other-side","quoting-other-side"],["exclude","exclude"]];
+var STANCES=[["endorse","endorse"],["oppose-critique","oppose-critique"],["neutral-reference","neutral-reference"],["exclude","exclude"]];
+var VOICE=[["own","outlet's own framing"],["attributed","attributed (quoted source)"]];
 var CONF=[["high","high"],["medium","med"],["low","low"]];
-var KEY="stance_pilot_v0_1";
+var KEY="stance_pilot_v0_2";
 var ans=JSON.parse(localStorage.getItem(KEY)||"{}");
 function save(){localStorage.setItem(KEY,JSON.stringify(ans));prog();}
 function prog(){var c=D.filter(function(d){return ans[d.n]&&ans[d.n].stance;}).length;
@@ -170,19 +173,26 @@ D.forEach(function(d){
  var c=document.createElement("div");c.className="card";c.id="card"+d.n;
  var opts=STANCES.map(function(s){var sel=a.stance===s[0]?" sel":"";
    return '<label class="opt'+sel+'" data-st="'+s[0]+'"><input type="radio" name="st'+d.n+'" '+(a.stance===s[0]?"checked":"")+'>'+s[1]+'</label>';}).join("");
+ var voice=VOICE.map(function(s){var sel=a.voice===s[0]?" sel":"";
+   return '<label class="opt'+sel+'" data-vo="'+s[0]+'"><input type="radio" name="vo'+d.n+'" '+(a.voice===s[0]?"checked":"")+'>'+s[1]+'</label>';}).join("");
  var conf=CONF.map(function(s){var sel=a.confidence===s[0]?" sel":"";
    return '<label class="opt'+sel+'" data-cf="'+s[0]+'"><input type="radio" name="cf'+d.n+'" '+(a.confidence===s[0]?"checked":"")+'>'+s[1]+'</label>';}).join("");
  c.innerHTML='<div class="meta"><span class="tag t-val">'+d.value+'</span><span class="tag t-word">'+d.word+'</span>'+
-   '<span class="tag t-pole">'+d.pole+' · '+d.bin+' · '+d.outlet+' · '+d.issue+'</span><span class="idx">#'+d.n+' / '+D.length+'</span></div>'+
+   '<span class="tag t-pole">'+d.issue+'</span><span class="idx">#'+d.n+' / '+D.length+'</span></div>'+
    '<div class="para">'+d.para+'</div>'+
    '<details><summary>Show full article (context)</summary><div class="full">'+d.full+'</div></details>'+
-   '<div class="opts">'+opts+'</div>'+
+   '<div class="row"><span class="lbl">① stance toward value</span></div><div class="opts">'+opts+'</div>'+
+   '<div class="row"><span class="lbl">② whose voice</span>'+voice+'</div>'+
    '<div class="row conf"><span class="lbl">confidence</span>'+conf+'</div>'+
    '<div class="note-wrap"><textarea id="nt'+d.n+'" placeholder="one-line reasoning (esp. if hard / ambiguous)">'+(a.note||"")+'</textarea></div>';
  box.appendChild(c);
  c.querySelectorAll('[data-st]').forEach(function(l){l.onclick=function(){
    ans[d.n]=ans[d.n]||{};ans[d.n].stance=l.getAttribute("data-st");
    c.querySelectorAll('[data-st]').forEach(function(x){x.classList.toggle("sel",x===l);});
+   l.querySelector("input").checked=true;save();};});
+ c.querySelectorAll('[data-vo]').forEach(function(l){l.onclick=function(){
+   ans[d.n]=ans[d.n]||{};ans[d.n].voice=l.getAttribute("data-vo");
+   c.querySelectorAll('[data-vo]').forEach(function(x){x.classList.toggle("sel",x===l);});
    l.querySelector("input").checked=true;save();};});
  c.querySelectorAll('[data-cf]').forEach(function(l){l.onclick=function(){
    ans[d.n]=ans[d.n]||{};ans[d.n].confidence=l.getAttribute("data-cf");
@@ -191,8 +201,8 @@ D.forEach(function(d){
  c.querySelector("#nt"+d.n).oninput=function(e){ans[d.n]=ans[d.n]||{};ans[d.n].note=e.target.value;save();};
 });
 function results(){return D.map(function(d){var a=ans[d.n]||{};
- return {n:d.n,uuid:d.uuid,value:d.value,word:d.word,pole:d.pole,bin:d.bin,outlet:d.outlet,issue:d.issue,
-   stance:a.stance||null,confidence:a.confidence||null,note:a.note||""};});}
+ return {n:d.n,uuid:d.uuid,value:d.value,word:d.word,issue:d.issue,
+   stance:a.stance||null,voice:a.voice||null,confidence:a.confidence||null,note:a.note||""};});}
 document.getElementById("exp").onclick=function(){
  var blob=new Blob([JSON.stringify(results(),null,1)],{type:"application/json"});
  var u=URL.createObjectURL(blob),x=document.createElement("a");x.href=u;x.download="stance_pilot_labels.json";x.click();URL.revokeObjectURL(u);};

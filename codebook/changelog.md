@@ -5,6 +5,35 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## stance_codebook.md — v0.2 · 2026-06-24
+
+**Two-axis redesign + blind coding** — the product of the pilot's *first* instance (ABC News, LC, "Critics of
+these restrictions argue…"). The coder hit two problems v0.1 created, both now fixed.
+
+**What changed:**
+- **Stance and voice split into two independent axes.** v0.1's single 5-way label forced a false either/or:
+  an attributed critique is *both* `oppose-critique` (valence) *and* `quoting-other-side` (voice). Now:
+  - **Axis 1 — Stance toward the value:** `endorse / oppose-critique / neutral-reference / exclude`.
+  - **Axis 2 — Voice:** `outlet's own framing / attributed to a quoted source`.
+  `quoting-other-side` is **retired** as a stance; "attributed" is its replacement on Axis 2.
+- **Coding is now blind to outlet / bin / pole.** The coder reasoned "the LC tag means I should pick
+  oppose" — which is **circular** (the audit must read stance from the text, then compare to pole). The tool
+  now hides the publisher; pole is rejoined post-hoc via uuid.
+- **The own-side/other-side problem is retired.** PFLAG (the quoted critic) is the LC outlet's *own* side, so
+  "other-side" was a misnomer. We now record only attributed-or-not, which is pole-independent and text-readable.
+
+**Why (triage cause: codebook design):** v0.1 conflated two orthogonal dimensions and left the outlet visible,
+inviting circular labeling. Both surfaced on instance #1 — exactly what the pilot is for.
+
+**Evidence (the disagreement that prompted it):** "*Critics of these restrictions argue [they make instruction
+impossible],*" PFLAG told ABC News — correctly `oppose-critique` (valence) **+** `attributed` (voice); v0.1
+forced a choice between them.
+
+**Still open (→ v0.3):** how attributed instances count in the final salience-correction; mixed valence (5th
+label?); neutral↔endorse/oppose threshold; exclude-by-type; real pilot paragraphs as few-shot examples.
+
+---
+
 ## stance_codebook.md — v0.1 · 2026-06-24
 
 **First draft (skeleton).** Stands up the **PVD stance audit** coding instrument — validates whether a PVD

@@ -1,217 +1,217 @@
-# Stance Codebook (PVD values audit) — v0.1
+# Stance Codebook (PVD values audit) — v0.2
 
-> **Status:** v0.1 SKELETON, first draft (2026-06-24). **Living + iterative** — to be refined *pilot-first*
-> (code ~20 paragraphs → revise → finalize → gold set). Every change logged in [changelog.md](changelog.md).
-> **Anchored in:** the salience≠endorsement caveat ([6.18 - Findings & Next Steps.md](<../6.18 - Findings & Next Steps.md>) §"Key caveat" + Finding 4) and the borrowed **ValueEval / Touché-23** annotation
-> scheme (Schwartz values + *promote/oppose* polarity; Kiesel et al. 2023, Mirzakhmedova et al. 2024).
-> **Purpose:** validate whether a PVD value-count reflects the article *endorsing* a value or merely
-> *referencing/critiquing/quoting* it — the audit that converts the salience caveat into a measured finding.
+> **Status:** v0.2 (2026-06-24) — supersedes v0.1. **Two-axis redesign**, prompted by the pilot's very first
+> instance: **stance (valence)** and **voice (attribution)** are now coded **separately**. v0.1 crammed them
+> into one 5-way label, which forced a false either/or — "Critics of these restrictions argue they're
+> unworkable" is *both* `oppose-critique` *and* attributed. Also new: **coding is blind to outlet/pole**, so
+> stance is read from the text and only *then* compared to pole (using pole to pick a label is circular and
+> would void the audit). Living + iterative; every change logged in [changelog.md](changelog.md).
+> **Anchored in:** the salience≠endorsement caveat ([6.18 - Findings & Next Steps.md](<../6.18 - Findings & Next Steps.md>) §"Key caveat" + Finding 4) and the **ValueEval / Touché-23** scheme (Schwartz values + promote/oppose).
 
 ---
 
 ## 1. What this codebook codes (read first)
 
-For each **(paragraph, value)** instance — a paragraph in which a PVD word for one of the five in-scope
-values occurs — we label the paragraph's **stance toward that value**: does the framing *uphold* the value,
-*attack* it, *neutrally reference* it, or merely *report someone else* invoking it.
+For each **(paragraph, value)** — a paragraph in which a PVD word for one of the five in-scope values occurs —
+record **two things, read from the text**:
 
-**This is a stance task layered on PVD, not a re-measurement of PVD.** PVD (article-level, deterministic)
-stays the workhorse; this audit asks, sample by sample, whether its word-counts mean what a naïve reading
-assumes. We are **not** re-scoring values — we are judging the *valence* of value-talk PVD already detected.
+- **Axis 1 — Stance toward the value** (valence): `endorse` / `oppose-critique` / `neutral-reference`, or
+  `exclude` if the word isn't really invoking the value.
+- **Axis 2 — Voice** (attribution): is the value-talk the **outlet's own framing**, or **attributed to a
+  quoted source**?
 
-Five rules govern every label:
+This is a stance task layered on PVD, not a re-measurement. PVD (article-level, deterministic) stays the
+workhorse; this audit asks, sample by sample, whether its word-counts mean what a naïve reading assumes.
 
-1. **Unit = (paragraph, value).** One judgment per value per paragraph. A paragraph that triggers **two**
-   in-scope values (e.g. a *health*-word and a *restrictions*-word) gets **two** separate stance judgments.
-   PVD scoring remains article-level; paragraph judgments roll back up (weighted by word count) for reconciliation.
-2. **Code stance toward the VALUE, not the policy/issue.** This is the crux (§5a). An article opposing
-   abortion *endorses* the value **tradition/sanctity** while opposing the *policy*. We code the value.
-3. **Evidence from the paragraph; full article as context.** The article is provided so framing is
-   understood, but the stance must be anchored in the paragraph being coded (record a short quoted span).
-4. **The at-risk words are the point.** Sampling oversamples the flagged contradiction-words
-   (*restrictions, conservative, health, marriage, parents, protect*…); these are where stance most often
-   diverges from salience. Expect them — don't be surprised when a value-word is used to attack the value.
-5. **Confidence / ambiguity flag.** Genuinely ambiguous cases get a **low-confidence** flag, never a forced
-   guess. Low-confidence cases are the raw material of the v0.2 revision.
+**Six rules govern every judgment:**
+
+1. **Unit = (paragraph, value).** One judgment per value per paragraph; a paragraph triggering two in-scope
+   values gets two. PVD scoring stays article-level (paragraphs roll up by word count).
+2. **🔑 Code stance toward the VALUE, not the policy/issue.** An article opposing abortion *endorses*
+   tradition/sanctity while opposing the *policy*. Ask: *is the paragraph treating this value as good or bad?* —
+   not *am I for or against the law?*
+3. **🔑 Code from the TEXT, blind to the outlet.** You will **not** see who published the paragraph. The same
+   words get the same labels regardless of publisher; using the outlet's pole to choose a label is **circular**
+   and voids the audit. We compare your stance labels to pole *afterward* — that comparison is the finding.
+4. **Stance and voice are independent.** An attributed quote still carries a valence — record both. ("Critics
+   argue the restrictions are unworkable" = `oppose-critique` + `attributed`.)
+5. **Evidence from the paragraph; full article as context.** The article is provided so framing is understood,
+   but anchor the call in the paragraph being coded.
+6. **The at-risk words are the point; flag ambiguity.** Sampling oversamples the flagged contradiction-words
+   (*restrictions, health, marriage, parents, protect*…) — expect a value-word used *against* its value.
+   Genuinely ambiguous cases get a **low-confidence** flag, never a forced guess.
 
 ---
 
-## 2. Labels at a glance
+## 2. The two axes at a glance
 
-Assign **exactly one** stance per (paragraph, value), plus the `exclude` gate and a confidence flag.
+**Axis 1 — Stance toward the value** (pick one)
 
-| Label | The paragraph's framing… |
+| Label | The paragraph frames the value as… |
 |---|---|
-| **endorse** | presents the value positively — as good, desirable, to be upheld/advanced/protected (in the outlet's own voice or via a sympathetically-presented actor). |
-| **oppose-critique** | presents the value negatively — as bad, harmful, to be resisted/rejected; the value-word is invoked to *attack* the value. |
-| **neutral-reference** | mentions the value descriptively/procedurally with **no** evaluative valence (factual reporting, a name, a date, a neutral descriptor). |
-| **quoting-other-side** | the value-talk is **attributed** to an external actor the outlet is *reporting* (not asserting in its own voice) — the word counts toward PVD but is not the outlet's framing (§5d). |
-| **exclude** (gate, not a stance) | the PVD word is present but **does not actually invoke the value** — homonym, proper noun, idiom (§5e). Dropped from the stance set; tallied separately as the dictionary's *false-trigger rate*. |
+| **endorse** | good / desirable / to be upheld, advanced, protected (incl. lamenting its loss). |
+| **oppose-critique** | bad / harmful / to be resisted; the word is invoked to *attack* the value. |
+| **neutral-reference** | mentioned descriptively/procedurally, **no** evaluative valence. |
+| **exclude** *(gate)* | the word does **not** invoke the value — homonym / proper noun / boilerplate (§4.4). Skip Axis 2. |
 
-> The `exclude` tally is a **bonus validity output**: it measures how often a PVD count is a homonym/
-> proper-noun artifact rather than genuine value-talk — a second check on the dictionary alongside the stance split.
+**Axis 2 — Voice** (pick one; skip if `exclude`)
+
+| Label | The value-talk is… |
+|---|---|
+| **outlet's own framing** | in the article's own narration/analysis (the author asserts it). |
+| **attributed to a quoted source** | in reported speech — a quote or close paraphrase of an identified actor. |
+
+> The `exclude` tally is a **bonus validity output** — the dictionary's *false-trigger rate*. The voice split
+> tells us how much of a value's PVD signal is the outlet's own framing vs. reported speech it merely platformed.
 
 ---
 
 ## 3. Decision procedure for one (paragraph, value)
 
 1. **Read the paragraph in the context of the full article.**
-2. **Gate — is the value genuinely invoked?** Does the triggering word actually carry its Schwartz value
-   sense (§6), or is it a homonym / proper noun / idiom (*Security* Council, *Health* and Human Services,
-   "*free* throw")?
-   - Not genuine → **`exclude`**. Stop.
-3. **Whose voice?** Is the value-talk **attributed** to an external actor the outlet is reporting (direct
-   quote or close paraphrase), rather than the outlet's own framing?
-   - Yes, and not adopted as the outlet's own → **`quoting-other-side`** (see §5d tie-breaker for own-side quotes).
-4. **What valence does the framing give the value?**
-   - Positive (upheld, defended, treated as good) → **`endorse`**.
-   - Negative (attacked, criticized, treated as harmful) → **`oppose-critique`**.
-   - None (descriptive/procedural, no evaluation) → **`neutral-reference`**.
-5. Record the **evidence span** (short quote) + **confidence** (§7).
+2. **Gate — is the value genuinely invoked?** Does the word carry its Schwartz value sense (§7), or is it a
+   homonym / proper noun / idiom (*Security* Council, *Health* and Human Services, "*free* throw")?
+   - Not genuine → **`exclude`**. Stop (no voice needed).
+3. **Axis 1 — valence:** how does the paragraph frame the value? Positive → `endorse`; negative →
+   `oppose-critique`; none/descriptive → `neutral-reference`. *(Code the valence the paragraph conveys, even if
+   it sits inside a quote — see Axis 2.)*
+4. **Axis 2 — voice:** is the value-talk the article's own narration (`outlet's own framing`) or in reported
+   speech — quotes, "X said," "critics argue," "according to" (`attributed to a quoted source`)?
+5. Record **confidence** (§8) + a one-line **note** (especially for low-confidence / hard cases).
 
-**Default when torn between neutral and endorse/oppose:** require clear evaluative loading (word choice,
-sympathetic/unsympathetic sourcing, framing) for endorse/oppose; otherwise **neutral-reference**.
+**Default when torn between neutral and endorse/oppose:** require clear evaluative loading for endorse/oppose;
+otherwise `neutral-reference`.
 
 ---
 
-## 4. The four stance labels in detail
+## 4. Axis 1 — stance toward the value (in detail)
 
 ### 4.1 endorse
-**Definition.** The framing presents the value as desirable/legitimate — something to uphold, advance, or
-protect — whether stated directly or by lamenting its absence.
-**Includes:** advocacy for the value; sympathetic sourcing; presenting the value's loss as a problem.
-**Excludes:** merely *mentioning* the value (→ neutral); endorsing the *policy* while the value-word is
-attacked (code the value, §5a).
-**Examples:**
-- *security:* "Communities deserve to feel **safe** in their homes." → endorse (security).
-- *security via lamenting absence:* "The cuts leave the border dangerously **insecure**." → endorse (security).
-- *conformity:* "Common-sense **restrictions** protect patients and the unborn." → endorse (conformity).
+Framing presents the value as desirable/legitimate — to uphold, advance, or protect, including by lamenting
+its absence.
+- *security:* "Communities deserve to feel **safe**." → endorse.
+- *security via lamenting absence:* "The cuts leave the border dangerously **insecure**." → endorse.
+- *conformity:* "Common-sense **restrictions** protect patients." → endorse.
 
 ### 4.2 oppose-critique
-**Definition.** The framing presents the value as bad/harmful — invoked in order to attack or reject it.
-**Includes:** criticizing the value; framing it as a threat, overreach, or pretext.
-**Examples:**
-- *conformity (the canonical case):* "Draconian abortion **restrictions** strip women of basic choice." →
-  oppose-critique (conformity) — the left foregrounds a conformity word to *attack* it.
-- *tradition:* "Appeals to **tradition** are just cover for discrimination." → oppose-critique (tradition).
-- *security:* "The so-called **security** crackdown is fearmongering." → oppose-critique (security).
+Framing presents the value as bad/harmful — invoked to attack or reject it.
+- *conformity (canonical):* "Draconian abortion **restrictions** strip women of choice." → oppose-critique.
+- *tradition:* "Appeals to **tradition** are cover for discrimination." → oppose-critique.
 
 ### 4.3 neutral-reference
-**Definition.** The value is referenced descriptively/procedurally with no evaluative valence.
-**Includes:** straight reporting of facts/processes; the value as a topic label; balanced attribution with
-no adopted stance.
-**Examples:**
-- *conformity:* "The bill adds **restrictions** on clinics in three counties." → neutral-reference (if the
-  paragraph carries no evaluative loading).
-- *security:* "The hearing covered border **security** funding levels." → neutral-reference.
+The value is referenced descriptively/procedurally, no evaluative valence.
+- *conformity:* "The bill adds **restrictions** on clinics in three counties." → neutral-reference.
+- *security:* "The hearing covered border **security** funding." → neutral-reference.
 
-### 4.4 quoting-other-side
-**Definition.** The value-word appears in material **attributed** to an actor whose position the outlet is
-*reporting* rather than asserting — typically the ideological other side or a named source — so the PVD
-count reflects the *source's* value-talk, not the outlet's framing.
-**Includes:** direct quotes and close paraphrases the outlet does not adopt as its own.
-**Examples:**
-- A left-leaning outlet: *"Republicans said the measure was needed for border **security**."* →
-  quoting-other-side (security) — the *security* count belongs to the quoted opponent, not the outlet.
-**Tie-breaker (→ §5d):** if the outlet quotes its **own** side approvingly (framing amplification), code the
-value-stance the quote carries (endorse/oppose), not quoting-other-side. *Genuinely ambiguous — flag for pilot.*
-
----
-
-## 5. Cross-cutting hard cases (the recurring disagreement sources)
-
-**(a) 🔑 Value-stance ≠ policy-stance (the most important rule).** Code stance toward the *value the word
-indexes*, never the article's position on the *issue*. An anti-abortion piece that says "we must defend the
-**sanctity** of life" *endorses* tradition/sanctity (even as it opposes the abortion policy). A pro-choice
-piece attacking "abortion **restrictions**" *opposes* conformity (even as it supports abortion access).
-Keep asking: *is the paragraph treating this value as good or bad?* — not *is the paragraph for or against the law?*
-
-**(b) Negation.** PVD can't see negation; you can. "This does **not** make us **safe**" → the framing still
-treats security as desirable but unmet → **endorse** (security). "We don't need more security theater" →
-**oppose-critique**. Read the actual stance, not the surface word.
-
-**(c) Endorsing a value by attacking its opposite.** When a value-word is present and the paragraph champions
-it by attacking the alternative ("**open** borders invite chaos" with a *security* word nearby) → endorse the
-value that is championed. Code only the value whose word actually triggered the instance.
-
-**(d) Attribution nuance.** Pure reported speech the outlet stays neutral on → quoting-other-side. Outlet
-adopts/endorses the quoted claim in its own framing → endorse/oppose by the value-stance. Own-side approving
-quotes are the gray zone (§4.4 tie-breaker) — **open question for the pilot.**
-
-**(e) False triggers → `exclude`.** The dictionary word is present but not in its value sense:
-- **Proper nouns / institutions:** "*Security* Council," "*Health* and Human Services," "Daily *Caller*."
-- **Homonyms / idioms:** "*free* throw," "for *free*," "*just* now," "*will* power" vs "**power**."
+### 4.4 exclude (false triggers — the gate)
+The dictionary word is present but not in its value sense:
+- **Proper nouns / institutions:** "*Security* Council," "*Health* and Human Services."
+- **Homonyms / idioms:** "*free* throw," "for *free*," "will *power*" vs "**power**."
 - **Bylines, captions, subscribe/boilerplate.**
-These are PVD false positives → `exclude`; tally separately (the false-trigger rate, §2).
-
-**(f) Mixed valence → dominant + hard flag.** If a paragraph both endorses and critiques the *same* value,
-code the **dominant** framing and set the **low-confidence / hard** flag. (We keep the four labels single;
-"mixed" is captured by the flag, revisited in the pilot if it proves common.)
-
-**(g) Sarcasm / irony.** Code the *intended* stance, not the literal one ("what a *triumph* of **tradition**"
-said mockingly → oppose-critique). Flag low-confidence if the irony is uncertain.
+→ `exclude`; tallied separately as the false-trigger rate.
 
 ---
 
-## 6. Value reference (the five in scope) — to confirm genuine invocation
+## 5. Axis 2 — voice (attribution)
 
-For each value: Schwartz definition · typical PVD trigger cues · expected ideological pole · **at-risk words**
-(flagged by the 2026-06-24 scan as leaning *against* the value's expected pole — oversampled, highest stance risk).
+**outlet's own framing.** The value-talk is in the article's narration/analysis — the author asserts it.
+- "The law **restricts** care across the state, sharply narrowing access." → (oppose-critique) + **outlet's own**.
 
-| Value | Schwartz definition (abbrev.) | Expected pole | At-risk words (lean the "wrong" way) |
-|---|---|---|---|
-| **universalism** | understanding, tolerance, protection of the welfare of *all* people & nature (equality, justice) | **L** | *protect, social, united, democrats, culture* (→ R) |
-| **benevolence** | preserving/enhancing the welfare of one's in-group (care, help, loyalty, family) | **L** | *parents, responsibility, help, supporting* (→ R) |
-| **security** | safety, harmony, stability of society/relationships/self | **R** | *health, insurance, afraid, scared, threatened* (→ L) |
-| **tradition** | respect & commitment to culture/religion's customs & ideas | **R** | *marriage, married, relatives, generations* (→ L) |
-| **conformity** | restraint of actions that violate social norms/expectations (obedience, self-discipline) | **R** | *restrictions, conservative, legal, ruling, measure* (→ L) |
+**attributed to a quoted source.** The value-talk is reported speech the outlet relays. Cues: quotation marks,
+"said," "argued," "according to," "told [reporter]," "critics/supporters say."
+- "*Critics of these **restrictions** argue [they make instruction impossible],*" a PFLAG advocate told ABC News.
+  → (oppose-critique) + **attributed**.
+- "Supporters say common-sense **restrictions** protect kids." → (endorse) + **attributed**.
 
-> The expected pole is **theory**, used only to prime the coder to the tricky cases. A word leaning the
-> "wrong" way is exactly what we audit — it is either **(A)** a stance artifact (oppose-critique / quoting)
-> or **(B)** politically reassigned terrain (Finding 4); the stance label tells us which.
+**Judge voice from the text, never from the outlet.** You are blind to the publisher. We record only
+*attributed-or-not* — **not** "which side" (that's pole-dependent; the old v0.1 own-side/other-side question is
+**retired**). Mixed voice (narration *and* a quote both bearing the value) → code the value-bearing span; if
+genuinely both, set the hard flag.
 
 ---
 
-## 7. Confidence / ambiguity rubric
+## 6. Cross-cutting hard cases
+
+**(a) 🔑 Value-stance ≠ policy-stance.** Code stance toward the *value the word indexes*, never the article's
+position on the *issue* (§1 rule 2). Anti-abortion "defend the **sanctity** of life" → endorse tradition.
+Pro-choice "abortion **restrictions** are draconian" → oppose-critique of conformity.
+
+**(b) Negation.** PVD can't see it; you can. "This does **not** make us **safe**" → still treats security as
+desirable but unmet → **endorse** (security). "We don't need security theater" → **oppose-critique**.
+
+**(c) Endorsing a value by attacking its opposite.** "**Open** borders invite chaos" with a *security* word
+nearby → endorse the value championed; code only the value whose word triggered the instance.
+
+**(d) Blind to the outlet (restating rule 3).** Two different outlets writing different sentences is *expected*
+and is exactly what the audit measures — but you label each given text on its own. If you find yourself
+thinking "this is a left outlet, so…", stop: you can't see the outlet, and the pole must not drive the label.
+
+**(e) Mixed valence → dominant + hard flag.** If a paragraph both endorses and critiques the *same* value, code
+the **dominant** framing and set the **low-confidence / hard** flag. (We keep Axis 1 single-choice.)
+
+**(f) Sarcasm / irony.** Code the *intended* stance ("what a *triumph* of **tradition**," said mockingly →
+oppose-critique). Flag low-confidence if the irony is uncertain.
+
+---
+
+## 7. Value reference (the five in scope) — to confirm genuine invocation
+
+| Value | Schwartz definition (abbrev.) | At-risk words (flagged by the 2026-06-24 scan — oversampled, highest stance risk) |
+|---|---|---|
+| **universalism** | tolerance & protection of the welfare of *all* people & nature (equality, justice) | *protect, social, united, democrats, culture* |
+| **benevolence** | preserving/enhancing the welfare of one's in-group (care, help, loyalty, family) | *parents, responsibility, help, supporting* |
+| **security** | safety, harmony, stability of society/relationships/self | *health, insurance, afraid, scared, threatened* |
+| **tradition** | respect & commitment to culture/religion's customs & ideas | *marriage, married, relatives, generations* |
+| **conformity** | restraint of actions that violate social norms/expectations (obedience, self-discipline) | *restrictions, conservative, legal, ruling, measure* |
+
+> The expected pole (universalism/benevolence = left; security/tradition/conformity = right) is **theory used
+> only to prime you to the tricky cases** — it is *not* shown during coding and must not drive a label. A word
+> leaning the "wrong" way is exactly what we audit: the two axes tell us whether it's a stance artifact, a
+> reported quote, or politically-reassigned terrain (Finding 4).
+
+---
+
+## 8. Confidence rubric
 
 | Confidence | Use when |
 |---|---|
-| **high** | Clear evaluative framing (or clear neutrality / clear attribution); the value sense is unambiguous. |
-| **medium** | A reasonable coder would read it the same way, but the valence/attribution is indirect. |
-| **low / hard** | Genuinely ambiguous valence, mixed (§5f), uncertain irony (§5g), or borderline false-trigger. Prefer a low-confidence label over a forced guess. |
+| **high** | Clear valence (or clear neutrality) and clear voice; the value sense is unambiguous. |
+| **medium** | A reasonable coder reads it the same way, but valence/voice is indirect. |
+| **low / hard** | Genuinely ambiguous valence, mixed (§6e), uncertain irony (§6f), or borderline false-trigger. |
 
 ---
 
-## 8. Coder workflow, fields recorded, and reliability
+## 9. Coder workflow, fields, and reliability
 
-**Workflow.** Per sampled instance the coder sees the **paragraph** (triggering value-word highlighted) with
-the **full article** available as context, then records:
-- `stance` ∈ {endorse, oppose-critique, neutral-reference, quoting-other-side, exclude}
+**Workflow (blind).** Per instance the coder sees the **paragraph** (triggering value-word highlighted), the
+**value** in play, and the full article as context — but **not** the outlet, bin, or pole. Records:
+- `stance` ∈ {endorse, oppose-critique, neutral-reference, exclude}
+- `voice` ∈ {outlet's own, attributed} (skip if exclude)
 - `confidence` ∈ {high, medium, low}
-- `evidence_span` — short quote anchoring the call
-- `note` — one line of rationale (especially for low-confidence / hard cases)
+- `note` — one line of rationale (especially low-confidence / hard cases)
 
-**Reliability (solo coder — David).** No inter-rater α available. Substitute **intra-rater test–retest:**
-re-code a ~40-instance subset after a ≥1-week delay, blind to the first pass → Cohen's κ as the consistency
-estimate. Documented limitation; the LLM is then validated against the (single-coder) gold labels.
+Pole/outlet are rejoined post-hoc from metadata (via uuid) for the stance-vs-pole analysis.
 
-**Pilot-first development.** v0.1 is a skeleton. The pilot (~20 hand-curated paragraphs, deliberately heavy
-on the at-risk words and boundary cases) is coded *to develop* the codebook; disagreements between gut and
-rule become §5 edge-cases. The pilot set is kept **separate** from the held-out gold set to avoid overfitting.
+**Reliability (solo coder — David).** No inter-rater α; substitute **intra-rater test–retest** — re-code a
+~40-instance subset after a ≥1-week delay, blind to the first pass → Cohen's κ. Documented limitation.
+
+**Pilot-first.** The ~20-instance pilot develops the codebook (disagreements between gut and rule → §6 edge
+cases); kept separate from the held-out gold set.
 
 ---
 
-## 9. Open questions for the pilot / Nisbet (→ v0.2)
+## 10. Open questions (→ v0.3)
 
-1. **Own-side approving quotes** (§4.4 / §5d) — quoting-other-side, or endorse/oppose by value-stance? The
-   single most likely source of inconsistency; resolve with real pilot examples.
-2. **"Mixed" valence** (§5f) — does the dominant-stance + flag rule hold, or is a 5th `mixed` label warranted?
-3. **neutral vs endorse/oppose threshold** (§3 step 4) — how much framing loading is enough? Calibrate on pilot.
-4. **`exclude` granularity** — is the false-trigger rate worth breaking out by type (proper-noun / homonym /
-   boilerplate) for the dictionary-validity write-up?
-5. **Whether to add real pilot paragraphs as the per-label worked examples** (replacing the illustrative ones
-   here) — yes, once the pilot is coded; they also seed the LLM prompt's few-shot examples.
+**Resolved in v0.2:** own-side vs other-side quotes (now just `attributed`, pole-independent); the
+attribution-vs-valence either/or (now two independent axes); circularity risk (blind coding).
 
-*v0.1 stands up all four stance labels + the exclude gate with definition + includes/excludes + examples +
-the value reference + hard-case rules, per the locked design ([6.18](<../6.18 - Findings & Next Steps.md>) §Next
-steps). It will be revised pilot-first before the gold set is coded.*
+**Still open:**
+1. **In the final salience-correction, how do `attributed` instances count** toward an outlet's value profile —
+   full weight, discounted, or separated? (Analysis decision, deferred with all interpretation.)
+2. **Mixed valence** (§6e) — keep dominant + flag, or add a 5th `mixed` option?
+3. **neutral ↔ endorse/oppose threshold** (§3 step 3) — how much framing loading is enough? Calibrate on pilot.
+4. **`exclude` granularity** — break the false-trigger rate out by type (proper-noun / homonym / boilerplate)?
+5. **Replace illustrative examples with real pilot paragraphs** — they also seed the LLM few-shot prompt.
+
+*v0.2 splits stance and voice, blinds coding to the outlet, and retires the own-side/other-side problem — the
+direct product of the pilot's first instance. Revised again pilot-first before the gold set is coded.*
