@@ -127,6 +127,8 @@ h1{font-size:21px;font-weight:600;margin:0 0 2px}
 .t-word{background:var(--mark);color:var(--tx)}
 .t-pole{border:0.5px solid var(--bd);color:var(--tx2)}
 .idx{margin-left:auto;color:var(--tx3);font-size:12px}
+.hint{font-size:12px;color:var(--tx2);margin:2px 0 11px;line-height:1.45;padding:6px 9px;background:var(--bg);border:0.5px solid var(--bd);border-radius:7px}
+.hint b{color:var(--tx)}
 .para{font-size:15px;margin:6px 0 10px}
 mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
 details{margin:0 0 12px}summary{cursor:pointer;color:var(--accent);font-size:13px}
@@ -150,6 +152,7 @@ textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border:0.5
 <div class="legend">
 <b>Two questions per item.</b> &nbsp;<b>① Stance toward the value:</b> endorse (good/upheld) · oppose-critique (attacked) · neutral-reference (mentioned, no valence) · exclude (not really this value — homonym / proper noun / boilerplate). &nbsp;<b>② Whose voice:</b> the outlet's own framing vs. attributed to a quoted source ("critics argue," "X said").
 <br>🔑 Code the <b>value</b> (is <i>conformity</i> treated as good or bad here?), not whether you agree with the policy. &nbsp;🙈 You're coding <b>blind to the outlet</b> — judge the text, not who published it.
+<br>🚫 <b>Ignore politics, the issue, and the word's "lean."</b> The tag already gives the value — just ask: does the text make it look good, bad, or neither? If the word is a passing referent or a name → exclude / neutral.
 </div>
 <div class="bar"><span class="prog" id="prog">0 / 0 coded</span>
 <button class="btn" id="exp">⬇ Export JSON</button><button class="btn" id="cpy">⧉ Copy JSON</button></div>
@@ -160,7 +163,13 @@ var D=__DATA__;
 var STANCES=[["endorse","endorse"],["oppose-critique","oppose-critique"],["neutral-reference","neutral-reference"],["exclude","exclude"]];
 var VOICE=[["own","outlet's own framing"],["attributed","attributed (quoted source)"]];
 var CONF=[["high","high"],["medium","med"],["low","low"]];
-var KEY="stance_pilot_v0_2";
+var VHINT={
+ universalism:"caring for / protecting <b>all</b> people & nature; equality, tolerance. &rarr; <b>endorse</b> if shown as good · <b>oppose</b> if attacked · else <b>neutral</b>",
+ benevolence:"caring for your own — family, helping, loyalty. &rarr; <b>endorse</b> if shown as good · else <b>neutral</b>",
+ security:"safety, order, stability, protection from threat. &rarr; <b>endorse</b> if treated as good/needed · <b>oppose</b> if dismissed as fearmongering · else <b>neutral</b>",
+ tradition:"respect for custom, religion, heritage. &rarr; <b>endorse</b> if upheld as good/sacred · <b>oppose</b> if called backward · else <b>neutral</b>",
+ conformity:"following rules / limits / restrictions; order, restraint. &rarr; <b>endorse</b> if shown as needed/good · <b>oppose</b> if attacked as overreach · else <b>neutral</b>"};
+var KEY="stance_pilot_v0_3";
 var ans=JSON.parse(localStorage.getItem(KEY)||"{}");
 function save(){localStorage.setItem(KEY,JSON.stringify(ans));prog();}
 function prog(){var c=D.filter(function(d){return ans[d.n]&&ans[d.n].stance;}).length;
@@ -177,8 +186,8 @@ D.forEach(function(d){
    return '<label class="opt'+sel+'" data-vo="'+s[0]+'"><input type="radio" name="vo'+d.n+'" '+(a.voice===s[0]?"checked":"")+'>'+s[1]+'</label>';}).join("");
  var conf=CONF.map(function(s){var sel=a.confidence===s[0]?" sel":"";
    return '<label class="opt'+sel+'" data-cf="'+s[0]+'"><input type="radio" name="cf'+d.n+'" '+(a.confidence===s[0]?"checked":"")+'>'+s[1]+'</label>';}).join("");
- c.innerHTML='<div class="meta"><span class="tag t-val">'+d.value+'</span><span class="tag t-word">'+d.word+'</span>'+
-   '<span class="tag t-pole">'+d.issue+'</span><span class="idx">#'+d.n+' / '+D.length+'</span></div>'+
+ c.innerHTML='<div class="meta"><span class="tag t-val">'+d.value+'</span><span class="tag t-word">'+d.word+'</span><span class="idx">#'+d.n+' / '+D.length+'</span></div>'+
+   '<div class="hint">'+(VHINT[d.value]||"")+'</div>'+
    '<div class="para">'+d.para+'</div>'+
    '<details><summary>Show full article (context)</summary><div class="full">'+d.full+'</div></details>'+
    '<div class="row"><span class="lbl">① stance toward value</span></div><div class="opts">'+opts+'</div>'+

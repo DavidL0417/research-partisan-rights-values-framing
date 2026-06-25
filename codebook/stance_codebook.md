@@ -1,6 +1,9 @@
-# Stance Codebook (PVD values audit) — v0.2.2
+# Stance Codebook (PVD values audit) — v0.2.3
 
-> **Status:** v0.2.2 (2026-06-24). **v0.2.2:** "citation-to-attack" — value-talk in the opponent's mouth that
+> **Status:** v0.2.3 (2026-06-24). **v0.2.3:** §7 rewritten as plain-language "what each value looks like"
+> anchors (endorse/oppose examples per value); **ignore politics / pole / issue while coding** (those drive
+> sampling + our later analysis, never a coding decision) — the abstract "stance toward the value" framing +
+> at-risk-pole priming were making coding feel impossible (§1 rule 6, §7). **v0.2.2:** "citation-to-attack" — value-talk in the opponent's mouth that
 > the article rebuts → code the attributed paragraph on its own (voice=`attributed`); attacking the opponent's
 > claim ≠ opposing the value; the rebuttal is a separate instance (§6h). **v0.2.1:** code the paragraph's *own*
 > framing — a face-neutral passage is `neutral-reference`; never infer the article's thesis (rule of thumb:
@@ -45,9 +48,10 @@ workhorse; this audit asks, sample by sample, whether its word-counts mean what 
    override a face-neutral paragraph. A neutrally-worded passage is `neutral-reference` even if you suspect the
    wider article leans. **Rule of thumb: if you catch yourself thinking "I'd need to know who wrote this," the
    answer is `neutral-reference`.**
-6. **The at-risk words are the point; flag ambiguity.** Sampling oversamples the flagged contradiction-words
-   (*restrictions, health, marriage, parents, protect*…) — expect a value-word used *against* its value.
-   Genuinely ambiguous cases get a **low-confidence** flag, never a forced guess.
+6. **Ignore politics while coding; flag ambiguity.** Don't think about whether the word leans left/right, the
+   issue, or who published it — judge only whether the value is portrayed positively / negatively / neither
+   (§7). Some sampled words are deliberately tricky (a value-word used *against* its value); genuinely
+   ambiguous → **low-confidence** flag, never a forced guess.
 
 ---
 
@@ -180,20 +184,27 @@ so coding the passage `neutral`/`endorse` + `attributed` does not "hide" the out
 
 ---
 
-## 7. Value reference (the five in scope) — to confirm genuine invocation
+## 7. What each value looks like (use this for Axis 1)
 
-| Value | Schwartz definition (abbrev.) | At-risk words (flagged by the 2026-06-24 scan — oversampled, highest stance risk) |
-|---|---|---|
-| **universalism** | tolerance & protection of the welfare of *all* people & nature (equality, justice) | *protect, social, united, democrats, culture* |
-| **benevolence** | preserving/enhancing the welfare of one's in-group (care, help, loyalty, family) | *parents, responsibility, help, supporting* |
-| **security** | safety, harmony, stability of society/relationships/self | *health, insurance, afraid, scared, threatened* |
-| **tradition** | respect & commitment to culture/religion's customs & ideas | *marriage, married, relatives, generations* |
-| **conformity** | restraint of actions that violate social norms/expectations (obedience, self-discipline) | *restrictions, conservative, legal, ruling, measure* |
+The dictionary already told you **which value** (the tag on each item). Your only Axis-1 question:
+**does this passage make that value look good (`endorse`), bad (`oppose-critique`), or neither
+(`neutral-reference`)?** Don't second-guess the value, and **don't think about politics.**
 
-> The expected pole (universalism/benevolence = left; security/tradition/conformity = right) is **theory used
-> only to prime you to the tricky cases** — it is *not* shown during coding and must not drive a label. A word
-> leaning the "wrong" way is exactly what we audit: the two axes tell us whether it's a stance artifact, a
-> reported quote, or politically-reassigned terrain (Finding 4).
+| Value | In one line | `endorse` when the text… | `oppose-critique` when the text… |
+|---|---|---|---|
+| **universalism** | caring for / including / protecting **all** people & nature; equality, tolerance, rights-for-everyone | champions protecting/including everyone, equality, tolerance | mocks or argues against universal rights / equality / "globalism" |
+| **benevolence** | caring for your own people — family, helping, kindness, loyalty | portrays family / caring / helping / loyalty as good | attacks caring / family / help (rare) |
+| **security** | safety, order, stability, protection from threat or harm | treats safety / security / stability as good or urgently needed | dismisses safety or threat concerns as overblown / fearmongering |
+| **tradition** | respect for established custom, religion, heritage | upholds religious / traditional custom as good or sacred | criticizes tradition / religion as backward or oppressive |
+| **conformity** | following rules / norms / limits; restraint, order, restrictions | portrays rules / restrictions / order / compliance as needed or good | attacks rules / restrictions as overreach / authoritarian |
+
+> ⚠️ **While coding, ignore politics, the issue, and the pole entirely.** Whether a word "leans left/right" is
+> our *analysis afterward*, never a coding input (the at-risk/pole notes drive *sampling* only). If the word
+> appears but the passage takes **no** for/against position on the value → `neutral-reference` (common, fine,
+> probably your most frequent label). If it feels weird to even ask "is the value endorsed here?", that usually
+> means the word is **incidental** — a passing referent, e.g. "…not to be confused with a same-sex *marriage*"
+> → `neutral-reference`; or `exclude` if it isn't the value at all (a proper noun, a label like "*conservative*
+> law firm").
 
 ---
 

@@ -34,6 +34,34 @@ label?); neutral↔endorse/oppose threshold; exclude-by-type; real pilot paragra
 
 ---
 
+## stance_codebook.md — v0.2.3 (clarification) · 2026-06-24
+
+**De-politicize coding + plain-language value anchors** — 4th and biggest pilot-coding issue: the coder found
+"stance toward the abstract value" genuinely unanswerable for topical tokens ("what does it mean to *endorse*
+the word *marriage*?") and spiraled into political reasoning ("*protect* is a right-wing tendency, but the tag
+is LGBTQ, so is it critiquing LGBTQ?"). Root cause: (a) the construct was framed as an abstraction without
+operational anchors, and (b) the §7 at-risk/expected-pole priming invited exactly the political-lean reasoning
+that must be kept OUT of coding.
+
+**Clarification (no label change):**
+- §7 rewritten from a Schwartz-definition + at-risk-pole table into **"what each value looks like"**: a one-line
+  plain gloss per value + concrete *endorse-when* / *oppose-when* cues.
+- **Rule: ignore politics, the issue, and the word's pole while coding** (§1 rule 6, §7 warning) — those drive
+  *sampling* and our *later analysis*, never a coding decision. The only question is: does the passage make the
+  tagged value look good / bad / neither?
+- **Incidental tokens → `neutral-reference`** (the "weird to even ask" feeling = the word is a passing referent),
+  e.g. "…not to be confused with a same-sex *marriage*."
+
+**Why (triage cause: codebook design):** abstract construct + pole priming made a tractable task feel
+impossible. Worked example resolutions: ACLU "protect everyone's rights" → `endorse` universalism (champions
+protecting all); Pope "same-sex *marriage*" → `neutral-reference` (incidental referent, no stance on tradition).
+
+**Evidence:** despite the confusion the coder's first pass was mostly sound (nailed both `exclude` cases,
+canonical oppose+attributed, sensible `neutral-reference` use, hard marriage cases flagged low-confidence) —
+the problem was the *framing's* legibility, not the labels. A clean re-code follows with the new anchors.
+
+---
+
 ## stance_codebook.md — v0.2.2 (clarification) · 2026-06-24
 
 **"Citation-to-attack" case** — 3rd issue from pilot coding: a value word in the *other side's* mouth that the
