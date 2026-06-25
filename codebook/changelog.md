@@ -5,6 +5,35 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## stance_codebook.md — v0.1 · 2026-06-24
+
+**First draft (skeleton).** Stands up the **PVD stance audit** coding instrument — validates whether a PVD
+value-count reflects the article *endorsing* a value vs merely *referencing/critiquing/quoting* it (the
+salience≠endorsement caveat, now Finding 4 in [6.18](<../6.18 - Findings & Next Steps.md>)).
+
+**Built from:**
+- The **ValueEval / Touché-23** annotation scheme (borrowed, not built from scratch): Schwartz values +
+  *promote/oppose* polarity (Kiesel et al. 2023; Mirzakhmedova et al. 2024).
+- The locked stance-audit design (6.18 §Next steps): paragraph unit, 5-value scope, solo + test–retest.
+
+**Key decisions recorded:**
+- **Labels:** `endorse / oppose-critique / neutral-reference / quoting-other-side`, plus an **`exclude`**
+  gate for false triggers (homonyms/proper nouns/boilerplate) — whose tally doubles as the dictionary's
+  *false-trigger rate* (a bonus validity check).
+- **Unit = (paragraph, value);** PVD scoring stays article-level (paragraphs roll up by word count).
+- **🔑 Code stance toward the VALUE, not the policy/issue** (the crux rule, §5a) — e.g. attacking "abortion
+  restrictions" = oppose-critique of *conformity*, not a policy judgment.
+- **Value reference** primes the coder with each value's expected pole + the at-risk words from the
+  2026-06-24 scan (oversampled; highest stance risk).
+- Hard cases written: negation, attribution edge (own-side quotes), endorse-by-attacking-opposite,
+  mixed→dominant+flag, sarcasm, false-trigger excludes.
+
+**Open for v0.2 (pilot-first):** own-side approving quotes (quote vs endorse); whether a 5th `mixed` label is
+needed; neutral↔endorse/oppose threshold calibration; replace illustrative examples with real pilot paragraphs
+(which also seed the LLM few-shot prompt).
+
+---
+
 ## PVD values scorer built + known-groups gate PASSED — 2026-06-18
 
 - **`src/pvd_score.py` written** — the values arm of the pipeline. Pure deterministic dictionary count
