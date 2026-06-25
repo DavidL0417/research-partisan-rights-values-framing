@@ -19,9 +19,11 @@ ideologically different U.S. news outlets frame the same policy controversies th
 - **Canonical methodology hierarchy.** The May 18 Notion "Synthesized Methodology" page is the FROZEN
   baseline — do not edit it. `6.14 - SURG Methodology.md` is the local, living successor (single source of
   truth for the current method). Notion is only for sharing snapshots with mentors, not a parallel record.
-- **Everything is in git — commit as you go.** This repo exists to track how the project evolves.
-  Make focused commits when a piece of work lands (a program written, a codebook version, a plan
-  revised, a decision locked).
+- **Everything is in git — commit at every checkpoint, don't let changes pile up.** This repo exists to
+  track how the project evolves. Make focused commits when a piece of work lands (a program written, a
+  codebook version, a plan revised, a decision locked, an analysis re-run, a figure regenerated). See
+  [AGENTS.md](AGENTS.md) for the commit discipline + the commit-vs-ignore rules (logs/diagnostics are churn,
+  never tracked).
 - **Codebook + prompts are versioned.** Record every change in `codebook/changelog.md` with the reason.
 - **Two-track discipline.** The only hard dependency is the NewsWhip corpus. Keep data-independent
   work (codebook, scraper, PVD, prompts, validation harness) moving regardless of data status — see

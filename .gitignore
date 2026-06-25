@@ -32,3 +32,9 @@ data/*
 # notably the 397M patchright browser_profile and its Cache_Data. Never track;
 # the real corpus/data lives under the repo-root data/ tree above.
 src/data/
+
+# Runtime scratch — regenerated each run, NOT deliverables. The committed
+# artifacts are outputs/{reports,tables,figures}/ and results/; logs and per-run
+# diagnostics (blocked_*/thin_* page dumps, watchdog snapshots) are churn.
+outputs/logs/
+outputs/diag/
