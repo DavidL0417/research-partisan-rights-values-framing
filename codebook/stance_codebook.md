@@ -1,9 +1,11 @@
-# Stance Codebook (PVD values audit) — v0.2.3
+# Stance Codebook (PVD values audit) — v0.3
 
-> **Status:** v0.2.3 (2026-06-24). **v0.2.3:** §7 rewritten as plain-language "what each value looks like"
-> anchors (endorse/oppose examples per value); **ignore politics / pole / issue while coding** (those drive
-> sampling + our later analysis, never a coding decision) — the abstract "stance toward the value" framing +
-> at-risk-pole priming were making coding feel impossible (§1 rule 6, §7). **v0.2.2:** "citation-to-attack" — value-talk in the opponent's mouth that
+> **Status:** v0.3 (2026-06-24) — consolidates the pilot clarifications and adds two sharpenings from the
+> gpt-5-nano dry-run (50% stance agreement → the endorse/neutral boundary was under-specified):
+> **(1) an operational endorse/oppose-vs-neutral test (§4.0)** — evaluative signal required, else neutral; and
+> **(2) a stricter exclude checklist (§4.4)** — proper names, actor-labels, homonyms, checked *first*.
+> Prior milestones — **v0.2.3:** §7 plain-language value anchors + **ignore politics/pole/issue while coding**
+> (§1 rule 6, §7). **v0.2.2:** "citation-to-attack" — value-talk in the opponent's mouth that
 > the article rebuts → code the attributed paragraph on its own (voice=`attributed`); attacking the opponent's
 > claim ≠ opposing the value; the rebuttal is a separate instance (§6h). **v0.2.1:** code the paragraph's *own*
 > framing — a face-neutral passage is `neutral-reference`; never infer the article's thesis (rule of thumb:
@@ -100,6 +102,23 @@ otherwise `neutral-reference`.
 
 ## 4. Axis 1 — stance toward the value (in detail)
 
+**§4.0 — The endorse/oppose-vs-neutral test (apply first).** Mark `endorse` or `oppose-critique` **only** when
+the passage carries a clear *evaluative signal* toward the value — value-laden wording ("sacred," "draconian,"
+"common-sense," "vital," "dangerous"), advocacy ("we must protect…"), or framing that plainly treats the value
+as good/bad and that the text itself adopts. If the passage merely **reports, describes, or makes the value its
+topic** — even with strong, vivid, or sympathetic-sounding words — without taking an evaluative position, it is
+`neutral-reference`. *Reporting an action's mechanics ("the order **protects** providers") is `neutral`* — but a
+**quoted source's clear position counts**: "critics argue the **restrictions** are unworkable" → `oppose-critique`
++ voice `attributed` (§6h). `neutral` is for genuinely position-less description.
+**When torn between neutral and endorse/oppose → `neutral-reference`.**
+
+| Passage | Code | Why |
+|---|---|---|
+| "we're in courts to **protect** everyone's rights" | endorse | advocacy the text stands behind |
+| "the order would **protect** providers who offer care" | neutral | describes what the order does |
+| "common-sense **restrictions protect** patients" | endorse | "common-sense" = evaluative |
+| "the bill adds **restrictions** in three counties" | neutral | bare description |
+
 ### 4.1 endorse
 Framing presents the value as desirable/legitimate — to uphold, advance, or protect, including by lamenting
 its absence.
@@ -117,12 +136,17 @@ The value is referenced descriptively/procedurally, no evaluative valence.
 - *conformity:* "The bill adds **restrictions** on clinics in three counties." → neutral-reference.
 - *security:* "The hearing covered border **security** funding." → neutral-reference.
 
-### 4.4 exclude (false triggers — the gate)
-The dictionary word is present but not in its value sense:
-- **Proper nouns / institutions:** "*Security* Council," "*Health* and Human Services."
-- **Homonyms / idioms:** "*free* throw," "for *free*," "will *power*" vs "**power**."
-- **Bylines, captions, subscribe/boilerplate.**
-→ `exclude`; tallied separately as the false-trigger rate.
+### 4.4 exclude (false triggers — check this FIRST, before stance)
+Before judging stance, ask: does the word even invoke the value here? `exclude` if it is:
+- **Part of a proper name / official body:** "*Health* and Human *Services*," "Department of Homeland
+  *Security*," "*Security* Council," "Equal *Protection* Clause," "Defense of *Marriage* Act."
+- **A bare actor-label:** "a *conservative* group," "*conservative*-leaning firm," "*progressive* activists" —
+  labels *who someone is*; does not invoke the value.
+- **A homonym / idiom:** "*free* throw," "for *free*," "will *power*" vs "**power**."
+- **Byline / caption / subscribe-boilerplate.**
+→ `exclude` (voice = null); tallied separately as the dictionary's false-trigger rate.
+**Occurrence-scoped:** exclude only when the *triggering occurrence* is itself a proper name / label / idiom —
+**not** when such a name merely appears elsewhere in the article.
 
 ---
 

@@ -68,6 +68,19 @@ Services", "Security Council"), a homonym/idiom ("free throw"), a bare label ("a
 (cues: quotation marks, "said", "argued", "according to", "critics/supporters say").
 
 CRITICAL RULES:
+- EXCLUDE-FIRST GATE (occurrence-scoped). Check whether the TRIGGERING occurrence of the word in the paragraph \
+invokes the value. Output "exclude" (voice=null) ONLY if that occurrence is itself part of a PROPER NAME \
+("Health and Human Services", "Security Council", "Equal Protection Clause", "Defense of Marriage Act"), a bare \
+ACTOR-LABEL ("a conservative group", "conservative-leaning firm"), a HOMONYM/IDIOM ("free throw", "for free"), \
+or byline/boilerplate. Do NOT exclude just because a proper name appears ELSEWHERE in the article — if the word \
+is used as the value at the triggering spot, proceed to stance.
+- ENDORSE/OPPOSE NEEDS A POSITION; NEUTRAL IS POSITION-LESS. Mark "endorse"/"oppose-critique" when someone in \
+the passage clearly takes a for/against position on the value — via evaluative wording ("sacred", "draconian", \
+"common-sense", "vital"), advocacy, OR a quoted source's clear stance. A QUOTED position COUNTS: "critics argue \
+the restrictions are unworkable" = oppose-critique + voice="attributed"; "supporters call them common-sense" = \
+endorse + attributed. Mark "neutral-reference" only when the passage REPORTS or DESCRIBES the value with NO one \
+taking a position (e.g. "the order protects providers", "the bill adds restrictions in three counties"). When \
+genuinely torn -> "neutral-reference".
 - Code the VALUE, not the policy. An anti-abortion passage that says "defend the sanctity of life" ENDORSES \
 tradition even while opposing the policy. A pro-choice passage attacking "abortion restrictions" \
 OPPOSE-CRITIQUEs conformity even while supporting access.

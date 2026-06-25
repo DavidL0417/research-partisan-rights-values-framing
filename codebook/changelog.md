@@ -34,6 +34,29 @@ label?); neutral↔endorse/oppose threshold; exclude-by-type; real pilot paragra
 
 ---
 
+## stance_codebook.md — v0.3 · 2026-06-24
+
+**Consolidation + two boundary sharpenings from the gpt-5-nano dry-run.** `src/stance_llm.py` applied the
+codebook to the 20-instance human gold via gpt-5-nano-2025-08-07.
+
+- **Initial: 50% stance / 80% voice.** Disagreements clustered on (a) the neutral↔endorse threshold and
+  (b) the exclude/proper-noun gate. Added:
+  - **§4.0** — operational endorse/oppose-vs-neutral test: needs an evaluative signal *or* a quoted source's
+    clear position; otherwise `neutral-reference`.
+  - **§4.4** — stricter, **occurrence-scoped** exclude checklist (proper names, actor-labels, homonyms — only
+    when the *triggering occurrence* is one).
+- **Two prompt-precision bugs found + fixed mid-iteration** (also corrected in the codebook so they stay in
+  sync): (1) "reporting a position = neutral" wrongly neutralized *attributed criticism* (contradicted §6h) →
+  "a quoted position counts"; (2) exclude fired when a proper name appeared *elsewhere* in the article →
+  occurrence-scoped.
+- **Result: 50% → 70% stance (14/20).** The remaining 6 disagreements are mostly **gold-shakiness** (model
+  arguably right: #13 lifesitenews condemns "defiance"→endorse-tradition; #17 "protect Joe Biden" sarcasm→
+  neutral) or **genuinely-hard reassigned terrain** (#19 same-sex marriage). I.e. gold-noise-limited, not
+  prompt-limited → gold reconciliation is the next step, not more prompt tweaks (avoid overfitting to 20).
+- Prompt is kept in sync with this codebook in `src/stance_llm.py`. Model snapshot to pin once reconciled.
+
+---
+
 ## stance_codebook.md — v0.2.3 (clarification) · 2026-06-24
 
 **De-politicize coding + plain-language value anchors** — 4th and biggest pilot-coding issue: the coder found
