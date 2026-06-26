@@ -120,9 +120,9 @@ def user_msg(value: str, word: str, paragraph: str, full: str) -> str:
             f'FULL ARTICLE (context only — code the paragraph above):\n{full}')
 
 
-def resolve_instances(limit: int = 0):
-    """Mirror build_stance_pilot: uuid-prefix -> full uuid + paragraph + full text (blind: no outlet/pole)."""
-    spec = json.loads(bsp.INSTANCES.read_text())
+def resolve_instances(limit: int = 0, instances_path=None):
+    """uuid-prefix -> full uuid + paragraph (para_idx or word) + full text (blind: no outlet/pole)."""
+    spec = json.loads(pathlib.Path(instances_path or bsp.INSTANCES).read_text())
     meta = {}
     import csv
     with open(bsp.SCORES) as f:
@@ -137,7 +137,7 @@ def resolve_instances(limit: int = 0):
         if not fp.exists():
             continue
         text = fp.read_text(encoding="utf-8")
-        para = bsp.find_paragraph(text, inst["word"])
+        para = bsp.get_paragraph(text, inst)
         if not para:
             continue
         out.append({"n": i, "uuid": full_uuid, "value": inst["value"], "word": inst["word"],
@@ -147,9 +147,28 @@ def resolve_instances(limit: int = 0):
     return out
 
 
-def classify(client, model, inst):
+FEWSHOT_NS = [1, 2, 5, 6, 8, 11, 12, 14, 18]  # clean, diverse exemplars (avoid contested/hard items)
+RECONCILED = config.REPO_ROOT / "data" / "pilot" / "stance_pilot_gold_reconciled.json"
+
+
+def build_fewshot() -> str:
+    """A few worked examples (clean pilot items + reconciled-gold answers) — paragraph only, no full article."""
+    recon = {x["n"]: x for x in json.load(open(RECONCILED))}
+    pilot = {i["n"]: i for i in resolve_instances()}
+    blocks = []
+    for n in FEWSHOT_NS:
+        if n not in pilot or n not in recon:
+            continue
+        i, g = pilot[n], recon[n]
+        voice = "null" if g["stance"] == "exclude" else json.dumps(g.get("voice"))
+        blocks.append(f'VALUE: {i["value"]} (word "{i["word"]}")\nPARAGRAPH: {i["para"]}\n'
+                      f'-> {{"stance":"{g["stance"]}","voice":{voice}}}')
+    return "WORKED EXAMPLES (same task, correct answers):\n\n" + "\n\n".join(blocks)
+
+
+def classify(client, model, inst, system=SYSTEM):
     kwargs = dict(model=model,
-                  messages=[{"role": "system", "content": SYSTEM},
+                  messages=[{"role": "system", "content": system},
                             {"role": "user", "content": user_msg(inst["value"], inst["word"], inst["para"], inst["full"])}],
                   response_format={"type": "json_object"})
     try:
@@ -193,6 +212,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=config.MODEL_NAME or "gpt-5-nano")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--instances", default=None, help="instances JSON to classify (default: the pilot set)")
+    ap.add_argument("--fewshot", action="store_true", help="prepend clean pilot worked-examples to the prompt")
     ap.add_argument("--gold", default=str(GOLD), help="gold labels JSON to score against")
     args = ap.parse_args()
 
@@ -201,21 +222,25 @@ def main():
     except ImportError:
         sys.exit("[stance-llm] `openai` not installed — run: python -m pip install openai")
 
+    system = SYSTEM + ("\n\n" + build_fewshot() if args.fewshot else "")
     client = OpenAI(api_key=load_api_key())
-    insts = resolve_instances(args.limit)
-    print(f"[stance-llm] model={args.model}  instances={len(insts)}")
+    insts = resolve_instances(args.limit, args.instances)
+    shot = "fewshot" if args.fewshot else "zeroshot"
+    setname = (pathlib.Path(args.instances).stem.replace("stance_", "").replace("_instances", "")
+               if args.instances else "pilot")
+    print(f"[stance-llm] model={args.model}  set={setname}  {shot}  instances={len(insts)}")
 
     results, resolved_model = [], args.model
     for inst in insts:
-        obj, resolved_model = classify(client, args.model, inst)
+        obj, resolved_model = classify(client, args.model, inst, system)
         obj.update({"n": inst["n"], "uuid": inst["uuid"], "value": inst["value"], "word": inst["word"]})
         results.append(obj)
         print(f"  #{inst['n']:>2} {inst['value']}/{inst['word']}: {obj.get('stance')} / {obj.get('voice')}")
         time.sleep(0.3)
 
-    out = config.REPO_ROOT / "data" / "pilot" / f"stance_pilot_llm_{args.model}.json"
+    out = config.REPO_ROOT / "data" / "pilot" / f"stance_{setname}_llm_{args.model}_{shot}.json"
     out.write_text(json.dumps({"model_requested": args.model, "model_resolved": resolved_model,
-                               "results": results}, indent=1))
+                               "fewshot": args.fewshot, "results": results}, indent=1))
     print(f"[stance-llm] wrote {out.relative_to(config.REPO_ROOT)}  (resolved model: {resolved_model})")
 
     gold_path = pathlib.Path(args.gold)

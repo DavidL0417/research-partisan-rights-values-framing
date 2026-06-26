@@ -38,6 +38,16 @@ OUT = config.REPO_ROOT / "results" / "stance_pilot_coder.html"
 SKIP = re.compile(r"twitter\.com|All content created|licensing@|pic\.twitter|^RELATED:|subscribe|©|Sign up", re.I)
 
 
+def get_paragraph(text: str, inst: dict) -> str | None:
+    """Exact paragraph by stored line index (representative sampler) else first-match by word (pilot)."""
+    idx = inst.get("para_idx")
+    if idx is not None:
+        lines = text.split("\n")
+        if 0 <= idx < len(lines):
+            return lines[idx].strip()
+    return find_paragraph(text, inst["word"])
+
+
 def find_paragraph(text: str, word: str) -> str | None:
     """First 25-90-word non-boilerplate line containing `word` (same rule as extraction)."""
     wre = re.compile(r"\b" + re.escape(word) + r"\b", re.I)
@@ -53,8 +63,14 @@ def mark_word(escaped: str, word: str) -> str:
                   r"<mark>\1</mark>", escaped, flags=re.I)
 
 
-def build():
-    spec = json.loads(INSTANCES.read_text())
+def build(instances_path=None, out_path=None, key="stance_pilot_v0_3"):
+    instances_path = pathlib.Path(instances_path) if instances_path else INSTANCES
+    out_path = pathlib.Path(out_path) if out_path else OUT
+    if not instances_path.is_absolute():
+        instances_path = config.REPO_ROOT / instances_path
+    if not out_path.is_absolute():
+        out_path = config.REPO_ROOT / out_path
+    spec = json.loads(instances_path.read_text())
     # prefix(8) -> (full uuid, outlet, bin, issue)
     meta = {}
     with open(SCORES) as f:
@@ -71,7 +87,7 @@ def build():
         if not fp.exists():
             missing.append(full_uuid); continue
         text = fp.read_text(encoding="utf-8")
-        para = find_paragraph(text, inst["word"])
+        para = get_paragraph(text, inst)
         if not para:
             missing.append(full_uuid + " (no para)"); continue
         para_html = mark_word(html.escape(para), inst["word"])
@@ -88,10 +104,11 @@ def build():
             "issue": issue, "para": para_html, "full": full_html,
         })
 
-    html_out = TEMPLATE.replace("__DATA__", json.dumps(data, separators=(",", ":")))
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(html_out, encoding="utf-8")
-    print(f"[stance-pilot] wrote {OUT.relative_to(config.REPO_ROOT)}  ({len(data)} instances, {OUT.stat().st_size:,} bytes)")
+    html_out = (TEMPLATE.replace("__DATA__", json.dumps(data, separators=(",", ":")))
+                        .replace("__KEY__", key))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html_out, encoding="utf-8")
+    print(f"[stance-pilot] wrote {out_path.relative_to(config.REPO_ROOT)}  ({len(data)} instances, {out_path.stat().st_size:,} bytes)")
     if missing:
         print(f"[stance-pilot] WARNING — {len(missing)} unresolved: {', '.join(missing)}")
 
@@ -169,7 +186,7 @@ var VHINT={
  security:"safety, order, stability, protection from threat. &rarr; <b>endorse</b> if treated as good/needed · <b>oppose</b> if dismissed as fearmongering · else <b>neutral</b>",
  tradition:"respect for custom, religion, heritage. &rarr; <b>endorse</b> if upheld as good/sacred · <b>oppose</b> if called backward · else <b>neutral</b>",
  conformity:"following rules / limits / restrictions; order, restraint. &rarr; <b>endorse</b> if shown as needed/good · <b>oppose</b> if attacked as overreach · else <b>neutral</b>"};
-var KEY="stance_pilot_v0_3";
+var KEY="__KEY__";
 var ans=JSON.parse(localStorage.getItem(KEY)||"{}");
 function save(){localStorage.setItem(KEY,JSON.stringify(ans));prog();}
 function prog(){var c=D.filter(function(d){return ans[d.n]&&ans[d.n].stance;}).length;
@@ -223,4 +240,10 @@ prog();
 """
 
 if __name__ == "__main__":
-    build()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--instances", default=None, help="instances JSON (default: the pilot set)")
+    ap.add_argument("--out", default=None, help="output HTML path")
+    ap.add_argument("--key", default="stance_pilot_v0_3", help="localStorage key (unique per coding set)")
+    a = ap.parse_args()
+    build(a.instances, a.out, a.key)
