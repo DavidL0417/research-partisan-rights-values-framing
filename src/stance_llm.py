@@ -191,8 +191,9 @@ def report(llm, gold):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="gpt-5-nano")
+    ap.add_argument("--model", default=config.MODEL_NAME or "gpt-5-nano")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--gold", default=str(GOLD), help="gold labels JSON to score against")
     args = ap.parse_args()
 
     try:
@@ -217,8 +218,9 @@ def main():
                                "results": results}, indent=1))
     print(f"[stance-llm] wrote {out.relative_to(config.REPO_ROOT)}  (resolved model: {resolved_model})")
 
-    if GOLD.exists() and not args.limit:
-        report(results, json.load(open(GOLD)))
+    gold_path = pathlib.Path(args.gold)
+    if gold_path.exists() and not args.limit:
+        report(results, json.load(open(gold_path)))
 
 
 if __name__ == "__main__":

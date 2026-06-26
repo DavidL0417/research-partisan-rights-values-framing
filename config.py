@@ -126,7 +126,9 @@ RIGHTS_RES_DENOMINATOR = "all_paragraphs"   # alt: "rights_positive"
 # --------------------------------------------------------------------------- #
 # Model / reproducibility (master plan §8.6) — pinned in Week 2.
 # --------------------------------------------------------------------------- #
-MODEL_NAME = None                 # TBD — pin exact ChatGPT snapshot before any classification run
+MODEL_NAME = "gpt-5-nano-2025-08-07"  # pinned 2026-06-25: validated on the stance pilot (nano 85->90% vs
+                                  # human gold; gpt-5-mini tested and was WORSE, 75%). Cheap-first per master
+                                  # plan §8.6. Rights/affected-party tracks to re-confirm on their own gold.
 MODEL_TEMPERATURE = 0
 
 # --------------------------------------------------------------------------- #

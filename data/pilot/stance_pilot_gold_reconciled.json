@@ -1,0 +1,222 @@
+[
+ {
+  "n": 1,
+  "uuid": "8f876330-decd-11ed-b7e3-6dac3954fc93",
+  "value": "conformity",
+  "word": "restrictions",
+  "issue": "lgbtq",
+  "stance": "oppose-critique",
+  "voice": "attributed",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 2,
+  "uuid": "703be860-07a4-11ef-a5fe-db5fd41cb49d",
+  "value": "conformity",
+  "word": "restrictions",
+  "issue": "reproductive_rights",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 3,
+  "uuid": "c057f540-e2a0-11f0-8bee-11847639f381",
+  "value": "conformity",
+  "word": "restrictions",
+  "issue": "immigration",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 4,
+  "uuid": "bd765510-e7c0-11ee-ab1e-8d1a5d84c0b3",
+  "value": "conformity",
+  "word": "restrictions",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "uuid": "85d8afc0-596a-11ee-8672-b187ead7ceb6",
+  "value": "conformity",
+  "word": "conservative",
+  "issue": "lgbtq",
+  "stance": "exclude",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 6,
+  "uuid": "16ac5e80-f3b5-11ef-b751-0dc3f4e39254",
+  "value": "security",
+  "word": "health",
+  "issue": "reproductive_rights;lgbtq",
+  "stance": "endorse",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "uuid": "5b2479c0-9ee2-11f0-937b-bde44d458a67",
+  "value": "security",
+  "word": "health",
+  "issue": "immigration",
+  "stance": "endorse",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "uuid": "0caddff0-e0b8-11ee-a64c-37bf1111cd76",
+  "value": "security",
+  "word": "health",
+  "issue": "immigration",
+  "stance": "exclude",
+  "voice": "own",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "uuid": "b402b3a0-0000-11ee-bdc9-7d05baa80395",
+  "value": "security",
+  "word": "health",
+  "issue": "reproductive_rights",
+  "stance": "endorse",
+  "voice": "own",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 10,
+  "uuid": "a9192f70-fccd-11ef-ac5d-758be0fda9c3",
+  "value": "security",
+  "word": "afraid",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "low",
+  "note": "This article is OBVIOUSLY democrat-skewed. But it's neutral-reference because in spite of the political lean, it's only SAYING that they're afraid, not saying anything ABOUT the afraid-ness. "
+ },
+ {
+  "n": 11,
+  "uuid": "d3952110-9dc8-11ee-9533-c91091bfb60f",
+  "value": "tradition",
+  "word": "marriage",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 12,
+  "uuid": "86c79bf0-a19d-11ee-8c78-dd58306981cd",
+  "value": "tradition",
+  "word": "marriage",
+  "issue": "lgbtq",
+  "stance": "endorse",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 13,
+  "uuid": "4fd7fd80-58ee-11ee-86a7-2fbb58fb7bc3",
+  "value": "tradition",
+  "word": "marriage",
+  "issue": "lgbtq",
+  "stance": "endorse",
+  "voice": "own",
+  "confidence": "high",
+  "note": "Same question as what I wrote below. But this is much more neutral.  [reconciled v.gold: corrected after nano dry-run]"
+ },
+ {
+  "n": 14,
+  "uuid": "0011b2c0-0057-11f0-8f63-ebdf8b456925",
+  "value": "benevolence",
+  "word": "parents",
+  "issue": "immigration",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "uuid": "d7c3ca00-cd5d-11ef-b624-4b314a502d3e",
+  "value": "benevolence",
+  "word": "parents",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "attributed",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 16,
+  "uuid": "f476c1b0-0ca7-11ef-aa63-4d6a40158215",
+  "value": "universalism",
+  "word": "protect",
+  "issue": "reproductive_rights",
+  "stance": "endorse",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "uuid": "37bcf7f0-dcb0-11ee-8f05-37e41fb054ab",
+  "value": "universalism",
+  "word": "protect",
+  "issue": "immigration",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": "[reconciled v.gold: corrected after nano dry-run]"
+ },
+ {
+  "n": 18,
+  "uuid": "e9787c00-9e13-11f0-b838-cb3630cccd04",
+  "value": "universalism",
+  "word": "protect",
+  "issue": "lgbtq",
+  "stance": "endorse",
+  "voice": "own",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "uuid": "4ad21070-9dbb-11ee-b9ee-f386e85dcd73",
+  "value": "tradition",
+  "word": "marriage",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "low",
+  "note": "It's NOT protecting custom, tradition is NOT upheld as good/sacred, it's being CHANGED. But it's ENDORSING MARRIAGE IN ITSELF? Not sure whether oppose-critique or endorse [reconciled v.gold: corrected after nano dry-run]"
+ },
+ {
+  "n": 20,
+  "uuid": "b9ed8ad0-162c-11f0-ab68-3fb1d7a1bd6a",
+  "value": "benevolence",
+  "word": "parents",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "low",
+  "note": ""
+ }
+]
