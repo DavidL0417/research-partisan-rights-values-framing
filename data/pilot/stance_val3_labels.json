@@ -1,0 +1,222 @@
+[
+ {
+  "n": 1,
+  "uuid": "34b1e430-cd98-11ed-80bd-9189838c6dc5",
+  "value": "universalism",
+  "word": "united",
+  "issue": "immigration",
+  "stance": "exclude",
+  "voice": "own",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 2,
+  "uuid": "47109db0-5937-11f0-8dec-ff74d9596419",
+  "value": "universalism",
+  "word": "democratic",
+  "issue": "immigration",
+  "stance": "exclude",
+  "voice": "own",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 3,
+  "uuid": "752d8e00-4f5c-11ef-8194-ed6d352dd7a2",
+  "value": "universalism",
+  "word": "humanity",
+  "issue": "reproductive_rights",
+  "stance": "endorse",
+  "voice": "own",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 4,
+  "uuid": "9f693f00-07d4-11ee-9717-1b6d8a03729c",
+  "value": "universalism",
+  "word": "understanding",
+  "issue": "lgbtq",
+  "stance": "exclude",
+  "voice": "own",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "uuid": "f3df5cd0-32d5-11f0-93d8-49365ffc7e43",
+  "value": "benevolence",
+  "word": "help",
+  "issue": "immigration",
+  "stance": "exclude",
+  "voice": "attributed",
+  "confidence": "low",
+  "note": "I am NOT sure on this one."
+ },
+ {
+  "n": 6,
+  "uuid": "646fa350-2fc7-11ef-8b6a-c58ee8cb7707",
+  "value": "benevolence",
+  "word": "mother",
+  "issue": "reproductive_rights",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "uuid": "a70da2b0-e11b-11ef-9098-152230dd2c87",
+  "value": "benevolence",
+  "word": "support",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "uuid": "e6189ad0-9bdb-11ef-b9a9-b9cb17da0cd3",
+  "value": "benevolence",
+  "word": "participation",
+  "issue": "reproductive_rights",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "uuid": "6908c1d0-8c3d-11ef-9685-397ea0c0e5ed",
+  "value": "security",
+  "word": "safe",
+  "issue": "reproductive_rights",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 10,
+  "uuid": "596591e0-b4be-11f0-aa59-69e05385ccf7",
+  "value": "security",
+  "word": "clean",
+  "issue": "immigration",
+  "stance": "exclude",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 11,
+  "uuid": "01a6d030-125e-11ef-9472-13f827356b25",
+  "value": "security",
+  "word": "dangerous",
+  "issue": "reproductive_rights",
+  "stance": "exclude",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 12,
+  "uuid": "37460ea0-a127-11f0-b73d-65ada6149cd8",
+  "value": "security",
+  "word": "defending",
+  "issue": "immigration",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 13,
+  "uuid": "a4b7b400-1a16-11ef-b2b2-736ec2476784",
+  "value": "tradition",
+  "word": "religious",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 14,
+  "uuid": "cca191e0-3f11-11f0-8181-57d44a01874e",
+  "value": "tradition",
+  "word": "churches",
+  "issue": "immigration",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "uuid": "e8524600-c375-11ee-b800-ff4be5d6c962",
+  "value": "tradition",
+  "word": "catholic",
+  "issue": "reproductive_rights",
+  "stance": "exclude",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 16,
+  "uuid": "d9e5dcf0-57fc-11ef-83cb-29019e918de7",
+  "value": "tradition",
+  "word": "traditional",
+  "issue": "immigration",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "uuid": "1a2668c0-b873-11f0-b73d-65ada6149cd8",
+  "value": "conformity",
+  "word": "law",
+  "issue": "immigration",
+  "stance": "exclude",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 18,
+  "uuid": "eadc6840-14ea-11ee-8a58-691744b89a2a",
+  "value": "conformity",
+  "word": "must",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "attributed",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "uuid": "05db1bd0-d640-11ed-80bd-9189838c6dc5",
+  "value": "conformity",
+  "word": "measure",
+  "issue": "lgbtq",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 20,
+  "uuid": "718b7280-e9a3-11ef-8013-27bc357e77a1",
+  "value": "conformity",
+  "word": "law",
+  "issue": "immigration",
+  "stance": "neutral-reference",
+  "voice": "own",
+  "confidence": "medium",
+  "note": ""
+ }
+]

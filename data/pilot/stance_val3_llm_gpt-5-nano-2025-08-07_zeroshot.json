@@ -1,0 +1,207 @@
+{
+ "model_requested": "gpt-5-nano-2025-08-07",
+ "model_resolved": "gpt-5-nano-2025-08-07",
+ "fewshot": false,
+ "results": [
+  {
+   "stance": "exclude",
+   "voice": null,
+   "confidence": "high",
+   "rationale": "The triggering 'united' is part of the proper name 'United Nations', so the value is not invoked.",
+   "n": 1,
+   "uuid": "34b1e430-cd98-11ed-80bd-9189838c6dc5",
+   "value": "universalism",
+   "word": "united"
+  },
+  {
+   "stance": "exclude",
+   "voice": null,
+   "confidence": "high",
+   "rationale": "The triggering term is used as part of a labeled actor (\u201cthe Democratic nominee\u201d) rather than invoking the universalism value.",
+   "n": 2,
+   "uuid": "47109db0-5937-11f0-8dec-ff74d9596419",
+   "value": "universalism",
+   "word": "democratic"
+  },
+  {
+   "stance": "endorse",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The paragraph condemns dehumanization and treats humanity as a value to protect, aligning with universalism.",
+   "n": 3,
+   "uuid": "752d8e00-4f5c-11ef-8194-ed6d352dd7a2",
+   "value": "universalism",
+   "word": "humanity"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The triggering word appears only as part of a standard phrase (memorandum of understanding) with no evaluative framing of universalism.",
+   "n": 4,
+   "uuid": "9f693f00-07d4-11ee-9717-1b6d8a03729c",
+   "value": "universalism",
+   "word": "understanding"
+  },
+  {
+   "stance": "oppose-critique",
+   "voice": "attributed",
+   "confidence": "high",
+   "rationale": "The quoted line frames helping others to evade the law as wrong, thus opposing benevolence in this context.",
+   "n": 5,
+   "uuid": "f3df5cd0-32d5-11f0-93d8-49365ffc7e43",
+   "value": "benevolence",
+   "word": "help"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The trigger word is used descriptively with no evaluation of benevolence.",
+   "n": 6,
+   "uuid": "646fa350-2fc7-11ef-8b6a-c58ee8cb7707",
+   "value": "benevolence",
+   "word": "mother"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The triggering usage is descriptive and does not express an evaluative stance on benevolence.",
+   "n": 7,
+   "uuid": "a70da2b0-e11b-11ef-9098-152230dd2c87",
+   "value": "benevolence",
+   "word": "support"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The paragraph uses 'participation' descriptively about a protest, with no evaluative stance on benevolence.",
+   "n": 8,
+   "uuid": "e6189ad0-9bdb-11ef-b9a9-b9cb17da0cd3",
+   "value": "benevolence",
+   "word": "participation"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The paragraph describes safety concerns descriptively, with no evaluative value attached.",
+   "n": 9,
+   "uuid": "6908c1d0-8c3d-11ef-9685-397ea0c0e5ed",
+   "value": "security",
+   "word": "safe"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The paragraph describes a cleanup without addressing or invoking the value of security.",
+   "n": 10,
+   "uuid": "596591e0-b4be-11f0-aa59-69e05385ccf7",
+   "value": "security",
+   "word": "clean"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "attributed",
+   "confidence": "high",
+   "rationale": "The quoted phrase labels ideologies as dangerous, but the paragraph does not evaluate security as a value itself.",
+   "n": 11,
+   "uuid": "01a6d030-125e-11ef-9472-13f827356b25",
+   "value": "security",
+   "word": "dangerous"
+  },
+  {
+   "stance": "exclude",
+   "voice": null,
+   "confidence": "high",
+   "rationale": "The triggering occurrence is part of the proper noun 'Defending Education', so the value is not invoked.",
+   "n": 12,
+   "uuid": "37460ea0-a127-11f0-b73d-65ada6149cd8",
+   "value": "security",
+   "word": "defending"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The line descriptively notes that religious colleges restrict pronoun use, with no evaluative framing of tradition.",
+   "n": 13,
+   "uuid": "a4b7b400-1a16-11ef-b2b2-736ec2476784",
+   "value": "tradition",
+   "word": "religious"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The word appears in a descriptive phrase about sensitive areas; the paragraph does not evaluate tradition.",
+   "n": 14,
+   "uuid": "cca191e0-3f11-11f0-8181-57d44a01874e",
+   "value": "tradition",
+   "word": "churches"
+  },
+  {
+   "stance": "exclude",
+   "voice": null,
+   "confidence": "high",
+   "rationale": "The triggering term is part of a proper-name (Catholic University) and does not invoke the value.",
+   "n": 15,
+   "uuid": "e8524600-c375-11ee-b800-ff4be5d6c962",
+   "value": "tradition",
+   "word": "catholic"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The sentence describes using the word traditional without evaluating or endorsing it.",
+   "n": 16,
+   "uuid": "d9e5dcf0-57fc-11ef-83cb-29019e918de7",
+   "value": "tradition",
+   "word": "traditional"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "high",
+   "rationale": "The paragraph reports on law enforcement actions and protests without endorsing or criticizing conformity to rules.",
+   "n": 17,
+   "uuid": "1a2668c0-b873-11f0-b73d-65ada6149cd8",
+   "value": "conformity",
+   "word": "law"
+  },
+  {
+   "stance": "endorse",
+   "voice": "attributed",
+   "confidence": "high",
+   "rationale": "The quoted statement treats enforcing platform policies as a required standard, endorsing conformity.",
+   "n": 18,
+   "uuid": "eadc6840-14ea-11ee-8a58-691744b89a2a",
+   "value": "conformity",
+   "word": "must"
+  },
+  {
+   "stance": "neutral-reference",
+   "voice": "own",
+   "confidence": "medium",
+   "rationale": "the triggering word is used descriptively about a policy measure with no evaluative framing of conformity.",
+   "n": 19,
+   "uuid": "05db1bd0-d640-11ed-80bd-9189838c6dc5",
+   "value": "conformity",
+   "word": "measure"
+  },
+  {
+   "stance": "exclude",
+   "voice": null,
+   "confidence": "high",
+   "rationale": "The triggering word does not appear in the paragraph.",
+   "n": 20,
+   "uuid": "718b7280-e9a3-11ef-8013-27bc357e77a1",
+   "value": "conformity",
+   "word": "law"
+  }
+ ]
+}
