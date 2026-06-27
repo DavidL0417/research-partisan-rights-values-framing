@@ -88,10 +88,13 @@ def main():
     out = {"_about": "Representative held-out validation set for the stance audit (random value-words, "
                      "not oversampled). References only; build_stance_pilot pulls text via para_idx.",
            "seed": args.seed, "n_per_cell": args.n_per_cell, "instances": instances}
-    pathlib.Path(args.out).write_text(json.dumps(out, indent=1))
+    outp = pathlib.Path(args.out)
+    if not outp.is_absolute():
+        outp = config.REPO_ROOT / outp
+    outp.write_text(json.dumps(out, indent=1))
     from collections import Counter
     by = Counter((x["value"], x["pole"]) for x in instances)
-    print(f"[sample] wrote {pathlib.Path(args.out).relative_to(config.REPO_ROOT)}  ({len(instances)} instances)")
+    print(f"[sample] wrote {outp.relative_to(config.REPO_ROOT)}  ({len(instances)} instances)")
     for v in VALUES:
         print("  " + v.ljust(13) + " ".join(f"{p}={by[(v,p)]}" for p in POLES))
 

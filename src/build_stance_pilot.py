@@ -146,6 +146,8 @@ h1{font-size:21px;font-weight:600;margin:0 0 2px}
 .idx{margin-left:auto;color:var(--tx3);font-size:12px}
 .hint{font-size:12px;color:var(--tx2);margin:2px 0 11px;line-height:1.45;padding:6px 9px;background:var(--bg);border:0.5px solid var(--bd);border-radius:7px}
 .hint b{color:var(--tx)}
+.guard{font-size:11.5px;color:var(--tx2);background:rgba(226,75,74,.09);border:0.5px solid rgba(226,75,74,.32);border-radius:7px;padding:6px 9px;margin:0 0 9px;line-height:1.5}
+.guard b{color:var(--tx)}
 .para{font-size:15px;margin:6px 0 10px}
 mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
 details{margin:0 0 12px}summary{cursor:pointer;color:var(--accent);font-size:13px}
@@ -207,6 +209,7 @@ D.forEach(function(d){
    '<div class="hint">'+(VHINT[d.value]||"")+'</div>'+
    '<div class="para">'+d.para+'</div>'+
    '<details><summary>Show full article (context)</summary><div class="full">'+d.full+'</div></details>'+
+   '<div class="guard">Before you pick — <b>politics? ignore it.</b> &middot; <b>just reporting / describing? → neutral-reference.</b> &middot; <b>a name / party / idiom (e.g. "Democrats", "in good conscience")? → exclude.</b></div>'+
    '<div class="row"><span class="lbl">① stance toward value</span></div><div class="opts">'+opts+'</div>'+
    '<div class="row"><span class="lbl">② whose voice</span>'+voice+'</div>'+
    '<div class="row conf"><span class="lbl">confidence</span>'+conf+'</div>'+

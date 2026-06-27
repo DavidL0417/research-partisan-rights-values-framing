@@ -1,0 +1,167 @@
+{
+ "_about": "Representative held-out validation set for the stance audit (random value-words, not oversampled). References only; build_stance_pilot pulls text via para_idx.",
+ "seed": 42,
+ "n_per_cell": 2,
+ "instances": [
+  {
+   "uuid": "34b1e430-cd98-11ed-80bd-9189838c6dc5",
+   "value": "universalism",
+   "word": "united",
+   "pole": "LEFT",
+   "para_idx": 19,
+   "issue": "immigration"
+  },
+  {
+   "uuid": "47109db0-5937-11f0-8dec-ff74d9596419",
+   "value": "universalism",
+   "word": "democratic",
+   "pole": "LEFT",
+   "para_idx": 8,
+   "issue": "immigration"
+  },
+  {
+   "uuid": "752d8e00-4f5c-11ef-8194-ed6d352dd7a2",
+   "value": "universalism",
+   "word": "humanity",
+   "pole": "RIGHT",
+   "para_idx": 11,
+   "issue": "reproductive_rights"
+  },
+  {
+   "uuid": "9f693f00-07d4-11ee-9717-1b6d8a03729c",
+   "value": "universalism",
+   "word": "understanding",
+   "pole": "RIGHT",
+   "para_idx": 55,
+   "issue": "lgbtq"
+  },
+  {
+   "uuid": "f3df5cd0-32d5-11f0-93d8-49365ffc7e43",
+   "value": "benevolence",
+   "word": "help",
+   "pole": "LEFT",
+   "para_idx": 31,
+   "issue": "immigration"
+  },
+  {
+   "uuid": "646fa350-2fc7-11ef-8b6a-c58ee8cb7707",
+   "value": "benevolence",
+   "word": "mother",
+   "pole": "LEFT",
+   "para_idx": 26,
+   "issue": "reproductive_rights"
+  },
+  {
+   "uuid": "a70da2b0-e11b-11ef-9098-152230dd2c87",
+   "value": "benevolence",
+   "word": "support",
+   "pole": "RIGHT",
+   "para_idx": 9,
+   "issue": "lgbtq"
+  },
+  {
+   "uuid": "e6189ad0-9bdb-11ef-b9a9-b9cb17da0cd3",
+   "value": "benevolence",
+   "word": "participation",
+   "pole": "RIGHT",
+   "para_idx": 2,
+   "issue": "reproductive_rights"
+  },
+  {
+   "uuid": "6908c1d0-8c3d-11ef-9685-397ea0c0e5ed",
+   "value": "security",
+   "word": "safe",
+   "pole": "LEFT",
+   "para_idx": 27,
+   "issue": "reproductive_rights"
+  },
+  {
+   "uuid": "596591e0-b4be-11f0-aa59-69e05385ccf7",
+   "value": "security",
+   "word": "clean",
+   "pole": "LEFT",
+   "para_idx": 19,
+   "issue": "immigration"
+  },
+  {
+   "uuid": "01a6d030-125e-11ef-9472-13f827356b25",
+   "value": "security",
+   "word": "dangerous",
+   "pole": "RIGHT",
+   "para_idx": 3,
+   "issue": "reproductive_rights"
+  },
+  {
+   "uuid": "37460ea0-a127-11f0-b73d-65ada6149cd8",
+   "value": "security",
+   "word": "defending",
+   "pole": "RIGHT",
+   "para_idx": 17,
+   "issue": "immigration"
+  },
+  {
+   "uuid": "a4b7b400-1a16-11ef-b2b2-736ec2476784",
+   "value": "tradition",
+   "word": "religious",
+   "pole": "LEFT",
+   "para_idx": 8,
+   "issue": "lgbtq"
+  },
+  {
+   "uuid": "cca191e0-3f11-11f0-8181-57d44a01874e",
+   "value": "tradition",
+   "word": "churches",
+   "pole": "LEFT",
+   "para_idx": 10,
+   "issue": "immigration"
+  },
+  {
+   "uuid": "e8524600-c375-11ee-b800-ff4be5d6c962",
+   "value": "tradition",
+   "word": "catholic",
+   "pole": "RIGHT",
+   "para_idx": 4,
+   "issue": "reproductive_rights"
+  },
+  {
+   "uuid": "d9e5dcf0-57fc-11ef-83cb-29019e918de7",
+   "value": "tradition",
+   "word": "traditional",
+   "pole": "RIGHT",
+   "para_idx": 9,
+   "issue": "immigration"
+  },
+  {
+   "uuid": "1a2668c0-b873-11f0-b73d-65ada6149cd8",
+   "value": "conformity",
+   "word": "law",
+   "pole": "LEFT",
+   "para_idx": 13,
+   "issue": "immigration"
+  },
+  {
+   "uuid": "eadc6840-14ea-11ee-8a58-691744b89a2a",
+   "value": "conformity",
+   "word": "must",
+   "pole": "LEFT",
+   "para_idx": 3,
+   "issue": "lgbtq"
+  },
+  {
+   "uuid": "05db1bd0-d640-11ed-80bd-9189838c6dc5",
+   "value": "conformity",
+   "word": "measure",
+   "pole": "RIGHT",
+   "para_idx": 12,
+   "issue": "lgbtq"
+  },
+  {
+   "uuid": "718b7280-e9a3-11ef-8013-27bc357e77a1",
+   "value": "conformity",
+   "word": "law",
+   "pole": "RIGHT",
+   "para_idx": 1,
+   "issue": "immigration"
+  }
+ ]
+}
