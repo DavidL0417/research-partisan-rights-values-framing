@@ -215,6 +215,7 @@ def main():
     ap.add_argument("--instances", default=None, help="instances JSON to classify (default: the pilot set)")
     ap.add_argument("--fewshot", action="store_true", help="prepend clean pilot worked-examples to the prompt")
     ap.add_argument("--gold", default=str(GOLD), help="gold labels JSON to score against")
+    ap.add_argument("--workers", type=int, default=8, help="concurrent API calls")
     args = ap.parse_args()
 
     try:
@@ -230,13 +231,28 @@ def main():
                if args.instances else "pilot")
     print(f"[stance-llm] model={args.model}  set={setname}  {shot}  instances={len(insts)}")
 
-    results, resolved_model = [], args.model
-    for inst in insts:
-        obj, resolved_model = classify(client, args.model, inst, system)
+    from concurrent.futures import ThreadPoolExecutor
+    resolved_model = args.model
+
+    def work(inst):
+        try:
+            obj, rm = classify(client, args.model, inst, system)
+        except Exception as e:
+            obj, rm = {"stance": None, "voice": None, "confidence": None, "rationale": f"ERROR: {e}"}, args.model
         obj.update({"n": inst["n"], "uuid": inst["uuid"], "value": inst["value"], "word": inst["word"]})
-        results.append(obj)
-        print(f"  #{inst['n']:>2} {inst['value']}/{inst['word']}: {obj.get('stance')} / {obj.get('voice')}")
-        time.sleep(0.3)
+        return obj, rm
+
+    results, done = [], 0
+    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+        for obj, rm in ex.map(work, insts):
+            resolved_model = rm or resolved_model
+            results.append(obj); done += 1
+            if done % 50 == 0 or done == len(insts):
+                print(f"  ...{done}/{len(insts)}", flush=True)
+    results.sort(key=lambda r: r["n"])
+    n_err = sum(1 for r in results if r.get("stance") is None)
+    if n_err:
+        print(f"  [warn] {n_err} calls errored")
 
     out = config.REPO_ROOT / "data" / "pilot" / f"stance_{setname}_llm_{args.model}_{shot}.json"
     out.write_text(json.dumps({"model_requested": args.model, "model_resolved": resolved_model,
