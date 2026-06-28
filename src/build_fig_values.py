@@ -62,8 +62,9 @@ def fig_knowngroups():
              "security", "conformity", "tradition", "power", "achievement", "hedonism"]
     byv = {v["value"]: v for v in d["values"]}
     rows = [byv[v] for v in order if v in byv]
-    los = [r["lo"] for r in rows]; his = [r["hi"] for r in rows]
-    dmin = min(los + [0]); dmax = max(his + [0]); pad = (dmax - dmin) * 0.12
+    # plot RIGHT-minus-LEFT so right-leaning sits on the RIGHT of the screen (normal political axis)
+    plos = [-r["hi"] for r in rows]; phis = [-r["lo"] for r in rows]
+    dmin = min(plos + [0]); dmax = max(phis + [0]); pad = (dmax - dmin) * 0.12
     lo, hi = dmin - pad, dmax + pad
     Xl, Xr = 168, 690
     def X(x): return Xl + (x - lo) / (hi - lo) * (Xr - Xl)
@@ -81,8 +82,8 @@ def fig_knowngroups():
                  f'{"" if abs(t)<1e-9 else "stroke-dasharray:3 3"}"/>')
         s.append(f'<text x="{x:.1f}" y="{y0-22}" text-anchor="middle" font-size="10" fill="var(--tx3)">{t:+.4f}</text>')
         t += step
-    s.append(f'<text x="{X(lo)+4:.1f}" y="{y0+len(rows)*rh+18}" font-size="11" fill="var(--red)">← favors RIGHT</text>')
-    s.append(f'<text x="{X(hi)-4:.1f}" y="{y0+len(rows)*rh+18}" text-anchor="end" font-size="11" fill="var(--blue)">favors LEFT →</text>')
+    s.append(f'<text x="{X(lo)+4:.1f}" y="{y0+len(rows)*rh+18}" font-size="11" fill="var(--blue)">← favors LEFT</text>')
+    s.append(f'<text x="{X(hi)-4:.1f}" y="{y0+len(rows)*rh+18}" text-anchor="end" font-size="11" fill="var(--red)">favors RIGHT →</text>')
     for i, r in enumerate(rows):
         y = y0 + i * rh + rh / 2
         head = r["value"] in HEAD
@@ -91,10 +92,10 @@ def fig_knowngroups():
         op = "0.35" if crosses else "1"
         s.append(f'<text x="158" y="{y+4:.0f}" text-anchor="end" font-size="{12.5 if head else 11.5}" '
                  f'{"font-weight:600" if head else ""} fill="{"var(--tx)" if head else "var(--tx2)"}">{esc(r["value"])}</text>')
-        s.append(f'<line x1="{X(r["lo"]):.1f}" y1="{y:.1f}" x2="{X(r["hi"]):.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="2" opacity="{op}"/>')
-        for e in (r["lo"], r["hi"]):
+        s.append(f'<line x1="{X(-r["hi"]):.1f}" y1="{y:.1f}" x2="{X(-r["lo"]):.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="2" opacity="{op}"/>')
+        for e in (-r["hi"], -r["lo"]):
             s.append(f'<line x1="{X(e):.1f}" y1="{y-4:.1f}" x2="{X(e):.1f}" y2="{y+4:.1f}" stroke="{col}" stroke-width="2" opacity="{op}"/>')
-        s.append(f'<circle cx="{X(r["diff"]):.1f}" cy="{y:.1f}" r="4.5" fill="{col}" opacity="{op}"/>')
+        s.append(f'<circle cx="{X(-r["diff"]):.1f}" cy="{y:.1f}" r="4.5" fill="{col}" opacity="{op}"/>')
         if head:
             mark = "✓" if r["holds"] else "marginal"
             mc = "var(--green)" if r["holds"] else "var(--tx3)"
