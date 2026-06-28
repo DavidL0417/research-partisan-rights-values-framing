@@ -77,10 +77,12 @@ ideologically different U.S. news outlets frame the same policy controversies th
   **[6.18 - PVD Values Track Build Brief.md](<6.18 - PVD Values Track Build Brief.md>)** (all 5 locked
   decisions). Originally scored 188,391 Tier-1; **re-run on the full Tier-1+Tier-2 corpus → 222,805 articles**
   (~72s, deterministic, no LLM) → `data/processed/pvd_scores.csv` + `outputs/reports/pvd_scores.txt`.
-  **Known-groups decision gate still PASSES 4/4 at full scale** (left L/LC lead universalism & benevolence;
-  right R/RC lead security & tradition) — Tier-2 did not perturb the values arm. Whole downstream chain
-  (`pvd_word_skew.py` → `build_fig_*`) also re-run. Remaining nice-to-have: lemmatization sensitivity check.
-  The other measurement arms (rights, affected parties) are still unstarted (LLM tracks) — that's the next half.
+  **Known-groups: directional gate 4/4, but cluster-robust inference (`src/pvd_inference.py`) = 3/4** —
+  universalism/benevolence (left) + security (right) significant; **tradition directionally right but not
+  significant** (CI crosses 0); effects small (|d|≈0.05–0.15). Morphological robustness confirmed
+  (`pvd_lemma_check.py`: stemming +72% hits, all directions hold). **VALUES ARM COMPLETE + WRITTEN UP** in
+  `6.27 - Values Arm — Methodology & Findings.md` (paper rough draft) + figures `values_knowngroups.html` /
+  `values_stance.html`. The other arms (rights, affected parties) are the unstarted next half (LLM tracks).
 - **PVD word-level diagnostic (2026-06-18):** `src/pvd_word_skew.py` — per-WORD left/right lean (left={L,LC},
   right={R,RC}) for all 1,068 dictionary words: log2 rate-ratio + Monroe et al. "Fightin' Words" log-odds z.
   Single pass emits **4 scopes** (whole corpus + per-issue immigration / reproductive_rights / lgbtq) →
