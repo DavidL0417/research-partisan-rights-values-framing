@@ -16,6 +16,7 @@ Usage:  python src/pvd_inference.py
 from __future__ import annotations
 
 import csv
+import json
 import pathlib
 import sys
 from collections import defaultdict
@@ -130,8 +131,21 @@ def main():
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(P) + "\n")
+
+    # machine-readable for the figure builder (so it can't drift from the stats)
+    def wi(i, pole, v):
+        s, n = iss[(i, pole, v)]
+        return s / n if n else None
+    data = {"meta": {"nL": nL, "nR": nR, "outlets_L": n_outl_L, "outlets_R": n_outl_R, "B": B},
+            "values": [{"value": v, "pred": PRED[v], "meanL": ml, "meanR": mr, "diff": diff,
+                        "d": d, "lo": lo, "hi": hi, "holds": bool((PRED[v] == "L" and lo > 0) or (PRED[v] == "R" and hi < 0))}
+                       for (v, ml, mr, diff, d, lo, hi) in rows],
+            "within_issue": {v: {i: ((wi(i, "L", v) - wi(i, "R", v))
+                                     if (wi(i, "L", v) is not None and wi(i, "R", v) is not None) else None)
+                                 for i in ISSUES} for v in HEADLINE}}
+    (config.OUTPUTS_TABLES / "pvd_inference.json").write_text(json.dumps(data, indent=1))
     print("\n".join(P))
-    print(f"\n[pvd-inference] wrote {OUT.relative_to(config.REPO_ROOT)}")
+    print(f"\n[pvd-inference] wrote {OUT.relative_to(config.REPO_ROOT)} + outputs/tables/pvd_inference.json")
 
 
 if __name__ == "__main__":
