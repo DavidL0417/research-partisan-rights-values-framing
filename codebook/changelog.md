@@ -212,6 +212,47 @@ needed; neutral↔endorse/oppose threshold calibration; replace illustrative exa
 
 ---
 
+## rights_codebook.md — v0.2 · 2026-07-01 · DRAFT (pending Nisbet sign-off)
+
+**What changed:** Added a citable **constitutional-residual layer** — three new **family-level** labels
+(`privacy_autonomy`, `equal_protection`, optional `right_to_life`) anchored in 14th-Amendment doctrine — to
+end the improvised routing of reproductive- and LGBTQ-rights framing into `other`. Rewrote §1–§5: revised
+§5c/§5d from "flag for Nisbet" to concrete routing; added boundary rules (don't double-file 1st-Amendment
+claims already in empowerment; the liberty↔equality split; general anti-discrimination now → equal_protection,
+not worker/empowerment; Dobbs contested-frame rule); expanded labels-at-a-glance to 7 families + other/unknown;
+updated §7 open questions. **CIRIGHTS four families unchanged.**
+
+**Why (triage cause: codebook design — taxonomy gap):** CIRIGHTS is an international *state-repression* index
+with no native home for bodily autonomy/privacy, LGBTQ equality/recognition, or general (non-workplace)
+anti-discrimination — 2 of the project's 3 issues, which v0.1 dumped into a large `other` bucket. A 2026-07-01
+deep-research pass (18 sources, 23/25 claims adversarially confirmed) found no single instrument dominates on
+all criteria and recommended a **hybrid**: keep the CIRIGHTS backbone, add a constitutional residual for the
+orphaned issues, and borrow the Policy Frames Codebook / Media Frames Corpus (Boydstun, Card et al.) as
+precedent for evidence-anchored, multi-label news-text framing. Kept at **family level** (cases/clauses are
+scope cues, never labels) to preserve hand-validation tractability — a sub-right version would recreate the
+30+-cell validation problem the original 28→4 CIRIGHTS collapse avoided.
+
+**Evidence:** CIRIGHTS Scoring Manual v2.8 — case-insensitive grep of the 81-page PDF returns ZERO hits for
+'abortion / reproductive / privacy / bodily / equal protection / same-sex'; sexual orientation appears only as
+the workplace variable `discri_sexuality`. Constitutional anchors: Griswold/Eisenstadt/Lawrence/Obergefell
+(the substantive-due-process privacy + equal-protection line); Dobbs (2022) removed abortion's due-process home
+→ code as a *contested/adjudicated* frame, not settled law. Implicit-rights-logic rule backed by Brandle (2018,
+*Human Rights Review*): news covers rights topics MORE when NOT framed as explicit "human rights."
+
+**Validation cost:** +60–80 gold paragraphs for 2 new families, +90–120 for 3 (~30–40 gold/family).
+
+**Preliminary decisions (2026-07-02, pending Nisbet):** recorded in §7 to unblock a pilot — proceed with the
+hybrid (reversible by design); `right_to_life` = coded family (instrument symmetry); pilot the cross-coding
+seams before locking (fallback: merge privacy_autonomy+equal_protection); piggyback a 3-way stance field and
+let pilot κ decide if it ships; `other` sub-types free-text-now-enum-later. Two calls remain genuinely for
+Nisbet: allow the hybrid, and bless `right_to_life` as a family. Next steps in
+`7.2 - Rights Arm — Decisions & Next Steps.md`.
+
+**Status:** DRAFT — not locked. Do NOT run full-corpus classification until Nisbet signs off (§7 Q1–Q2) and a
+pilot clears the cross-coding ambiguity risk (§7 Q3). v0.1 remains the last approved version (git history).
+
+---
+
 ## rights_codebook.md — v0.1 · 2026-06-14
 
 **First draft.** Stands up all four CIRIGHTS families as a *framing/invocation* coding instrument

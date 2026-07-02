@@ -108,4 +108,16 @@ ideologically different U.S. news outlets frame the same policy controversies th
   the repro corpus is *restrictions* = critiquing "abortion restrictions"). **Frame all claims as salience for
   now**; build an **LLM stance audit** in the LLM phase. See **[6.18 - Findings & Next Steps.md](<6.18 - Findings & Next Steps.md>)**
   (living findings + next-steps doc) and memory `llm-stance-audit-planned`.
+- **RIGHTS ARM — taxonomy pivot + codebook v0.2 DRAFT (2026-07-02):** CIRIGHTS (an international *state-repression*
+  index) natively covers immigration but **orphans reproductive + LGBTQ** — no home for bodily autonomy/privacy,
+  LGBTQ equality/recognition, or general anti-discrimination. A deep-research pass (18 sources, 23/25 claims
+  adversarially confirmed) → **hybrid**: keep the CIRIGHTS 4 families, add a citable **constitutional residual**
+  (`privacy_autonomy`, `equal_protection`, optional `right_to_life`; 14th-Amendment anchored) for the orphaned
+  issues; borrow the **Policy Frames Codebook** as text-framing method precedent. Codebook bumped to **v0.2 DRAFT
+  (pending Nisbet)** — `codebook/rights_codebook.md` (§7 has the preliminary decisions; v0.1 preserved in git).
+  **Preliminary decisions + the ordered build plan live in the handoff doc
+  [7.2 - Rights Arm — Decisions & Next Steps.md](<7.2 - Rights Arm — Decisions & Next Steps.md>).** Next:
+  Nisbet's 2 gating sign-offs (allow the hybrid? / `right_to_life` as a family?) + build the rights pilot
+  (paragraph-segment the fulltext → stratified sampler → blind coding → gpt-5-nano classifier → κ), reusing the
+  validated stance harness. Frame all claims as **salience of the rights frame**. (memory: `brandle-implicit-rights-citation`)
 - **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).
