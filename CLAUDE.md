@@ -116,10 +116,17 @@ ideologically different U.S. news outlets frame the same policy controversies th
   issues; borrow the **Policy Frames Codebook** as text-framing method precedent. Codebook bumped to **v0.2 DRAFT
   (pending Nisbet)** — `codebook/rights_codebook.md` (§7 has the preliminary decisions; v0.1 preserved in git).
   **Preliminary decisions + the ordered build plan live in the handoff doc
-  [7.2 - Rights Arm — Decisions & Next Steps.md](<7.2 - Rights Arm — Decisions & Next Steps.md>).** Next:
-  Nisbet's 2 gating sign-offs (allow the hybrid? / `right_to_life` as a family?) + build the rights pilot
-  (paragraph-segment the fulltext → stratified sampler → blind coding → gpt-5-nano classifier → κ), reusing the
-  validated stance harness. Frame all claims as **salience of the rights frame**. (memory: `brandle-implicit-rights-citation`)
+  [7.2 - Rights Arm — Decisions & Next Steps.md](<7.2 - Rights Arm — Decisions & Next Steps.md>).** Frame all
+  claims as **salience of the rights frame**. (memory: `brandle-implicit-rights-citation`)
+- **RIGHTS PILOT HARNESS BUILT (2026-07-03) — build steps 1–3 done:** ① `src/segment_paragraphs.py` →
+  `data/processed/paragraphs.parquet` (**5,481,263 paragraphs / 222,805 articles**; splitter decision: one
+  line = one Trafilatura block = one paragraph, byte-compatible with stance `para_idx`); ②
+  `src/sample_rights_pilot.py` → `data/pilot/rights_pilot_instances.json` (**78 paragraphs**, issue × pole,
+  repro+LGBTQ oversampled, 4 seeded hard-case themes × both poles); ③ `src/build_rights_pilot.py` →
+  `results/rights_pilot_coder.html` (blind multi-label coder: 7 families + other/unknown, per-label
+  evidence + confidence + 3-way stance; gitignored; smoke-tested headless). **Next: David hand-codes the 78
+  (step 4)** → then `src/rights_llm.py` (gpt-5-nano) + κ validation (steps 5–6). Nisbet's 2 sign-offs still
+  pending but non-blocking (hybrid is reversible by design).
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

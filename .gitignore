@@ -43,6 +43,8 @@ outputs/diag/
 # like data/processed/). Reproducible from data/pilot/stance_pilot_instances.json
 # via src/build_stance_pilot.py. The coder's exported labels are committed separately.
 results/stance_*_coder.html
+results/rights_*_coder.html
 
 # Coder's exported labels land here by default; the curated copy lives in data/pilot/
 /stance_pilot_labels*.json
+/rights_pilot_labels*.json

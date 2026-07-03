@@ -37,8 +37,10 @@ python -c "import config"        # sanity check; also creates runtime data dirs
 
 ## Programs (`src/`)
 
-The pipeline in run order. Steps 1–5 (corpus + scrape) are built; the measurement half (PVD,
-rights, affected parties, aggregation) is not started yet.
+The pipeline in run order. Steps 1–5 (corpus + scrape) are built. Of the measurement half, the
+**values arm is complete** (PVD scoring + inference + stance audit + figures — see
+`6.27 - Values Arm — Methodology & Findings.md` for that program chain) and the **rights arm pilot
+harness is built** (below); affected parties is not started.
 
 **Corpus construction & filtering (pipeline steps 1–4)**
 - `mbfc_label.py` — URL → registrable domain → MBFC ideology bin (L/LC/LB/RC/R) + credibility flags.
@@ -65,8 +67,15 @@ rights, affected parties, aggregation) is not started yet.
   all-local full run ~half a day): one shared-auth Chrome context, per-domain semaphore cap,
   domain-interleaved work, resource-blocking. Same ledger/report as the driver. NYT excluded by default.
 
-**Analysis (upcoming)** — `src/analysis/` will hold PVD value scoring, the rights/affected-party LLM
-classifiers, validation, and aggregation. (`src/tdm_studio/` is a leftover diagnostic from the
-**dropped** ProQuest TDM approach.)
+**Rights arm — pilot harness (codebook v0.2, adapts the validated stance harness)**
+- `segment_paragraphs.py` — corpus-wide **paragraph table** (the rights/affected-party unit):
+  fulltext → `data/processed/paragraphs.parquet` (5.48M paragraphs, one line = one Trafilatura
+  block; `n_words`/`boilerplate` as columns so each consumer picks its own gate).
+- `sample_rights_pilot.py` — stratified pilot sampler (issue × pole, oversampling reproductive +
+  LGBTQ, seeded known-hard cases) → `data/pilot/rights_pilot_instances.json` (references only).
+- `build_rights_pilot.py` — blind **multi-label** coding tool (7 families + other/unknown, evidence
+  span + confidence + 3-way stance per label) → `results/rights_pilot_coder.html` (gitignored).
+
+(`src/tdm_studio/` is a leftover diagnostic from the **dropped** ProQuest TDM approach.)
 
 Everything is under git; the methodology and execution plans are kept current as the project evolves.

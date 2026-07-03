@@ -1,0 +1,560 @@
+{
+ "_about": "Rights pilot coding set (codebook v0.2). References only \u2014 build_rights_pilot.py pulls text via uuid+para_idx. `kind` (random vs seed:<theme>) is for post-hoc analysis; never shown to the coder. One paragraph max per article.",
+ "seed": 42,
+ "params": {
+  "n_immigration": 7,
+  "n_repro": 12,
+  "n_lgbtq": 12,
+  "n_per_theme": 2,
+  "min_words": 25,
+  "max_words": 90
+ },
+ "instances": [
+  {
+   "uuid": "98eb50e0-ec63-11ee-a986-6f1e434fd04c",
+   "para_idx": 14,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "e1f6c000-8d53-11ed-b901-0ba5964f66af",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "e963acb0-46a0-11ef-bc4b-33f1b14712f9",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "5b512240-ccee-11ed-b130-b9f9df8ee5af",
+   "para_idx": 12,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "893cf670-d97c-11ee-91fc-c9aabe79f0e9",
+   "para_idx": 8,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "9a4e33a0-b7b3-11ef-b7e7-31e2080cc532",
+   "para_idx": 62,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "cb5ede20-d29b-11ee-84a8-25e453d55c94",
+   "para_idx": 23,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "48eca701-9b93-11ed-b185-eda6edb9d1a7",
+   "para_idx": 97,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "5c573fa0-5b39-11ef-a4fd-bf7742d3b091",
+   "para_idx": 4,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "a37f2180-d5ff-11f0-a959-eff0283b5cb2",
+   "para_idx": 23,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "31b7acf0-10b5-11ee-8d68-2b99579aa3c4",
+   "para_idx": 61,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:fetal_personhood"
+  },
+  {
+   "uuid": "1b934220-a6f4-11ed-b185-eda6edb9d1a7",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:same_sex_marriage"
+  },
+  {
+   "uuid": "1de692b0-25c1-11ee-a038-354f8fbfe344",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "1a707020-f36b-11ed-b20d-adab4250fa94",
+   "para_idx": 14,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "eaf9a930-7881-11f0-909f-bbe263a6af58",
+   "para_idx": 4,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "12a4f170-8e0e-11ee-b5e5-bd757911e16c",
+   "para_idx": 41,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "51cdce50-da91-11ef-b391-0d346e1dd3b3",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "5cf38010-b944-11ed-8538-b9cb17da0cd3",
+   "para_idx": 10,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "ee5ab440-ed5c-11ee-954f-bdcbca756ace",
+   "para_idx": 16,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "88ebfe80-e207-11ee-84a8-25e453d55c94",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "124a09d0-229c-11f0-8298-adcef81f873f",
+   "para_idx": 50,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "ab89e830-b73b-11ef-9ff5-155fbc1108d9",
+   "para_idx": 6,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "811efd40-dfd3-11ef-9286-7f097e05aa46",
+   "para_idx": 5,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "decec080-8fce-11ed-a0e7-09b68039e910",
+   "para_idx": 12,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "4a93e600-35c9-11ef-a335-eba8bd6da57e",
+   "para_idx": 5,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "c91f8020-f5b3-11ee-bb10-77210f3db172",
+   "para_idx": 6,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "8458c4f0-5c29-11f0-bd7a-cbb7a27baf3f",
+   "para_idx": 29,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "7df56df0-808b-11ee-907a-2905b4199ca4",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "16c594d0-7194-11ee-8512-e527e8b9d2b0",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "d5a1a930-7786-11f0-ba4a-5333287f176a",
+   "para_idx": 55,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "eafaa080-ad61-11ed-9182-cb780f6fd79e",
+   "para_idx": 1,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:parents_rights"
+  },
+  {
+   "uuid": "b4a28b30-9e5a-11ed-b375-0ffdba032b09",
+   "para_idx": 1,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:fetal_personhood"
+  },
+  {
+   "uuid": "54612670-9ca3-11ef-a62c-65aeeac878df",
+   "para_idx": 12,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:parents_rights"
+  },
+  {
+   "uuid": "210210a0-8552-11ee-8b13-25674a5a9e48",
+   "para_idx": 14,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "5d308930-126a-11ef-a5fe-db5fd41cb49d",
+   "para_idx": 2,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "1861a060-7605-11ef-9976-ffcc82c8a63c",
+   "para_idx": 10,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "f839cfd0-a8c7-11ed-b573-61a3a1853103",
+   "para_idx": 0,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:same_sex_marriage"
+  },
+  {
+   "uuid": "16036980-d173-11ed-adb0-6b72b825a14c",
+   "para_idx": 25,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "6defcd60-ee50-11ed-b1d9-7d178fe6ebfc",
+   "para_idx": 42,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "821a7170-4380-11ee-9ad3-f3ac62608497",
+   "para_idx": 0,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "20a0a440-3295-11f0-8d36-4d74540cea04",
+   "para_idx": 25,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "a0766ad0-597b-11f0-a10c-b9371b6ea0a0",
+   "para_idx": 21,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "527da160-81c9-11f0-98f3-07ba5cc67b24",
+   "para_idx": 11,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "79c5c160-77f9-11ef-87d3-a3368ca2fbbf",
+   "para_idx": 3,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "edd7a030-50dd-11ee-adf1-e527e8b9d2b0",
+   "para_idx": 25,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "8850ad20-2a7a-11ef-a683-8374b4a49520",
+   "para_idx": 18,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:fetal_personhood"
+  },
+  {
+   "uuid": "b1ecb630-2f68-11f0-b679-adb315f9bc11",
+   "para_idx": 2,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "f4cf20e0-b481-11ee-beb9-c9aabe79f0e9",
+   "para_idx": 10,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:parents_rights"
+  },
+  {
+   "uuid": "5b8af2a0-df94-11ed-9748-c936dcf7559f",
+   "para_idx": 56,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "78178000-986c-11ee-b666-b9cb17da0cd3",
+   "para_idx": 30,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "6d82c320-69b4-11ee-b8a3-072d619951c4",
+   "para_idx": 33,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "760764d0-310c-11f0-8d36-4d74540cea04",
+   "para_idx": 6,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:abortion_access_poor"
+  },
+  {
+   "uuid": "95bda9c0-d523-11ed-8957-8b7806a07b06",
+   "para_idx": 4,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:abortion_access_poor"
+  },
+  {
+   "uuid": "814a0e50-9777-11ed-bbdd-d9bd5e566d50",
+   "para_idx": 11,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "2b838f50-5662-11ee-bbd3-37bf1111cd76",
+   "para_idx": 3,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:abortion_access_poor"
+  },
+  {
+   "uuid": "0023df50-d099-11f0-9519-d7fc34a8312b",
+   "para_idx": 89,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "69d0b920-776a-11ef-9c19-abab734a8aa3",
+   "para_idx": 0,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:same_sex_marriage"
+  },
+  {
+   "uuid": "5ccae150-c277-11ed-adb0-6b72b825a14c",
+   "para_idx": 28,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:parents_rights"
+  },
+  {
+   "uuid": "86b8f2f0-fedd-11ef-b38e-d1cd6394e93f",
+   "para_idx": 19,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "bddea1e0-5869-11f0-afac-c9a9c5f7200a",
+   "para_idx": 14,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "6a306480-9a21-11f0-b838-cb3630cccd04",
+   "para_idx": 9,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:abortion_access_poor"
+  },
+  {
+   "uuid": "0e424870-3242-11ef-976d-119e6a7381b0",
+   "para_idx": 7,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "aa5eb630-d3f7-11ed-b59c-af3f2497db9d",
+   "para_idx": 1,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "6345c800-ad5f-11ee-9b33-c91091bfb60f",
+   "para_idx": 39,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:same_sex_marriage"
+  },
+  {
+   "uuid": "9839a970-9ae8-11ee-a33d-67031099f284",
+   "para_idx": 7,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "2495ccf0-d239-11ee-91fc-c9aabe79f0e9",
+   "para_idx": 33,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "d03f2670-a988-11ee-99c1-93aea7d68876",
+   "para_idx": 22,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "ad4b8620-5c12-11f0-9b90-afc3f3d57bc3",
+   "para_idx": 32,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "28b764d0-9624-11ed-b573-61a3a1853103",
+   "para_idx": 4,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "2dc2f830-03de-11ef-8fa2-4755aaacf0ef",
+   "para_idx": 1,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "78719f60-437d-11ef-ae76-53e21afddafb",
+   "para_idx": 3,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:fetal_personhood"
+  },
+  {
+   "uuid": "d8bbe280-6fcf-11ef-a20a-25674a5a9e48",
+   "para_idx": 13,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "aed277f0-f12b-11ed-95e5-0ded592c87f7",
+   "para_idx": 22,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "bbfddd50-3622-11f0-a9e8-ed65ea93b2d0",
+   "para_idx": 222,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "4096b770-da76-11ef-bc1e-57cf2f82bee5",
+   "para_idx": 18,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  },
+  {
+   "uuid": "c2cbe970-0864-11ef-8300-bf9febccdc1e",
+   "para_idx": 19,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "7415e300-3990-11ef-b631-d961be694366",
+   "para_idx": 3,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random"
+  },
+  {
+   "uuid": "10f480e0-da9b-11ef-9082-1dd828aefc5a",
+   "para_idx": 18,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random"
+  }
+ ]
+}
