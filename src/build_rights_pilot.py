@@ -37,6 +37,142 @@ from build_stance_pilot import FULLTEXT  # noqa: E402
 INSTANCES = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_instances.json"
 OUT = config.REPO_ROOT / "results" / "rights_pilot_coder.html"
 
+# Per-family guidance shown by the (i) icon next to each chip — condensed from
+# codebook/rights_codebook.md §4 (definition, cues, boundary routing, worked
+# examples). Keep in sync with the codebook when it revs.
+FINFO = {
+    "physical_integrity":
+        "<b>physical_integrity</b> — bodily security of the person: protection from killing, "
+        "disappearance, torture/cruel treatment, imprisonment <i>because of who someone is or what "
+        "they believe</i>, mass atrocity."
+        "<br><b>Cues:</b> killed in custody · lethal force · disappeared, never seen again · torture · "
+        "political imprisonment · genocide / ethnic cleansing."
+        "<span class='rt'><b>NOT here →</b> detention framed as lacking a hearing/due process → "
+        "<b>justice</b> · conditions of the incarcerated → <b>justice</b> (unless it rises to "
+        "torture/violence — then may be both) · restriction on movement → <b>empowerment</b> · fetal "
+        "“right to life” → <b>right_to_life</b> (this family is violence against <i>born</i> persons)."
+        "</span><span class='ex'><b>Examples:</b> “Officers tortured detainees to extract confessions.” "
+        "· implicit: “Dozens were taken from their homes during the raid and have not been seen since.” "
+        "(disappearance) · multi: “He was jailed for organizing the protest and beaten in his cell.” → "
+        "also <b>empowerment</b> (assembly).</span>"
+        "<span class='rt'><b>Seam:</b> <i>why</i> detained (their politics/identity) = "
+        "physical_integrity; <i>how</i> the process failed (no hearing/lawyer) = justice — often "
+        "both.</span>",
+    "empowerment":
+        "<b>empowerment</b> — civil &amp; political liberties enabling participation in public life: "
+        "expression, belief, movement, assembly, electoral voice; women's / indigenous peoples' "
+        "participation rights."
+        "<br><b>Cues:</b> speech &amp; press · religion (free exercise, establishment) · domestic "
+        "movement · foreign movement &amp; travel (<b>central to immigration</b>) · assembly / protest / "
+        "organizing · voting, voter access/suppression · women's political-social-economic rights · "
+        "tribal sovereignty, land."
+        "<span class='rt'><b>NOT here →</b> collective action <i>as workers</i> (union, strike) → "
+        "<b>worker</b> · equal-treatment / anti-discrimination framing of a group's status → "
+        "<b>equal_protection</b> · privacy / bodily-autonomy / intimate-liberty → "
+        "<b>privacy_autonomy</b> · the court-process side → <b>justice</b>.</span>"
+        "<span class='ex'><b>Examples:</b> “The ordinance bans peaceful demonstrations downtown.” "
+        "(assembly) · implicit: “The order would stop families from crossing the border to seek "
+        "safety.” (foreign movement) · “Reporters covering the raid were arrested and held without "
+        "charge.” → press + <b>justice</b>.</span>"
+        "<span class='rt'><b>Seam:</b> a “don't say gay” speech restriction or a religious-exemption "
+        "clash stays HERE (the 1st-Am. liberty) even in an LGBTQ story — only the <i>equality</i> or "
+        "<i>privacy</i> dimension routes to the constitutional families.</span>",
+    "worker":
+        "<b>worker</b> — rights <i>in the context of work</i>: organizing, fair conditions, fair pay, "
+        "freedom from exploitation at work."
+        "<br><b>Cues:</b> form unions / bargain collectively · forced or compulsory labor · child labor "
+        "· minimum wage · occupational safety &amp; health · working hours · human trafficking · "
+        "discrimination in hiring/treatment <b>at work only</b>."
+        "<span class='rt'><b>NOT here →</b> general (non-workplace) discrimination → "
+        "<b>equal_protection</b> · speech/assembly not tied to labor → <b>empowerment</b> · "
+        "trafficking/forced labor framed primarily as bodily violence/captivity → may also be "
+        "<b>physical_integrity</b>.</span>"
+        "<span class='ex'><b>Examples:</b> “The plant fired workers for trying to form a union.” · "
+        "implicit: “Laborers worked 16-hour shifts with no way to refuse and no overtime pay.” (hours + "
+        "forced labor + wage).</span>",
+    "justice":
+        "<b>justice</b> — fair process and the rule of law: fair trials, independent courts, freedom "
+        "for rights advocates, humane/lawful treatment of the detained."
+        "<br><b>Cues:</b> fair trial — due process, a hearing, counsel, notice (<b>central to "
+        "immigration detention</b>) · judicial independence (court-packing, removing judges) · "
+        "human-rights-NGO freedom · prisoners' rights (lawful, humane conditions)."
+        "<span class='rt'><b>NOT here →</b> detained <i>because of</i> belief/identity → "
+        "<b>physical_integrity</b> · torture/violence against detainees → <b>physical_integrity</b> "
+        "(may be both) · the substantive liberty at stake (speech, movement, privacy) → "
+        "<b>empowerment</b> / <b>privacy_autonomy</b>.</span>"
+        "<span class='ex'><b>Examples:</b> “Judges who ruled against the policy were removed from the "
+        "bench.” · implicit (canonical): “Asylum seekers were turned back without any chance to make "
+        "their case.” (fair trial).</span>"
+        "<span class='rt'><b>Seam:</b> “held without a hearing” = justice; “barred from entering” = "
+        "empowerment; both together if both framed.</span>",
+    "privacy_autonomy":
+        "<b>privacy_autonomy</b> — the protected private sphere: control over one's own body, medical "
+        "decisions, intimate/family life, personal information. <i>(14th-Am. substantive due process: "
+        "Griswold → Lawrence; the liberty CIRIGHTS has no home for.)</i>"
+        "<br><b>Cues:</b> bodily autonomy, “my body, my choice” · reproductive &amp; medical "
+        "decision-making · contraception · intimate/sexual conduct · marriage &amp; family life framed "
+        "as <b>personal freedom</b> · parental control of child-rearing &amp; education (“parents' "
+        "rights”) · medical / informational / data privacy · state out of private decisions."
+        "<span class='rt'><b>NOT here →</b> speech / religion / assembly → <b>empowerment</b> (don't "
+        "re-file 1st-Am. claims) · the equal-treatment framing of the same issue → "
+        "<b>equal_protection</b> (the equality claim is a separate label — often BOTH) · fetal “right "
+        "to life” → <b>right_to_life</b> · search-and-seizure that's really about fair process → "
+        "<b>justice</b>.</span>"
+        "<span class='ex'><b>Examples:</b> “Women have a right to make their own decisions about their "
+        "own bodies.” · implicit: “The government shouldn't be in the exam room between a woman and her "
+        "doctor.” · multi: “Same-sex couples deserve the same freedom to marry the person they love.” → "
+        "also <b>equal_protection</b>.</span>"
+        "<span class='rt'><b>⚠️ Dobbs rule:</b> code the abortion-autonomy claim as <i>invoked in the "
+        "text</i> — it's a contested frame, not settled law; we measure that the claim is made.</span>",
+    "equal_protection":
+        "<b>equal_protection</b> — equal treatment, equal legal recognition, protection from "
+        "discrimination <b>outside the workplace</b>. <i>(14th-Am. Equal Protection: Loving, Obergefell "
+        "equality prong, Bostock.)</i>"
+        "<br><b>Cues:</b> LGBTQ equality &amp; legal recognition (marriage recognition, equal benefits) "
+        "· discrimination by sexual orientation, gender identity, race, sex, religion, national origin "
+        "· “equal rights” / “treated the same” · second-class-citizen framing · suspect-class "
+        "argumentation."
+        "<span class='rt'><b>NOT here →</b> workplace-specific discrimination → <b>worker</b> · women's "
+        "political/social/economic <i>participation</i> → <b>empowerment</b> · voting equality / "
+        "electoral access → <b>empowerment</b> · the <i>liberty</i> side of the claim (bodily autonomy, "
+        "marriage-as-freedom) → <b>privacy_autonomy</b> (often both).</span>"
+        "<span class='ex'><b>Examples:</b> “Denying them the right to marry treats gay couples as "
+        "second-class citizens.” · implicit: “Trans students are being singled out and shut out of "
+        "programs everyone else can join.” · same-sex marriage is the canonical dual-frame → "
+        "equal_protection + privacy_autonomy.</span>",
+    "right_to_life":
+        "<b>right_to_life</b> — the asserted fetal/unborn personhood or “right to life” claim: the "
+        "pro-life counter-frame to privacy_autonomy. <i>(Asserted &amp; contested, not settled law — "
+        "code the framing, not its validity.)</i>"
+        "<br><b>Cues:</b> “right to life” · fetal / unborn personhood · “protect the unborn” · "
+        "14th-Am. personhood arguments applied to the fetus."
+        "<span class='rt'><b>NOT here →</b> bodily-autonomy / choice framing → <b>privacy_autonomy</b> "
+        "(the opposing frame) · general “sanctity of life” / religious-morality language asserting no "
+        "right or personhood → not a rights label (or <b>other</b>) · state killing of <i>born</i> "
+        "persons (death penalty, custody deaths) → <b>physical_integrity</b>.</span>"
+        "<span class='ex'><b>Examples:</b> “Every unborn child has a right to life.” · implicit: “At "
+        "six weeks there's a heartbeat — that's a person the law should protect.”</span>",
+    "other":
+        "<b>other</b> — you're confident the paragraph <b>does</b> make a rights claim, but it fits "
+        "none of the seven families. Name what kind of right it is in the evidence field (free-text "
+        "now; these become enum candidates later — e.g. property, gun rights/2nd Am., healthcare-as-a-"
+        "right, states' rights)."
+        "<span class='rt'>Not a dumping ground for hard calls — if the problem is that you <i>can't "
+        "tell</i>, use <b>unknown</b>; if there's no rights claim at all, use "
+        "<b>rights-negative</b>.</span>",
+    "unknown":
+        "<b>unknown</b> — something rights-adjacent may be present, but you can't confidently say it's "
+        "a rights claim or which family it belongs to. Flags the paragraph for review."
+        "<span class='rt'>Distinct from <b>rights-negative</b> (confident there's no rights claim). "
+        "Prefer a low-confidence family label over unknown when you <i>can</i> name the family.</span>",
+    "rights_negative":
+        "<b>rights-negative</b> — the paragraph makes <b>no</b> rights claim: pure horse-race, "
+        "logistics, scene-setting, procedural news, or a quote with no rights framing."
+        "<span class='rt'>Ask first: does it assert, demand, defend, deny, or contest a right — "
+        "explicitly or by implicit logic? Remember implicit counts (“detained without a hearing” ⇒ "
+        "fair trial), so don't mark negative just because no rights <i>word</i> appears.</span>",
+}
+
 
 def build(instances_path=None, out_path=None, key="rights_pilot_v0_2"):
     instances_path = pathlib.Path(instances_path) if instances_path else INSTANCES
@@ -68,6 +204,7 @@ def build(instances_path=None, out_path=None, key="rights_pilot_v0_2"):
                      "full": full_html})
 
     html_out = (TEMPLATE.replace("__DATA__", json.dumps(data, separators=(",", ":")))
+                        .replace("__FINFO__", json.dumps(FINFO, separators=(",", ":")))
                         .replace("__KEY__", key))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html_out, encoding="utf-8")
@@ -122,6 +259,14 @@ details{margin:0 0 12px}summary{cursor:pointer;color:var(--accent);font-size:13p
 .opt.con.sel{background:rgba(138,90,47,.16);border-color:var(--con)}
 .opt.res.sel{background:rgba(47,111,79,.14);border-color:var(--accent)}
 .opt.negb.sel{background:rgba(160,69,69,.14);border-color:var(--neg);color:var(--neg);font-weight:600}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;
+ border:0.5px solid var(--bdh);font-size:10.5px;font-style:italic;font-family:Georgia,"Times New Roman",serif;
+ color:var(--tx2);cursor:help;margin-left:6px;vertical-align:1px;line-height:1}
+.ib:hover,.ib.open{border-color:var(--cir);color:var(--cir);background:rgba(51,96,143,.12)}
+.finfo{font-size:12.5px;color:var(--tx2);border:0.5px solid var(--bd);border-left:3px solid var(--cir);
+ border-radius:8px;padding:8px 11px;margin:6px 0 8px;line-height:1.55;background:var(--bg)}
+.finfo b{color:var(--tx)}
+.finfo .rt,.finfo .ex{display:block;margin-top:5px}
 .sub-lbl{border:0.5px solid var(--bd);border-left:3px solid var(--accent);border-radius:8px;padding:8px 10px;margin:8px 0}
 .sub-lbl .name{font-size:12.5px;font-weight:600;margin-bottom:5px}
 .sub-lbl input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border:0.5px solid var(--bd);
@@ -152,6 +297,7 @@ var D=__DATA__;
 var FAMS=[["physical_integrity","cir"],["empowerment","cir"],["worker","cir"],["justice","cir"],
  ["privacy_autonomy","con"],["equal_protection","con"],["right_to_life","con"],
  ["other","res"],["unknown","res"]];
+var FINFO=__FINFO__;
 var CONF=[["high","high"],["medium","med"],["low","low"]];
 var STANCE=[["assert-defend","assert-defend"],["contest-deny","contest-deny"],["neutral-mention","neutral-mention"]];
 var KEY="__KEY__";
@@ -166,13 +312,15 @@ D.forEach(function(d){
  var a=ans[d.n]=ans[d.n]||{};a.families=a.families||{};
  var c=document.createElement("div");c.className="card";c.id="card"+d.n;
  var famBtns=FAMS.map(function(f){
-   return '<span class="opt '+f[1]+(a.families[f[0]]?" sel":"")+'" data-fam="'+f[0]+'">'+f[0]+'</span>';}).join("");
+   return '<span class="opt '+f[1]+(a.families[f[0]]?" sel":"")+'" data-fam="'+f[0]+'">'+f[0]+
+     '<span class="ib" data-info="'+f[0]+'">i</span></span>';}).join("");
  c.innerHTML='<div class="meta"><span class="tag t-iss">'+d.issue+'</span><span class="idx">#'+d.n+' / '+D.length+'</span></div>'+
    '<div class="para">'+d.para+'</div>'+
    '<details><summary>Show full article (context)</summary><div class="full">'+d.full+'</div></details>'+
    '<div class="guard"><b>Pure horse-race / logistics / scene-setting → rights-negative.</b> &middot; A claim that merely <b>touches</b> another domain doesn\'t earn its label — each label needs its own claim + evidence. &middot; Genuinely ambiguous → keep the label, mark <b>low</b> confidence (or use <b>unknown</b>).</div>'+
-   '<span class="lbl">families invoked (any that apply)</span>'+
-   '<div class="fams">'+famBtns+'<span class="opt negb'+(a.rights_negative?" sel":"")+'" data-neg="1">✕ rights-negative (no rights framing)</span></div>'+
+   '<span class="lbl">families invoked (any that apply) — ⓘ = definition, cues, routing, examples</span>'+
+   '<div class="fams">'+famBtns+'<span class="opt negb'+(a.rights_negative?" sel":"")+'" data-neg="1">✕ rights-negative (no rights framing)<span class="ib" data-info="rights_negative">i</span></span></div>'+
+   '<div class="finfo" id="fi'+d.n+'" hidden></div>'+
    '<div id="subs'+d.n+'"></div>'+
    '<div class="note-wrap"><textarea id="nt'+d.n+'" placeholder="one-line reasoning (esp. if hard / ambiguous / other)">'+(a.note||"")+'</textarea></div>';
  box.appendChild(c);
@@ -192,7 +340,16 @@ D.forEach(function(d){
    return div;
  }
  FAMS.forEach(function(f){if(a.families[f[0]])subs.appendChild(subBlock(f[0]));});
- c.querySelectorAll("[data-fam]").forEach(function(b){b.onclick=function(){
+ var fi=c.querySelector("#fi"+d.n),curInfo=null;
+ function toggleInfo(fam,ib){
+   c.querySelectorAll(".ib").forEach(function(x){x.classList.remove("open");});
+   if(curInfo===fam){fi.hidden=true;curInfo=null;return;}
+   fi.innerHTML=FINFO[fam]||"";fi.hidden=false;curInfo=fam;if(ib)ib.classList.add("open");}
+ function infoClick(ev){var t=ev.target;
+   if(t.classList&&t.classList.contains("ib")){toggleInfo(t.getAttribute("data-info"),t);return true;}
+   return false;}
+ c.querySelectorAll("[data-fam]").forEach(function(b){b.onclick=function(ev){
+   if(infoClick(ev))return;
    var fam=b.getAttribute("data-fam");
    if(a.families[fam]){delete a.families[fam];b.classList.remove("sel");
      var e=document.getElementById("sub"+d.n+fam);if(e)e.remove();}
@@ -200,7 +357,8 @@ D.forEach(function(d){
      a.rights_negative=false;c.querySelector("[data-neg]").classList.remove("sel");
      subs.appendChild(subBlock(fam));}
    save();};});
- c.querySelector("[data-neg]").onclick=function(){
+ c.querySelector("[data-neg]").onclick=function(ev){
+   if(infoClick(ev))return;
    var b=c.querySelector("[data-neg]");
    a.rights_negative=!a.rights_negative;
    if(a.rights_negative){a.families={};subs.innerHTML="";
