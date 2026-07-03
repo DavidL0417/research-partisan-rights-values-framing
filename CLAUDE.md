@@ -120,4 +120,6 @@ ideologically different U.S. news outlets frame the same policy controversies th
   Nisbet's 2 gating sign-offs (allow the hybrid? / `right_to_life` as a family?) + build the rights pilot
   (paragraph-segment the fulltext → stratified sampler → blind coding → gpt-5-nano classifier → κ), reusing the
   validated stance harness. Frame all claims as **salience of the rights frame**. (memory: `brandle-implicit-rights-citation`)
-- **Nisbet:** Friday kickoff Zoom **confirmed** (9am–12pm CT window).
+- **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
+  confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
+  [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

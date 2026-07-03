@@ -385,7 +385,7 @@ ambiguity vs. missing context) is triaged in validation (master plan §7) and fe
 
 ## 7. Preliminary decisions (2026-07-02, pending Nisbet) + open questions
 
-Provisional calls made 2026-07-02 to **unblock a pilot**; all pending Nisbet sign-off at the Friday kickoff.
+Provisional calls made 2026-07-02 to **unblock a pilot**; all pending Nisbet sign-off at the kickoff Zoom (date TBD).
 Full rationale in [changelog.md](changelog.md) and [7.2 - Rights Arm — Decisions & Next Steps.md](<../7.2 - Rights Arm — Decisions & Next Steps.md>).
 
 1. **Hybrid feasibility → PROCEED, reversible by design.** Adopt the hybrid as the working plan; present to
