@@ -165,6 +165,16 @@ ideologically different U.S. news outlets frame the same policy controversies th
   worse everywhere on family sets (ext1 48% vs nano 70%) — nano stands, replicating stance-track.**
   ext2 gold PENDING David's review (`results/rights_ext2_coder.html`, borderlines #21 #22 #36 #41 #44).
   **Numbers package for Nisbet READY (triage doc addendum 4). Stage-1 plan gated on Nisbet Q1–Q2 only.**
+- **RIGHTS STAGE-1 PREVIEW SLICE + FIGURES (2026-07-04):** `sample_rights_slice.py` → **6,000 random
+  paragraphs** (1,000/issue×pole, 1/article, gold excluded) classified by nano pv05 (~$1.5,
+  `data/processed/rights_slice/`, gitignored). **Preliminary findings (n=6000, CIs tight):** NEG imm
+  72% / repro 44% / lgbtq 48%; **coverage gap confirmed at scale — 88% of repro + 80% of LGBTQ rights
+  claims need the constitutional layer** (imm 69% CIRIGHTS); **autonomy-vs-life mirror: pa 46.5% left
+  vs 32.2% right, rtl 4.9% left vs 15.2% right**. Gold-based stance-by-pole asymmetry did NOT replicate
+  (was enrichment composition). Robust to dropping unit-guard-flagged labels (≤5pp). **Three figures
+  built** (`src/build_fig_rights.py`, values-arm SVG template): `outputs/figures/rights_{gap,mirror,
+  validation}.svg` + `results/rights_prelim_figures.html` — gap+mirror = Nisbet email attachments
+  (argue Q1/Q2), validation = one-pager appendix.
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
