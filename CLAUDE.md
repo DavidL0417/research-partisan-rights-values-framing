@@ -132,9 +132,14 @@ ideologically different U.S. news outlets frame the same policy controversies th
   Jaccard 0.27** — systematic, 4 patterns: P1 human codes *topic-not-claim* (~6 over-calls), P2 human
   family-routing slips (contraception→privacy_autonomy etc.), P3 **LLM misses the contest side**
   (equal_protection recall 0.14 — ban-justification paragraphs), P4 real codebook gaps (states'-rights →
-  `other`?, implicit fetal personhood, fight-about-the-right ≠ `unknown`). Per-item adjudications +
-  proposed v0.3 rules in **[7.3 - Rights Pilot — Divergence Triage (first 20).md](<7.3 - Rights Pilot — Divergence Triage (first 20).md>)**
-  — awaiting David's read → codebook v0.3 → recode/finish the 78 → re-run + κ (step 6).
+  `other`?, implicit fetal personhood, fight-about-the-right ≠ `unknown`). Per-item adjudications in
+  **[7.3 - Rights Pilot — Divergence Triage (first 20).md](<7.3 - Rights Pilot — Divergence Triage (first 20).md>)**
+  — **adjudications approved by David → CODEBOOK v0.3 SHIPPED (2026-07-03)**: §3 claim-not-topic gate +
+  §5j–m rules, synced across codebook / `rights_llm.py` prompt (`PROMPT_TAG=cbv03`, mechanical
+  `evidence_in_para` paragraph-unit guard — round-1 violation rate 5/53 labels) / coder ⓘ panels.
+  Re-run vs the 12 adjudicated targets: **5/12 → 8/12 on-target**, all 3 new-rule cases flipped (see
+  triage-doc addendum). **Next: David recodes #1–20 + codes the remaining 58** against v0.3 (rebuilt
+  coder, same localStorage key so pass-1 answers persist) → real gold → re-run + κ (step 6 proper).
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
