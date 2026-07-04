@@ -36,7 +36,8 @@ from build_stance_pilot import FULLTEXT  # noqa: E402
 from stance_llm import load_api_key  # noqa: E402
 
 INSTANCES = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_instances.json"
-GOLD = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_labels_pass1.json"
+# Default gold = the adjudicated 78 (provenance: Claude-adjudicated, human-supervised on #1-34).
+GOLD = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_gold.json"
 
 FAMILIES = ["physical_integrity", "empowerment", "worker", "justice",
             "privacy_autonomy", "equal_protection", "right_to_life",
@@ -335,7 +336,10 @@ def main():
     if not gold_path.is_absolute():
         gold_path = config.REPO_ROOT / gold_path
     if gold_path.exists() and not args.limit:
-        report(results, json.load(open(gold_path)))
+        gold = json.load(open(gold_path))
+        if isinstance(gold, dict):  # rights_pilot_gold.json wraps the list in {"items": [...]}
+            gold = gold["items"]
+        report(results, gold)
 
 
 if __name__ == "__main__":

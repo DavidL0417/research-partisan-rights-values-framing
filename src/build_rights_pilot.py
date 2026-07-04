@@ -38,7 +38,7 @@ INSTANCES = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_instances.json"
 OUT = config.REPO_ROOT / "results" / "rights_pilot_coder.html"
 # Adjudicated gold prefilled into the tool as WORKED EXAMPLES (badge + why-note per card).
 # Auto-used when the file exists; pass --prefill "" to build a clean tool.
-PREFILL_FILE = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_gold_1_20.json"
+PREFILL_FILE = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_gold.json"
 
 # Per-family guidance shown by the (i) icon next to each chip — condensed from
 # codebook/rights_codebook.md §4/§5 (definition, cues, boundary routing, worked

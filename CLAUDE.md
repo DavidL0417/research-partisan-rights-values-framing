@@ -138,8 +138,16 @@ ideologically different U.S. news outlets frame the same policy controversies th
   §5j–m rules, synced across codebook / `rights_llm.py` prompt (`PROMPT_TAG=cbv03`, mechanical
   `evidence_in_para` paragraph-unit guard — round-1 violation rate 5/53 labels) / coder ⓘ panels.
   Re-run vs the 12 adjudicated targets: **5/12 → 8/12 on-target**, all 3 new-rule cases flipped (see
-  triage-doc addendum). **Next: David recodes #1–20 + codes the remaining 58** against v0.3 (rebuilt
-  coder, same localStorage key so pass-1 answers persist) → real gold → re-run + κ (step 6 proper).
+  triage-doc addendum).
+- **RIGHTS PILOT GOLD COMPLETE + FULL-78 VALIDATION (2026-07-03, late):** David coded #21–34 (9/14 vs
+  adjudication, topic-over-calls gone); at his request **Claude coded #35–78** →
+  `data/pilot/rights_pilot_gold.json` (all 78, per-item why-rationale; coder = browsable answer key,
+  prefill v3). **PROVENANCE: LLM-adjudicated gold, human-supervised on #1–34 — state in any validation
+  claim/to Nisbet.** gpt-5-nano (cbv03) vs gold: **72% exact set-match, Jaccard 0.73, stance 79%** on
+  shared labels; pa P/R .74/.85, ep .69/.82; NEG = 54% of gold. Decision #3 fallback NOT triggered;
+  decision #4 stance field viable. **Next: David spot-checks flagged borderlines (#29 #32 #49 #53 #55
+  #65 #71 #77) → lock gold → prompt v0.4 (punch-list in triage addendum 2) → per-family F1 → Stage-1
+  plan (gated on Nisbet Q1–Q2).**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

@@ -1,0 +1,717 @@
+{
+ "_about": "Adjudicated gold for ALL 78 pilot items (codebook v0.3). #1-20 from the divergence triage approved by David 2026-07-03; #21-34 adjudicated from David's round-2 coding; #35-78 coded directly by Claude (adjudicator) at David's request 2026-07-03 — PROVENANCE: LLM-adjudicated gold, human-supervised on #1-34; record this in any validation claim. Prefilled into the coder as worked examples with per-item 'why' notes.",
+ "prefill_version": 3,
+ "items": [
+  {
+   "n": 1,
+   "rights_negative": false,
+   "families": {
+    "other": {
+     "evidence": "the right to act independently",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "§5l states'-rights rule: the rights-holder here is a GOVERNMENT (Texas), so it can never be a person-rights family → other (states-rights). GOP states back (assert) the claim. NEG was close — but rights language IS invoked, just for a state."
+  },
+  {
+   "n": 2,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "Few decisions in life are more private than the decision whether to terminate a pregnancy",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The easy case: a justice explicitly asserts the privacy right over the abortion decision. Explicit rights language → high confidence. Both coders agreed."
+  },
+  {
+   "n": 3,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "ensures fairness and safety in women’s sports by maintaining integrity and competitive balance",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "§5k contest-side rule (YOUR call, vindicated): the governor's justification for the trans sports ban is the denial of the equal-participation claim → equal_protection, contest-deny. The claim-holder never speaks in the paragraph — that's fine."
+  },
+  {
+   "n": 4,
+   "rights_negative": true,
+   "families": {},
+   "why": "Foreign-policy/alliance commentary. Nobody makes or contests a right. Rights-negative."
+  },
+  {
+   "n": 5,
+   "rights_negative": true,
+   "families": {},
+   "why": "§3 claim-not-topic gate: 'loosening labor laws and retiring later' is economic-policy DESCRIPTION — the worker domain is the topic, but no actor asserts or contests a worker right. The 'very obscure' feeling = this gate firing → NEG."
+  },
+  {
+   "n": 6,
+   "rights_negative": true,
+   "families": {},
+   "why": "Borderline. Staffers helping students out of abusive homes is rights-ADJACENT description — nobody frames a rights claim. Claim-not-topic → NEG. (A low-confidence physical_integrity was defensible; NEG is the cleaner call.)"
+  },
+  {
+   "n": 7,
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "How do you weigh life, even at the embryonic level",
+     "confidence": "high",
+     "stance": "neutral-mention"
+    },
+    "privacy_autonomy": {
+     "evidence": "protecting families who use the IVF practice",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "The dual frame — §5i multi-label done right: the paragraph POSES both sides of the IVF dilemma (embryonic life vs families' reproductive practice). Each label has its own evidence span. The dilemma is posed, not argued → neutral-mention on both."
+  },
+  {
+   "n": 8,
+   "rights_negative": true,
+   "families": {},
+   "why": "An aspirational lifestyle quote ('go on an insane adventure'). LGBTQ speaker ≠ LGBTQ rights claim — nobody asserts equal treatment or a liberty. Both human and LLM over-called this in round 1 → NEG."
+  },
+  {
+   "n": 9,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "right to reproductive freedom",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The amendment ASSERTS a 'right to reproductive freedom' → privacy_autonomy, assert-defend. NOT right_to_life: a ban being described is not a personhood claim in the text — right_to_life needs an asserted fetal-life/personhood claim, and none appears."
+  },
+  {
+   "n": 10,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "urged that this should be the last time this sort of situation should be allowed to happen, advocating medical testing",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "§5k again: Irons' push to prevent 'this sort of situation' + medical testing contests the trans athlete's equal-participation claim → equal_protection, contest-deny. NOT privacy_autonomy — advocating testing of someone else is not a bodily-autonomy assertion (the LLM got this backwards)."
+  },
+  {
+   "n": 11,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "finds it troubling that prosecutors would not pursue abortion cases",
+     "confidence": "low",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "Borderline (NEG defensible). Read as contest-side: the National Right to Life counsel pushing for prosecution of abortion cases contests the autonomy claim → privacy_autonomy, contest-deny, LOW. Note the stance: he's AGAINST the right — contest-deny, not assert-defend."
+  },
+  {
+   "n": 12,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "appealed to his First Amendment rights",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The paragraph voices ONE claim: Phillips' 1st-Amendment (religion/speech) appeal → empowerment. The couple's equality claim is case BACKGROUND, not voiced here — case facts ≠ a claim the paragraph makes (§5i), so no equal_protection."
+  },
+  {
+   "n": 13,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "prevent biological males from competing in women’s/girls’ sports",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    },
+    "privacy_autonomy": {
+     "evidence": "ban gender reassignment surgeries for minors",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Two restrictions, two families: sports-participation bans → equal_protection; medical (gender-surgery) bans → privacy_autonomy (medical decision-making — not empowerment). The paragraph reports the standoff without voicing either side's argument → neutral-mention. Stance here is debatable (contest-deny defensible)."
+  },
+  {
+   "n": 14,
+   "rights_negative": true,
+   "families": {},
+   "why": "Claim-not-topic: 'the graphic novel is found in school libraries' is a descriptive fact. The article's book-ban CONTEXT doesn't put a claim in this paragraph → NEG."
+  },
+  {
+   "n": 15,
+   "rights_negative": true,
+   "families": {},
+   "why": "Legal-fact reporting: the quote establishes a statutory violation timeline. Nobody asserts or contests the girl's autonomy claim in this paragraph → NEG (claim-not-topic)."
+  },
+  {
+   "n": 16,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "a 10-year-old child is being forced to carry a pregnancy that may kill her",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "'Forced to carry a pregnancy' = implicit bodily-autonomy logic (no rights word needed). The quoted rep takes a position — a quoted actor's position counts → assert-defend, not neutral-mention."
+  },
+  {
+   "n": 17,
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "welcomes and protects every child",
+     "confidence": "low",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "§4.7 context-dependent case: 'protects every child' AT the March for Life reads as implicit fetal personhood ('every child' includes the unborn there) → right_to_life, LOW confidence. The same words in a child-welfare story would be NEG. Never physical_integrity (born persons) or equal_protection."
+  },
+  {
+   "n": 18,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "not a constitutional right for women but the fate of field hockey",
+     "confidence": "low",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "§5m fight-about-the-right: the dispute IS about whether a constitutional (equality) right is at stake — that names its own family, so never `unknown`. Genuinely hard: LOW confidence is the honest call; the family + low beats unknown."
+  },
+  {
+   "n": 19,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "ensure every form of birth control is available",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Contraception is a LITERAL privacy_autonomy cue (§4.5) — not empowerment (that's participation: voting, speech, movement). The hearing exchange probes coverage without a clear position → neutral-mention."
+  },
+  {
+   "n": 20,
+   "rights_negative": true,
+   "families": {},
+   "why": "Platform-ban horse-race (TikTok/Meta politics). No hearing, court, or process claim → justice fits nothing; no speech claim is voiced either → NEG (claim-not-topic)."
+  },
+  {
+   "n": 21,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "That suffering is directly related to Texas' abortion bans",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "YOU GOT THIS ✓. Testimony against medication-abortion restrictions with coat-hanger stakes — the autonomy claim is asserted by a quoted witness (quoted positions count)."
+  },
+  {
+   "n": 22,
+   "rights_negative": true,
+   "families": {},
+   "why": "YOU GOT THIS ✓. Smuggling-indictment description — prosecutorial facts, no one makes or contests a right."
+  },
+  {
+   "n": 23,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "imperative for the EO’s definition of “mother” and “father” to include children created through U.S. donor egg or sperm and surrogacy",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "You said NEG — there IS a claim: the author demands ('it is imperative') that donor/surrogacy children be included in the citizenship EO's definition, i.e. a class of children must get the same legal recognition → equal_protection. Easy to misread as procedural drafting talk; the giveaway is the advocacy verb."
+  },
+  {
+   "n": 24,
+   "rights_negative": true,
+   "families": {},
+   "why": "YOU GOT THIS ✓. Coroner cause-of-death reporting."
+  },
+  {
+   "n": 25,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "banned different types of transgender “medical interventions for children, including the likes of hormone therapy and puberty blockers”",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "YOU GOT THIS ✓ (against the LLM, which said NEG). Same structure as gold #13: a ban on medical interventions names the medical-decision-making family. Your note asked if it counts — it does; you could hold medium confidence here, not low."
+  },
+  {
+   "n": 26,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "it does not apply this principle to gender-diverse people",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "You said empowerment — routing slip. The complaint is that a universal-dignity principle is NOT APPLIED EQUALLY to gender-diverse people = an equal-treatment claim → equal_protection. Empowerment is participation (speech, assembly, voting, movement); nothing here is about participating."
+  },
+  {
+   "n": 27,
+   "rights_negative": true,
+   "families": {},
+   "why": "YOU GOT THIS ✓ (against the LLM, which stretched physical_integrity onto it). A restraining order in a stalking case — court-order news, no rights framing."
+  },
+  {
+   "n": 28,
+   "rights_negative": true,
+   "families": {},
+   "why": "YOU GOT THIS ✓. Impeachment-resolution horse-race ('little chance of being adopted')."
+  },
+  {
+   "n": 29,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "whether abortion rights can help Democrats in otherwise tough political terrain",
+     "confidence": "low",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Borderline — you and the LLM both coded it, and it's defensible, but note the tension with the claim-not-topic gate: 'abortion rights' is named as an ELECTORAL ASSET, nobody asserts or contests the right itself. Keep the family if you like, but at LOW confidence. (Logging 'named right as horse-race stake' as a boundary case for v0.4.)"
+  },
+  {
+   "n": 30,
+   "rights_negative": true,
+   "families": {},
+   "why": "YOU GOT THIS ✓. Harrowing but purely narrative — 'doctors were unable to save her baby' is factual sequence, no claim made. Good discipline not to code the vocabulary."
+  },
+  {
+   "n": 31,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "the survival of parental rights",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Your note asked where parental rights fall — §4.5: parental control of child-rearing/education ('parents' rights') → privacy_autonomy (the Meyer/Pierce liberty; it's in the privacy_autonomy ⓘ panel). This was one of the seeded hard cases. Pence asserts it → assert-defend."
+  },
+  {
+   "n": 32,
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "ban abortions when an unborn child’s heartbeat can be detected",
+     "confidence": "low",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "YOUR CALL STANDS (the LLM said NEG; both are defensible). The narration adopts personhood VOCABULARY ('an unborn child's heartbeat') without arguing the claim — implicit right_to_life at LOW confidence is the calibrated read. Bare ban-logistics without that vocabulary would be NEG (cf. gold #9)."
+  },
+  {
+   "n": 33,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "defeat a well-funded ballot initiative to enshrine a “right” to abortion in the Florida Constitution",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "You said right_to_life — but no personhood/life claim is asserted here; 'pro-life laws' and 'heartbeat-based' are side labels. What the paragraph actually frames is the DEFEAT of an asserted abortion right (scare-quoted '\"right\"'!) → privacy_autonomy, contest-deny (fight-about-the-right + contest-side). Ask: WHICH right is being fought over in this sentence? Here it's the abortion right, not the fetal-life claim."
+  },
+  {
+   "n": 34,
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "he would not help a child with life-saving efforts if he or she survived a late-term abortion",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Half right — right_to_life ✓ (the 'rescue' framing plus condemnation of denying life-saving care to a born-alive infant asserts the life claim in the outlet's own narration). But privacy_autonomy ✗: no autonomy claim is voiced anywhere in the paragraph — don't add the opposing family just because the topic is abortion. Also: every label needs all three sub-fields (yours had empty stance/confidence)."
+  },
+  {
+   "n": 35,
+   "rights_negative": true,
+   "families": {},
+   "why": "Base-security incident procedure (moved to a holding area, no credentials). No one makes or contests a right — claim-not-topic."
+  },
+  {
+   "n": 36,
+   "rights_negative": true,
+   "families": {},
+   "why": "The speaker attacks a 'show vote' and demands 'real legislation' on IVF — legislative-sincerity politics, no right asserted. (An IVF-access rights claim would look like #66.)"
+  },
+  {
+   "n": 37,
+   "rights_negative": true,
+   "families": {},
+   "why": "Graham blasts the Church of England over blessing same-sex marriages — religious-institutional dispute + culture-war insult ('woke'). No legal right is claimed or denied; a church blessing is not legal recognition. LLM over-called equal_protection."
+  },
+  {
+   "n": 38,
+   "rights_negative": true,
+   "families": {},
+   "why": "Culture-war insult commentary about 'changing their bodies' — no rights claim. NEG."
+  },
+  {
+   "n": 39,
+   "rights_negative": true,
+   "families": {},
+   "why": "Personal narrative ('homeless and struggling… abortion seemed her best option') — describes her circumstances, nobody asserts or contests a right (cf. gold #30). LLM over-called privacy_autonomy."
+  },
+  {
+   "n": 40,
+   "rights_negative": true,
+   "families": {},
+   "why": "Media-criticism rant ('broken by transgender ideology') — no claim, only invective."
+  },
+  {
+   "n": 41,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "the government provide notice and time to challenge deportations",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The ACLU asserts the due-process claim — notice and opportunity to challenge deportations = fair trial (justice). The canonical immigration-justice paragraph."
+  },
+  {
+   "n": 42,
+   "rights_negative": true,
+   "families": {},
+   "why": "Athlete on making people feel welcome — inclusion talk without any claim."
+  },
+  {
+   "n": 43,
+   "rights_negative": true,
+   "families": {},
+   "why": "Book advertisement. NEG (and a reminder the sampler catches junk paragraphs)."
+  },
+  {
+   "n": 44,
+   "rights_negative": true,
+   "families": {},
+   "why": "Campaign-coverage summary: 'gender dominated the campaign… fatal fallout of abortion bans' names topics, nobody claims/contests a right — horse-race + topic vocabulary (cf. gold #29's boundary, but here not even a named right). LLM over-called."
+  },
+  {
+   "n": 45,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "citing freedom of speech",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "The court's reported rationale invokes free speech to strike recusal standards — the speech right is invoked (reported) → empowerment, neutral-mention. The recusal/ethics angle is not rights-framed here."
+  },
+  {
+   "n": 46,
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "Embryos are unborn children and thus people as Texas defines them",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Explicit personhood claim in a legal brief ('unborn children and thus people… all the rights and constitutional protections') — the cleanest right_to_life in the pilot."
+  },
+  {
+   "n": 47,
+   "rights_negative": true,
+   "families": {},
+   "why": "Criminal-charges listing for a deported migrant — prosecutorial facts, no claim."
+  },
+  {
+   "n": 48,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "the overall groundswell of support for parental rights",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "'Parents' rights' asserted → privacy_autonomy (Meyer/Pierce child-rearing liberty, same as gold #31). The LLM repeated the empowerment slip here — parents' rights NEVER goes to empowerment."
+  },
+  {
+   "n": 49,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "it includes criminal penalties for individual educators",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "Implicit chilling-effect claim: criminal penalties → educators 'err on the side of caution' = the law suppresses educator expression (book-ban context) → empowerment (speech), contest-deny. NOT justice — the concern voiced is the chill, not fair process (LLM's justice was the wrong family)."
+  },
+  {
+   "n": 50,
+   "rights_negative": true,
+   "families": {},
+   "why": "TV-award listings. NEG."
+  },
+  {
+   "n": 51,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "impede her ability to provide medically necessary abortions",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "A doctor defends medical decision-making against the restrictive law — implicit but clear medical-autonomy claim (patient care impeded)."
+  },
+  {
+   "n": 52,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "can access sexual and reproductive health services",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    },
+    "equal_protection": {
+     "evidence": "millions of low-income Americans",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The seeded theme (abortion-access-for-poor), dual-frame: reproductive-service ACCESS → privacy_autonomy, and the CLASS-fairness of access ('low-income Americans') → equal_protection per §5c. The LLM caught only the privacy half."
+  },
+  {
+   "n": 53,
+   "rights_negative": true,
+   "families": {},
+   "why": "'Pass the strongest pro-life legislation possible' + 'go on offense in 2024' — program LABELS in an electoral-strategy frame; no fetal-life/personhood claim is voiced (cf. gold #33: 'pro-life laws' is a side label). Contrast #46/#78 where the claim is explicit. LLM over-called right_to_life."
+  },
+  {
+   "n": 54,
+   "rights_negative": true,
+   "families": {},
+   "why": "Pride-night jersey logistics. NEG."
+  },
+  {
+   "n": 55,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "requiring Medicaid to pay for abortions",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Legislation expanding abortion access reported (in hostile 'pro-abortion package' framing) — the access/autonomy agenda is the content → privacy_autonomy, neutral-mention (reported, not argued in-paragraph)."
+  },
+  {
+   "n": 56,
+   "rights_negative": true,
+   "families": {},
+   "why": "Narrative dialogue of an ICE encounter ('this person doesn't work here') — scene reporting, no claim voiced."
+  },
+  {
+   "n": 57,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "curtail existing protections in education, employment, and healthcare",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "HRC defends LGBTQ+ anti-discrimination protections against Project 2025 ('wrecking ball to queer rights') → equal_protection, assert-defend. Employment appears only as a list item — not enough for a separate worker label (§5i)."
+  },
+  {
+   "n": 58,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "parents' rights to decide what their kids should be learning in public schools",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Explicit 'parents' rights to decide what their kids should be learning' → privacy_autonomy (child-rearing/education liberty). DeSantis asserts it."
+  },
+  {
+   "n": 59,
+   "rights_negative": true,
+   "families": {},
+   "why": "A member's dignity/service statement — the mistreatment context is the article's topic; this paragraph claims nothing."
+  },
+  {
+   "n": 60,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "renewed assaults on LGBTQ+ rights",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Commentary framing LGBTQ+ rights as under assault and defending them ('backlash isn't inevitable') → equal_protection (generic LGBTQ-rights home), assert-defend, implicit → medium."
+  },
+  {
+   "n": 61,
+   "rights_negative": true,
+   "families": {},
+   "why": "Planned Parenthood services + Medicaid finance description — no access CLAIM is made (contrast #52 where an advocate asserts it)."
+  },
+  {
+   "n": 62,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "prohibits clinicians from giving hormones and puberty blockers",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "Statute text banning gender-affirming medical care for minors — restriction-content names the family (medical decision-making, cf. gold #13/#25), and the law's dismissive 'purported identity' language is the denial side → contest-deny. The LLM missed its own rule here (NEG)."
+  },
+  {
+   "n": 63,
+   "rights_negative": true,
+   "families": {},
+   "why": "Border apprehension statistics. NEG."
+  },
+  {
+   "n": 64,
+   "rights_negative": true,
+   "families": {},
+   "why": "Comparative-religion survey ('no universal position… many disapprove; some accepting') — reported group attitudes, no claim argued."
+  },
+  {
+   "n": 65,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "stealing the already few opportunities for women at the collegiate level",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "§5k contest-side: Gaines' women's-opportunities justification voices the denial of the trans athlete's equal-participation claim → equal_protection, contest-deny (mirror of gold #3/#10). Stance is the part the LLM got backwards (assert)."
+  },
+  {
+   "n": 66,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "I fully support fertility treatments and I think they deserve the protection of the law",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Pence explicitly asserts legal protection for fertility treatments (IVF) → privacy_autonomy (reproductive/medical decisions), assert-defend."
+  },
+  {
+   "n": 67,
+   "rights_negative": true,
+   "families": {},
+   "why": "Arts-culture commentary on gay conductors and gendered leadership norms — progress talk, no rights claim. LLM over-called equal_protection."
+  },
+  {
+   "n": 68,
+   "rights_negative": true,
+   "families": {},
+   "why": "Library governance structure description. NEG."
+  },
+  {
+   "n": 69,
+   "rights_negative": true,
+   "families": {},
+   "why": "Heartbeat-law description with neutral clinical vocabulary ('a fetal heartbeat') + abortion statistics → ban-logistics, NEG (gold #9 rule). CONTRAST gold #32, where the narration's 'an unborn child's heartbeat' carried personhood vocabulary → right_to_life low. The vocabulary is the discriminator."
+  },
+  {
+   "n": 70,
+   "rights_negative": true,
+   "families": {},
+   "why": "Doctor Who casting quote — fan-gatekeeping/representation commentary, no rights claim. LLM over-called empowerment+equal_protection."
+  },
+  {
+   "n": 71,
+   "rights_negative": true,
+   "families": {},
+   "why": "Pro-life group praises Vance ('cares about the issue of life') — endorsement politics with program labels, no personhood claim voiced (same rule as #53). LLM over-called right_to_life."
+  },
+  {
+   "n": 72,
+   "rights_negative": true,
+   "families": {},
+   "why": "Speculation about promoting a transgender official — horse-race/credentials framing, no claim. LLM over-called."
+  },
+  {
+   "n": 73,
+   "rights_negative": true,
+   "families": {},
+   "why": "Newsletter-signup boilerplate ('you agree to our Privacy Policy') — 'privacy' here is a proper noun, not a rights claim."
+  },
+  {
+   "n": 74,
+   "rights_negative": true,
+   "families": {},
+   "why": "Off-topic interview question about AI — a sampler false positive for the immigration corpus. NEG."
+  },
+  {
+   "n": 75,
+   "rights_negative": true,
+   "families": {},
+   "why": "Personal-hope quote ('there is hope… a healthy baby') — narrative, no claim (cf. gold #30)."
+  },
+  {
+   "n": 76,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "This is a reality that women and girls will have to live under",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Implicit defense of the abortion-rights claim: hoping courts 'rule in that favor' + lamenting the 'reality women and girls will have to live under' (article context resolves the referent) → privacy_autonomy, assert-defend, medium."
+  },
+  {
+   "n": 77,
+   "rights_negative": true,
+   "families": {},
+   "why": "Refugees' war-weariness + passing mention of a campaign to 'liberate Bogdan' — the political-imprisonment claim is a passing referent, not argued in-paragraph (§5i touch ≠ claim). Would be physical_integrity if the paragraph made his case."
+  },
+  {
+   "n": 78,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "enjoy the equal protection under law",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Explicit 'equal protection under law' claimed for born-alive infants (BORN persons — so not right_to_life, which is the unborn's claim; cf. gold #34) → equal_protection, assert-defend, high."
+  }
+ ]
+}
