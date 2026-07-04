@@ -1,0 +1,385 @@
+{
+ "_about": "Gold-extension batch 1: ENRICHED cells for the rare families (worker/physical_integrity/justice), keyword-seeded, left/right balanced, pilot articles excluded. Per-family validation only \u2014 NOT prevalence. `kind` = which seed drew it (never shown to coders).",
+ "seed": 43,
+ "n_per_cell": 9,
+ "instances": [
+  {
+   "uuid": "b3c3a380-f0c5-11ed-8d68-2b99579aa3c4",
+   "para_idx": 130,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "dbdb6060-00ea-11f0-8608-cdc9d91edf71",
+   "para_idx": 20,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "50cdd3c0-290f-11f0-8298-adcef81f873f",
+   "para_idx": 9,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "1c445a80-24a9-11f0-8298-adcef81f873f",
+   "para_idx": 9,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "f751ed70-0f2a-11f0-bc7c-23bc2ac544d8",
+   "para_idx": 28,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "e3f1c690-5a72-11f0-8407-29528dfdea1c",
+   "para_idx": 3,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "2cd3fe90-45c5-11f0-b178-c569037ca153",
+   "para_idx": 3,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "0a3990f0-0f3a-11f0-9587-559095986ccb",
+   "para_idx": 30,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "1e3ba650-38e4-11f0-8d36-4d74540cea04",
+   "para_idx": 15,
+   "issue": "reproductive_rights;lgbtq",
+   "pole": "right",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "1a312b60-506e-11f0-8dec-ff74d9596419",
+   "para_idx": 5,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "870de140-c576-11ed-80bd-9189838c6dc5",
+   "para_idx": 76,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "f5c3dd90-1ff8-11f0-b679-adb315f9bc11",
+   "para_idx": 8,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "d0068400-3d3e-11f0-8d36-4d74540cea04",
+   "para_idx": 8,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "72377c80-5e7c-11f0-91c3-07017e93751b",
+   "para_idx": 13,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "84150ae0-22b2-11f0-8d36-4d74540cea04",
+   "para_idx": 28,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "f3e07c20-203b-11f0-9d7c-7b80191fdf5d",
+   "para_idx": 36,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "eae4f3a0-4587-11f0-80ef-31785e748a5e",
+   "para_idx": 13,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "d8c0d9b0-6549-11ef-9c6e-f336d3bb4dc4",
+   "para_idx": 21,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "530e8b00-ec68-11ee-ba22-03334703f9a8",
+   "para_idx": 2,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "89e36fb0-945c-11ee-9c81-3f5dd889bed9",
+   "para_idx": 10,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "2924cc30-582f-11f0-8dec-ff74d9596419",
+   "para_idx": 18,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "3fe28a20-09bf-11f0-8d36-4d74540cea04",
+   "para_idx": 3,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "c5e30e20-7692-11f0-8dec-ff74d9596419",
+   "para_idx": 5,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "fd65b8e0-184b-11ee-8d68-2b99579aa3c4",
+   "para_idx": 9,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "7d0325b0-e721-11ef-8013-27bc357e77a1",
+   "para_idx": 59,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "2ef04a90-0f2d-11f0-b2b8-ffc72884a26a",
+   "para_idx": 4,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "b4ea1400-eeb7-11ef-9538-4d6ee2f35455",
+   "para_idx": 11,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "f08c87f0-8f51-11f0-8e79-59950a1e46d7",
+   "para_idx": 10,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "e25f0fb0-9dbb-11ee-857b-b36b7a50a3e3",
+   "para_idx": 5,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "ecdc7780-d961-11ed-9faa-2119b8fb4d2c",
+   "para_idx": 27,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "f660ef20-8b91-11ed-b632-71926b5f0a2f",
+   "para_idx": 5,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "c7b3f5c0-3042-11f0-8d36-4d74540cea04",
+   "para_idx": 16,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "18d36aa0-f03b-11ef-86c0-a3696ee0fa60",
+   "para_idx": 27,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "332bd4a0-08d9-11ee-ae5b-878030a91e30",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "e4f24480-01bb-11f0-99fd-038f9cfd9595",
+   "para_idx": 17,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "4aa1c420-6390-11ee-9874-f7e4839f3cd8",
+   "para_idx": 21,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "64d96680-2bdd-11ee-ba8f-8b26e8b01400",
+   "para_idx": 0,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "191a7000-682f-11f0-8dec-ff74d9596419",
+   "para_idx": 3,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "ca3df070-cefd-11f0-992d-9df5ef8cad0e",
+   "para_idx": 6,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "70a03ff0-448a-11ee-a38d-57955a73422f",
+   "para_idx": 9,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "a5ee2c70-5be6-11ef-b23a-6d20e1bc2f5c",
+   "para_idx": 34,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "36a10f80-fda9-11ef-ba48-39015dcf3e3d",
+   "para_idx": 19,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "182eb600-436f-11ef-ae76-53e21afddafb",
+   "para_idx": 8,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "eb4d9ed0-63f7-11f0-8dec-ff74d9596419",
+   "para_idx": 7,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "2abfe2b0-360c-11ee-a5f3-e527e8b9d2b0",
+   "para_idx": 19,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "b2220fa0-2929-11f0-8298-adcef81f873f",
+   "para_idx": 1,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "064bfab0-caec-11ef-a8ce-15e4c5cab975",
+   "para_idx": 10,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "30801da1-e800-11ed-9687-2d347bf15df1",
+   "para_idx": 27,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "c5c09320-490d-11f0-aa62-8d60042e30b5",
+   "para_idx": 31,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:worker"
+  },
+  {
+   "uuid": "30649c10-92f8-11f0-b73d-65ada6149cd8",
+   "para_idx": 16,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "c26cb210-430b-11f0-a286-adcef81f873f",
+   "para_idx": 24,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "71cabf10-2b86-11f0-8bb8-655af2ec9509",
+   "para_idx": 18,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:justice"
+  },
+  {
+   "uuid": "963e1cc0-8ac8-11ef-b23a-6d20e1bc2f5c",
+   "para_idx": 2,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "ext:physical_integrity"
+  },
+  {
+   "uuid": "45eb6230-698b-11f0-a10c-b9371b6ea0a0",
+   "para_idx": 0,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "ext:physical_integrity"
+  }
+ ]
+}

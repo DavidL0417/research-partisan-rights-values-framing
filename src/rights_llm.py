@@ -319,7 +319,9 @@ def main():
 
     client = OpenAI(api_key=load_api_key())
     insts = resolve_instances(args.limit, args.instances)
-    print(f"[rights-llm] model={args.model}  instances={len(insts)}")
+    setname = (pathlib.Path(args.instances).stem.replace("rights_", "").replace("_instances", "")
+               if args.instances else "pilot")
+    print(f"[rights-llm] model={args.model}  set={setname}  instances={len(insts)}")
 
     from concurrent.futures import ThreadPoolExecutor
     resolved_model = args.model
@@ -351,7 +353,7 @@ def main():
         print(f"  paragraph-unit guard: {n_off}/{n_lab} labels have evidence NOT in the paragraph "
               f"(justified from the article — inspect in triage)")
 
-    out = config.REPO_ROOT / "data" / "pilot" / f"rights_pilot_llm_{args.model}_zeroshot_{PROMPT_TAG}.json"
+    out = config.REPO_ROOT / "data" / "pilot" / f"rights_{setname}_llm_{args.model}_zeroshot_{PROMPT_TAG}.json"
     out.write_text(json.dumps({"model_requested": args.model, "model_resolved": resolved_model,
                                "prompt_tag": PROMPT_TAG, "results": results}, indent=1))
     print(f"[rights-llm] wrote {out.relative_to(config.REPO_ROOT)}  (resolved model: {resolved_model})")
