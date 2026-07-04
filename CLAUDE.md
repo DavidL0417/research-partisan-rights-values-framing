@@ -174,7 +174,12 @@ ideologically different U.S. news outlets frame the same policy controversies th
   (was enrichment composition). Robust to dropping unit-guard-flagged labels (≤5pp). **Three figures
   built** (`src/build_fig_rights.py`, values-arm SVG template): `outputs/figures/rights_{gap,mirror,
   validation}.svg` + `results/rights_prelim_figures.html` — gap+mirror = Nisbet email attachments
-  (argue Q1/Q2), validation = one-pager appendix.
+  (argue Q1/Q2), validation = one-pager appendix. **Plus the PVD-beeswarm sibling (2026-07-04):**
+  `rights_word_skew.py` + `build_rights_word_html.py` → `results/rights_word_partisan_lean[_issue].html`
+  (evidence-span words by Monroe log-odds lean, faceted by family, 4 scopes). Texture: *abortion* rides
+  privacy_autonomy on the left (z=+2.9) but right_to_life on the right (z=−3.0); *children* is the
+  right's privacy_autonomy word (parents-rights) vs the left's *care/access/doctors*; rtl family lean
+  2.82× right. Regenerate both figure chains after Stage 1.
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
