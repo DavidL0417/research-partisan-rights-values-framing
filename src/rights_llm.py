@@ -320,6 +320,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--instances", default=None)
     ap.add_argument("--gold", default=str(GOLD), help="human labels JSON to score against")
+    ap.add_argument("--out", default=None, help="output JSON path (default: data/pilot/rights_<set>_llm_...)")
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
 
@@ -364,7 +365,11 @@ def main():
         print(f"  paragraph-unit guard: {n_off}/{n_lab} labels have evidence NOT in the paragraph "
               f"(justified from the article — inspect in triage)")
 
-    out = config.REPO_ROOT / "data" / "pilot" / f"rights_{setname}_llm_{args.model}_zeroshot_{PROMPT_TAG}.json"
+    out = (pathlib.Path(args.out) if args.out else
+           config.REPO_ROOT / "data" / "pilot" / f"rights_{setname}_llm_{args.model}_zeroshot_{PROMPT_TAG}.json")
+    if not out.is_absolute():
+        out = config.REPO_ROOT / out
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"model_requested": args.model, "model_resolved": resolved_model,
                                "prompt_tag": PROMPT_TAG, "results": results}, indent=1))
     print(f"[rights-llm] wrote {out.relative_to(config.REPO_ROOT)}  (resolved model: {resolved_model})")
