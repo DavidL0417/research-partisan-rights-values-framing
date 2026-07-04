@@ -36,6 +36,9 @@ from build_stance_pilot import FULLTEXT  # noqa: E402
 
 INSTANCES = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_instances.json"
 OUT = config.REPO_ROOT / "results" / "rights_pilot_coder.html"
+# Adjudicated gold prefilled into the tool as WORKED EXAMPLES (badge + why-note per card).
+# Auto-used when the file exists; pass --prefill "" to build a clean tool.
+PREFILL_FILE = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_gold_1_20.json"
 
 # Per-family guidance shown by the (i) icon next to each chip — condensed from
 # codebook/rights_codebook.md §4/§5 (definition, cues, boundary routing, worked
@@ -197,7 +200,7 @@ FINFO = {
 }
 
 
-def build(instances_path=None, out_path=None, key="rights_pilot_v0_2"):
+def build(instances_path=None, out_path=None, key="rights_pilot_v0_2", prefill_path=PREFILL_FILE):
     instances_path = pathlib.Path(instances_path) if instances_path else INSTANCES
     out_path = pathlib.Path(out_path) if out_path else OUT
     if not instances_path.is_absolute():
@@ -205,6 +208,15 @@ def build(instances_path=None, out_path=None, key="rights_pilot_v0_2"):
     if not out_path.is_absolute():
         out_path = config.REPO_ROOT / out_path
     spec = json.loads(instances_path.read_text())
+
+    prefill, pre_ver = {}, 0
+    if prefill_path and pathlib.Path(prefill_path).exists():
+        pf = json.loads(pathlib.Path(prefill_path).read_text())
+        pre_ver = pf.get("prefill_version", 1)
+        for x in pf["items"]:
+            prefill[str(x["n"])] = {"rights_negative": bool(x.get("rights_negative")),
+                                    "families": x.get("families") or {},
+                                    "why": x.get("why", "")}
 
     data, missing = [], []
     for i, inst in enumerate(spec["instances"], 1):
@@ -228,11 +240,13 @@ def build(instances_path=None, out_path=None, key="rights_pilot_v0_2"):
 
     html_out = (TEMPLATE.replace("__DATA__", json.dumps(data, separators=(",", ":")))
                         .replace("__FINFO__", json.dumps(FINFO, separators=(",", ":")))
+                        .replace("__PREFILL__", json.dumps(prefill, separators=(",", ":")))
+                        .replace("__PREVER__", str(pre_ver))
                         .replace("__KEY__", key))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html_out, encoding="utf-8")
     print(f"[rights-pilot] wrote {out_path.relative_to(config.REPO_ROOT)}  "
-          f"({len(data)} paragraphs, {out_path.stat().st_size:,} bytes)")
+          f"({len(data)} paragraphs, {len(prefill)} gold-prefilled, {out_path.stat().st_size:,} bytes)")
     if missing:
         print(f"[rights-pilot] WARNING — {len(missing)} unresolved: {', '.join(missing)}")
 
@@ -290,6 +304,12 @@ details{margin:0 0 12px}summary{cursor:pointer;color:var(--accent);font-size:13p
  border-radius:8px;padding:8px 11px;margin:6px 0 8px;line-height:1.55;background:var(--bg)}
 .finfo b{color:var(--tx)}
 .finfo .rt,.finfo .ex{display:block;margin-top:5px}
+.card.goldcard{border-color:#c9a227;border-width:1px}
+.t-gold{background:rgba(201,162,39,.18);color:#a97b00}
+@media(prefers-color-scheme:dark){.t-gold{color:#e3c25f}}
+.why{font-size:12.5px;color:var(--tx2);border:0.5px solid rgba(201,162,39,.45);border-left:3px solid #c9a227;
+ border-radius:8px;padding:8px 11px;margin:0 0 10px;line-height:1.55;background:rgba(201,162,39,.06)}
+.why b{color:var(--tx)}
 .sub-lbl{border:0.5px solid var(--bd);border-left:3px solid var(--accent);border-radius:8px;padding:8px 10px;margin:8px 0}
 .sub-lbl .name{font-size:12.5px;font-weight:600;margin-bottom:5px}
 .sub-lbl input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border:0.5px solid var(--bd);
@@ -321,10 +341,17 @@ var FAMS=[["physical_integrity","cir"],["empowerment","cir"],["worker","cir"],["
  ["privacy_autonomy","con"],["equal_protection","con"],["right_to_life","con"],
  ["other","res"],["unknown","res"]];
 var FINFO=__FINFO__;
+var PRE=__PREFILL__;
 var CONF=[["high","high"],["medium","med"],["low","low"]];
 var STANCE=[["assert-defend","assert-defend"],["contest-deny","contest-deny"],["neutral-mention","neutral-mention"]];
 var KEY="__KEY__";
 var ans=JSON.parse(localStorage.getItem(KEY)||"{}");
+// Load the gold worked-examples ONCE per prefill version (your edits after that are kept).
+var PREFLAG=KEY+"_prefill_v__PREVER__";
+if(Object.keys(PRE).length&&!localStorage.getItem(PREFLAG)){
+ Object.keys(PRE).forEach(function(k){
+   ans[k]={rights_negative:PRE[k].rights_negative,families:PRE[k].families,note:(ans[k]&&ans[k].note)||""};});
+ localStorage.setItem(PREFLAG,"1");localStorage.setItem(KEY,JSON.stringify(ans));}
 function save(){localStorage.setItem(KEY,JSON.stringify(ans));prog();}
 function coded(a){return a&&(a.rights_negative||(a.families&&Object.keys(a.families).length>0));}
 function prog(){var c=D.filter(function(d){return coded(ans[d.n]);}).length;
@@ -333,12 +360,16 @@ function prog(){var c=D.filter(function(d){return coded(ans[d.n]);}).length;
 var box=document.getElementById("cards");
 D.forEach(function(d){
  var a=ans[d.n]=ans[d.n]||{};a.families=a.families||{};
- var c=document.createElement("div");c.className="card";c.id="card"+d.n;
+ var pre=PRE[d.n];
+ var c=document.createElement("div");c.className="card"+(pre?" goldcard":"");c.id="card"+d.n;
  var famBtns=FAMS.map(function(f){
    return '<span class="opt '+f[1]+(a.families[f[0]]?" sel":"")+'" data-fam="'+f[0]+'">'+f[0]+
      '<span class="ib" data-info="'+f[0]+'">i</span></span>';}).join("");
- c.innerHTML='<div class="meta"><span class="tag t-iss">'+d.issue+'</span><span class="idx">#'+d.n+' / '+D.length+'</span></div>'+
+ c.innerHTML='<div class="meta"><span class="tag t-iss">'+d.issue+'</span>'+
+   (pre?'<span class="tag t-gold">★ gold — worked example</span>':'')+
+   '<span class="idx">#'+d.n+' / '+D.length+'</span></div>'+
    '<div class="para">'+d.para+'</div>'+
+   (pre?'<div class="why"><b>Why this answer:</b> '+pre.why+'</div>':'')+
    '<details><summary>Show full article (context)</summary><div class="full">'+d.full+'</div></details>'+
    '<div class="guard"><b>Claim, not topic:</b> someone in the paragraph must make/contest a claim — domain-adjacent description → <b>rights-negative</b>. &middot; <b>Contest side counts:</b> a restriction\'s justification invokes the restricted family (contest-deny). &middot; Each label needs its own claim + <b>verbatim</b> evidence. &middot; Genuinely ambiguous → keep the label, mark <b>low</b> confidence.</div>'+
    '<span class="lbl">families invoked (any that apply) — ⓘ = definition, cues, routing, examples</span>'+
@@ -408,5 +439,7 @@ if __name__ == "__main__":
     ap.add_argument("--instances", default=None, help="instances JSON (default: the pilot set)")
     ap.add_argument("--out", default=None, help="output HTML path")
     ap.add_argument("--key", default="rights_pilot_v0_2", help="localStorage key (unique per coding set)")
+    ap.add_argument("--prefill", default=str(PREFILL_FILE),
+                    help="gold JSON to prefill as worked examples ('' for a clean tool)")
     a = ap.parse_args()
-    build(a.instances, a.out, a.key)
+    build(a.instances, a.out, a.key, a.prefill or None)
