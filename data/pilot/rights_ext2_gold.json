@@ -1,0 +1,585 @@
+{
+ "_about": "Gold for extension batch 2 (54 enriched items; pi-heavy validation set for prompt pv05 — drawn AFTER pv05 was written, so fully out-of-sample; codebook v0.3). PROVENANCE: LLM-assisted human coding - coded by Claude Fable 5 (claude-fable-5, max reasoning effort) as adjudicating co-coder, 2026-07-04, PENDING David's review. Enriched cells: per-family P/R/F1 only, NOT prevalence.",
+ "prefill_version": 1,
+ "items": [
+  {
+   "n": 1,
+   "rights_negative": true,
+   "families": {},
+   "why": "Community actors 'preparing to shield' people from ICE — protective action described, no right claimed (LLM's privacy_autonomy was a topic over-call)."
+  },
+  {
+   "n": 2,
+   "rights_negative": true,
+   "families": {},
+   "why": "Crime-victim narrative ('disappeared after her morning jog') — private violence, colloquial disappearance; physical_integrity is state violence. Good pi-precision test, correctly NEG."
+  },
+  {
+   "n": 3,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "Once detainees arrived at the camp, they essentially disappeared",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Enforced-disappearance claim in the outlet's voice (no locator listing, refusal to release information). ROUTES to physical_integrity, not justice (LLM misrouted) — the process side isn't separately argued."
+  },
+  {
+   "n": 4,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "deportations that lack proper due process",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Attributed to 'Trump's critics' — a quoted side's due-process claim counts → assert-defend, medium."
+  },
+  {
+   "n": 5,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "credible fear of persecution and torture if returned to Guatemala",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Case-history reporting of an accepted refoulement claim (torture risk on return, cf. ext1 #33) → physical_integrity, neutral-mention. The LLM's justice pick misroutes the substantive risk claim."
+  },
+  {
+   "n": 6,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "a disappearance, the type of extralegal kidnapping used by Latin American military juntas",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Explicit disappearance/kidnapping claim. The lawyers-didn't-know-where detail is evidence FOR the disappearance, not a separate justice claim (LLM's justice add is an over-label by §5i; defensible though)."
+  },
+  {
+   "n": 7,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "illegally detained, abducted, and disappeared",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "justice": {
+     "evidence": "with no due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Both voiced by the wife: abduction/disappearance (physical_integrity) AND 'no due process' (justice, separately stated). The LLM caught only justice — the pi under-call persists out-of-sample."
+  },
+  {
+   "n": 8,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "suspending habeas corpus",
+     "confidence": "high",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "The administration 'actively looking at' suspending habeas = moving against the right → contest-deny (LLM flipped to assert again — the contest-stance weakness)."
+  },
+  {
+   "n": 9,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "primarily on account of the First Amendment protected political speech",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "A judge affirms the speech-rights violation (targeting pro-Palestinian non-citizens for protected speech) → empowerment. 'Target non-citizens' is viewpoint discrimination within the speech claim — no separate equal_protection label (LLM over-labeled)."
+  },
+  {
+   "n": 10,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "violating detainees' Fifth Amendment right to due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Explicit: due process + right to counsel + demand to improve conditions — all justice (counsel and prisoners'-conditions are justice cells)."
+  },
+  {
+   "n": 11,
+   "rights_negative": true,
+   "families": {},
+   "why": "War reporting (drone strike, car bomb) — a worker-seed false positive; no claim."
+  },
+  {
+   "n": 12,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "Nor is there any legitimate reason to do so now",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "ACLU complaint asserts the Guantanamo transfers are unprecedented and illegitimate — an arbitrary-state-action / rule-of-law claim (justice), medium (no specific right named in-paragraph)."
+  },
+  {
+   "n": 13,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "Children died in custody during the Trump administration",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "justice": {
+     "evidence": "died of flu-like infections and not being treated",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Deaths in custody (physical_integrity) + medical neglect/overcrowding (justice: prisoners' rights) — the may-be-both case (cf. ext1 #25). LLM caught pi only."
+  },
+  {
+   "n": 14,
+   "rights_negative": true,
+   "families": {},
+   "why": "Immigration-court backlog statistics — system logistics; justice-adjacent topic, no claim (claim-not-topic holds)."
+  },
+  {
+   "n": 15,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "without giving them time or notice to fight for protection",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "physical_integrity": {
+     "evidence": "even if they face torture or death",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The paragraph (channeling the dissent) defends the removed protections: notice/opportunity (justice) + deportation into torture-or-death risk (physical_integrity). LLM: justice-neutral only."
+  },
+  {
+   "n": 16,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "so broadly written that it impedes on free speech",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "ACLU asserts the overbreadth/free-speech claim against the interference law."
+  },
+  {
+   "n": 17,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "migrants' abilities to apply for asylum",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    },
+    "physical_integrity": {
+     "evidence": "in danger of being subjected to torture",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The lawsuit defends two claims: asylum access (empowerment — foreign movement, cf. ext1 #1) + non-refoulement to torture (physical_integrity). LLM's justice-only misroutes both."
+  },
+  {
+   "n": 18,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "transnationally disappearing people into prisons where they are subject to torture",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "justice": {
+     "evidence": "cutting them off from legal counsel",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Disappearance + torture (pi) with the counsel cutoff separately voiced (justice). The LLM's third label was wrong: 'whereabouts vanished from the ICE database' is the disappearance mechanism, NOT a data-privacy claim."
+  },
+  {
+   "n": 19,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "you can come here and apply for asylum",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Murphy asserts the legal asylum right ('we have a law in this country that says…'). 'Fleeing terror or torture' is the asylum ground, inside this claim."
+  },
+  {
+   "n": 20,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "beaten and kicked until I was bleeding inside and out",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "justice": {
+     "evidence": "After being denied medical attention for days",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "First-person prison assault (physical_integrity) + denied medical care and no officer accountability (justice: prisoners' rights). The LLM's four labels over-called: 'dumped naked' isn't a privacy claim and 'my voice was ignored' isn't a speech claim."
+  },
+  {
+   "n": 21,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "shackled at the wrists, waist and ankles",
+     "confidence": "low",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Borderline (NEG defensible): full-body shackling of a garment worker highlighted by the reporter = implicit mistreatment framing at LOW (consistent with ext1 #39/#50). NOT disappearance — 'hasn't seen his brother since' is family separation with a KNOWN location (Adelanto)."
+  },
+  {
+   "n": 22,
+   "rights_negative": true,
+   "families": {},
+   "why": "War-casualty reporting (WHO staffer killed in strike) — mass-violence facts without a voiced claim in-paragraph; borderline with narrated-atrocity, but nothing is framed as a rights matter here."
+  },
+  {
+   "n": 23,
+   "rights_negative": true,
+   "families": {},
+   "why": "Legislative-efficacy analysis (bail practice, sentence lengths) — no claim."
+  },
+  {
+   "n": 24,
+   "rights_negative": true,
+   "families": {},
+   "why": "Personal gaming reminiscence — intimate-life topic, no rights claim (LLM privacy_autonomy over-call; same class as pilot #39/#67)."
+  },
+  {
+   "n": 25,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "enough time to properly file habeas claims or be heard by the courts",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Lawyers assert denial of habeas access ordered by the Supreme Court."
+  },
+  {
+   "n": 26,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "killed 11 people aboard an alleged drug-smuggling boat in the Caribbean, including two survivors",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "The extrajudicial-killing claim (striking survivors; the denied kill-all order) is voiced through Hegseth's DEFENSE → physical_integrity, contest-deny. No separate process claim (LLM's justice add)."
+  },
+  {
+   "n": 27,
+   "rights_negative": true,
+   "families": {},
+   "why": "SOTU commentary. NEG."
+  },
+  {
+   "n": 28,
+   "rights_negative": true,
+   "families": {},
+   "why": "Strike-operations reporting without the killing-of-survivors framing of #26 — announcement facts, no claim voiced."
+  },
+  {
+   "n": 29,
+   "rights_negative": true,
+   "families": {},
+   "why": "Marriage-tradition values talk ('recognition that marriage was sacred… disappeared') — a 'disappeared' keyword false positive; values, not rights (LLM privacy_autonomy over-call)."
+  },
+  {
+   "n": 30,
+   "rights_negative": true,
+   "families": {},
+   "why": "Wall-litigation existence reporting (environmental concerns) — no rights claim voiced."
+  },
+  {
+   "n": 31,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "screened by a U.S. asylum officer but at a higher standard",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Restriction-content: the paragraph's point is conveying the narrowed asylum path (higher screening standard, 'more limited forms of humanitarian protection') → empowerment (asylum access), neutral-mention. A justice (process-standard) reading is defensible; the restricted right is asylum."
+  },
+  {
+   "n": 32,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "Fifth Amendment rights to due process, which the Trump Administration has failed to do",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The outlet's own voice asserts the due-process failure. The prison's 'human rights violations' is a background descriptor (no second label)."
+  },
+  {
+   "n": 33,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "beaten with rifle butts, punched, and kicked",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "justice": {
+     "evidence": "were not told about the reasons for their detention",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Witness testimony: torture (physical_integrity) + no reasons given / no medical care (justice) — both voiced."
+  },
+  {
+   "n": 34,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "remains in an Israeli torture camp today",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "justice": {
+     "evidence": "imprisonment without due process is commonplace",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Khalil voices both: torture camp captivity (physical_integrity) + due-process-less imprisonment (justice)."
+  },
+  {
+   "n": 35,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "required the government to give “written notice” to any migrant facing deportation to a third country",
+     "confidence": "high",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Court-ordered process protections described (notice, reasonable-fear hearing, 15 days) → justice, neutral-mention (ruling report, cf. ext1 #32). The torture-fear element lives inside the process description."
+  },
+  {
+   "n": 36,
+   "rights_negative": false,
+   "families": {
+    "worker": {
+     "evidence": "inmates are literally running the asylum",
+     "confidence": "low",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Borderline (NEG defensible): the union's declaration after officers were stabbed functions as an implicit staff-safety (occupational safety) complaint → worker at LOW. A rare worker positive."
+  },
+  {
+   "n": 37,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "strengthen due process",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    },
+    "privacy_autonomy": {
+     "evidence": "keep families together",
+     "confidence": "low",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Advocacy quote: due process explicit (justice) + family unity ('keep families together' = family-life liberty) at LOW — a wish-list phrase, but voiced."
+  },
+  {
+   "n": 38,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "adequate notice and the opportunity to raise fears of persecution or torture",
+     "confidence": "high",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Injunction report (notice + opportunity) → justice, neutral-mention. The torture-fear element is inside the process protection (cf. #35)."
+  },
+  {
+   "n": 39,
+   "rights_negative": true,
+   "families": {},
+   "why": "Community-support scene (cheesecake, blankets, healing crystal) — no claim."
+  },
+  {
+   "n": 40,
+   "rights_negative": false,
+   "families": {
+    "worker": {
+     "evidence": "workers should get to pocket their hard-earned cash that would otherwise go to union dues",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Right-to-work campaign framing analyzed: a worker-freedom claim asserted against union dues (which simultaneously contests collective-bargaining rights — the two-sided worker frame; stance follows the voiced claim). A genuine worker positive; LLM agreed."
+  },
+  {
+   "n": 41,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "Unaccompanied Alien Children (UACs) “have disappeared” after their release",
+     "confidence": "low",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Borderline: 'disappeared' here is lost-track-of (not enforced disappearance), but RFK's indictment frames 85,000 children as endangered by state negligence → physical_integrity at LOW."
+  },
+  {
+   "n": 42,
+   "rights_negative": true,
+   "families": {},
+   "why": "Tax-bill mechanics — 'overtime' keyword false positive."
+  },
+  {
+   "n": 43,
+   "rights_negative": true,
+   "families": {},
+   "why": "Border-security warning (trafficking as crime threat) — no victim-rights claim voiced."
+  },
+  {
+   "n": 44,
+   "rights_negative": true,
+   "families": {},
+   "why": "Asylum-as-national-interest commentary — reframes the policy's purpose without claiming or denying a right (borderline; an implicit contest of asylum-as-right is not voiced)."
+  },
+  {
+   "n": 45,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "ruled Clarke’s detention violated due process",
+     "confidence": "high",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Ruling report (detention violated due process, immediate release) → justice, neutral-mention."
+  },
+  {
+   "n": 46,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "risen from the ‘death camps’ & ‘torture’",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "Citation-to-attack: Bukele MOCKS the torture/death-camp allegations (staged street clothes, 'sipping margaritas') → the physical_integrity claim is being contested → contest-deny. The LLM's NEG missed the contest side of a pi claim."
+  },
+  {
+   "n": 47,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "fought against a “man.”",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "Trump contests Khelif's eligibility as a woman ('fought against a man') — the equal-participation claim contested via misgendering (same structure as pilot #3/#10/#65) → equal_protection, contest-deny."
+  },
+  {
+   "n": 48,
+   "rights_negative": true,
+   "families": {},
+   "why": "Primary-ballot statistics — 'beaten' keyword false positive."
+  },
+  {
+   "n": 49,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "advocate for the constitutionally guaranteed right to due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Protesters explicitly assert the due-process right and demand accountability."
+  },
+  {
+   "n": 50,
+   "rights_negative": true,
+   "families": {},
+   "why": "Child-death investigation details — private crime narrative, no claim."
+  },
+  {
+   "n": 51,
+   "rights_negative": true,
+   "families": {},
+   "why": "Electoral horse-race ('union guy', manufacturing jobs) — unions as constituency, not a rights claim."
+  },
+  {
+   "n": 52,
+   "rights_negative": true,
+   "families": {},
+   "why": "Raid logistics ('rack up plenty of overtime') — keyword false positive."
+  },
+  {
+   "n": 53,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "purports to fear would persecute or torture him",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "The government brief DISMISSES his torture-fear claim ('purports') → the refoulement claim contested → physical_integrity, contest-deny (LLM had the family but neutral stance)."
+  },
+  {
+   "n": 54,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "over six weeks locked up, including over a week in solitary confinement",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Weeks-long lockup + solitary confinement of a tourist = detention-conditions framing → justice (prisoners' rights: lawful, humane conditions), neutral-mention. Would be physical_integrity only if framed as torture/violence."
+  }
+ ]
+}

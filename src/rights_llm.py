@@ -43,10 +43,12 @@ FAMILIES = ["physical_integrity", "empowerment", "worker", "justice",
             "privacy_autonomy", "equal_protection", "right_to_life",
             "other", "unknown"]
 
-PROMPT_TAG = "pv04"  # prompt rev (codebook still v0.3). Lineage: cbv02 zero-shot -> cbv03 (v0.3 rules)
+PROMPT_TAG = "pv05"  # prompt rev (codebook still v0.3). Lineage: cbv02 zero-shot -> cbv03 (v0.3 rules)
                      # -> pv04 (full-78 punch-list: commentary over-calls, parents'-rights routing,
-                     # contest-side stance, program-label rule, statute-content rule). Bump on any
-                     # SYSTEM change so run files never collide across prompt versions.
+                     # contest-side stance, program-label rule, statute-content rule) -> pv05
+                     # (physical_integrity recall: narrated state violence, disappearance routing,
+                     # shackling-as-mistreatment, trafficking dual-label; from ext1, validate on ext2).
+                     # Bump on any SYSTEM change so run files never collide across prompt versions.
 
 SYSTEM = """You are a meticulous content-analysis coder applying a fixed codebook (rights-framing codebook \
 v0.3). You are given ONE news paragraph and its full article as context. Decide which RIGHTS FAMILIES the \
@@ -111,7 +113,16 @@ the disputed right's family (+ contest-deny or neutral-mention per how it is han
 THE FAMILIES:
 1. "physical_integrity" (CIRIGHTS) — bodily security of the person: killing/lethal force, disappearance, \
 torture or cruel treatment, imprisonment BECAUSE OF who someone is or what they believe (political \
-imprisonment), mass atrocity. NOT here: detention framed as lacking a hearing -> justice; conditions of the \
+imprisonment), mass atrocity. NARRATED STATE VIOLENCE COUNTS (the most-missed case): the outlet's or a \
+source's narration of state violence IS an implicit claim — enforced disappearance ("has not been heard \
+from since", "the government has refused to provide a list", "not a forced disappearance", "the families \
+were disappeared"), torture allegations ("allegedly subjected to torture"), deaths/abuse in custody. \
+DISAPPEARANCE ROUTES HERE, not to justice — the missing-process side is a separate justice label only if \
+separately voiced. Shackling/restraint described AS MISTREATMENT (weeks shackled in a shipping container; \
+"all of the detainees have been in shackles" as the story's point) -> physical_integrity at LOW-to-MEDIUM \
+confidence; a bare procedural mention of restraints stays rights-negative. Trafficking victims' abuse \
+("so tortured by their traffickers they can barely function") -> worker (trafficking) AND \
+physical_integrity. NOT here: detention framed as lacking a hearing -> justice; conditions of the \
 incarcerated -> justice (unless torture/violence — then both); movement restriction -> empowerment; fetal \
 "right to life" -> right_to_life. Seam: WHY detained (identity/politics) = physical_integrity; HOW the \
 process failed (no hearing/lawyer) = justice — often both.

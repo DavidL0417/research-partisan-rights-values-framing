@@ -36,6 +36,7 @@ import config  # noqa: E402
 
 PARAGRAPHS = config.REPO_ROOT / "data" / "processed" / "paragraphs.parquet"
 PILOT = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_instances.json"
+EXT1 = config.REPO_ROOT / "data" / "pilot" / "rights_ext1_instances.json"
 OUT = config.REPO_ROOT / "data" / "pilot" / "rights_ext1_instances.json"
 
 SEEDS = {
@@ -55,7 +56,11 @@ SEEDS = {
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n-per-cell", type=int, default=9, help="per family per pole")
+    ap.add_argument("--n-worker", type=int, default=9, help="per pole")
+    ap.add_argument("--n-physint", type=int, default=9, help="per pole")
+    ap.add_argument("--n-justice", type=int, default=9, help="per pole")
+    ap.add_argument("--exclude", nargs="*", default=[str(PILOT), str(EXT1)],
+                    help="instance JSONs whose articles to exclude")
     ap.add_argument("--min-words", type=int, default=25)
     ap.add_argument("--max-words", type=int, default=90)
     ap.add_argument("--seed", type=int, default=43)
@@ -63,7 +68,11 @@ def main():
     args = ap.parse_args()
     rnd = random.Random(args.seed)
 
-    used = {x["uuid"] for x in json.loads(PILOT.read_text())["instances"]}
+    used = set()
+    for f in args.exclude:
+        p = pathlib.Path(f)
+        if p.exists():
+            used |= {x["uuid"] for x in json.loads(p.read_text())["instances"]}
     tbl = pq.read_table(PARAGRAPHS,
                         columns=["uuid", "para_idx", "text", "n_words",
                                  "boilerplate", "issue", "pole"])
@@ -72,33 +81,40 @@ def main():
             if args.min_words <= r["n_words"] <= args.max_words
             and not r["boilerplate"] and r["pole"] in ("left", "right")
             and r["uuid"] not in used]
-    print(f"[rights-ext] {len(elig):,} eligible paragraphs (pilot articles excluded)")
+    print(f"[rights-ext] {len(elig):,} eligible paragraphs "
+          f"({len(used)} prior articles excluded)")
 
+    per_fam = {"worker": args.n_worker, "physical_integrity": args.n_physint,
+               "justice": args.n_justice}
     taken_uuids: set[str] = set()
+    taken_texts: set[str] = set()  # syndicated boilerplate recurs verbatim across outlets
     instances = []
     for fam, rx in SEEDS.items():
+        n_cell = per_fam[fam]
         for pole in ("left", "right"):
             cands = [r for r in elig if r["pole"] == pole and rx.search(r["text"])]
             rnd.shuffle(cands)
             got = 0
             for r in cands:
-                if got >= args.n_per_cell:
+                if got >= n_cell:
                     break
-                if r["uuid"] in taken_uuids:
+                key = " ".join(r["text"].lower().split())
+                if r["uuid"] in taken_uuids or key in taken_texts:
                     continue
                 taken_uuids.add(r["uuid"])
+                taken_texts.add(key)
                 instances.append({"uuid": r["uuid"], "para_idx": r["para_idx"],
                                   "issue": r["issue"], "pole": pole, "kind": "ext:" + fam})
                 got += 1
-            if got < args.n_per_cell:
-                print(f"[rights-ext] WARNING — {fam}/{pole}: only {got}/{args.n_per_cell}")
+            if got < n_cell:
+                print(f"[rights-ext] WARNING — {fam}/{pole}: only {got}/{n_cell}")
 
     rnd.shuffle(instances)
     out = {"_about": "Gold-extension batch 1: ENRICHED cells for the rare families "
                      "(worker/physical_integrity/justice), keyword-seeded, left/right balanced, "
                      "pilot articles excluded. Per-family validation only — NOT prevalence. "
                      "`kind` = which seed drew it (never shown to coders).",
-           "seed": args.seed, "n_per_cell": args.n_per_cell, "instances": instances}
+           "seed": args.seed, "n_per_cell": per_fam, "instances": instances}
     outp = pathlib.Path(args.out)
     if not outp.is_absolute():
         outp = config.REPO_ROOT / outp

@@ -1,0 +1,797 @@
+{
+ "model_requested": "gpt-5-nano-2025-08-07",
+ "model_resolved": "gpt-5-nano-2025-08-07",
+ "prompt_tag": "pv05",
+ "results": [
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "\u201cpreparing\u201d to shield their children and parishioners from ICE activities as best they can.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph depicts actors preparing to protect private life/decisions from government intrusion, invoking privacy_autonomy.",
+   "n": 1,
+   "uuid": "9113db00-d9aa-11ef-b9de-a102f393b136",
+   "para_idx": 11,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes a murder case and its relation to a bill but does not itself assert, defend, or contest any rights claim.",
+   "n": 2,
+   "uuid": "89dfe260-da1a-11ee-84a8-25e453d55c94",
+   "para_idx": 5,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "Once detainees arrived at the camp, they essentially disappeared.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "Describes detainees disappearing and government information withholding, signaling due-process/transparency rights concerns.",
+   "n": 3,
+   "uuid": "1701eb00-a39d-11f0-9a33-2d93dc900e1b",
+   "para_idx": 75,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "what Trump\u2019s critics view as \u201cauthoritarian\u201d actions that unfairly target noncriminal immigrants with raids and deportations that lack proper due process.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph reports a critics' claim that deportations lack due process, invoking the justice/right-to-due-process frame.",
+   "n": 4,
+   "uuid": "7bf674b0-4568-11f0-876a-09a0de2d878e",
+   "para_idx": 6,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "An officer agreed he had a credible fear of persecution and torture if returned to Guatemala; a judge assented as well and granted him withholding of removal to that country.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "Describes immigration proceedings and due-process outcomes (credible fear finding and withholding of removal), signaling a justice-rights frame in the paragraph.",
+   "n": 5,
+   "uuid": "4ba76e90-3cd5-11f0-ba41-07ec5683ef87",
+   "para_idx": 3,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "the type of extralegal kidnapping used by Latin American military juntas.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    },
+    "justice": {
+     "evidence": "For much of Sunday, neither his lawyers nor his wife knew where he was.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph portrays detainment without knowledge of the person\u2019s location as a hallmark of dictatorship and extralegal kidnapping, invoking rights to due process and bodily security.",
+   "n": 6,
+   "uuid": "c8531940-fe2c-11ef-a383-3b7622853217",
+   "para_idx": 4,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "no due process because of an error,",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph directly asserts a denial of due process, invoking the justice/fair process right.",
+   "n": 7,
+   "uuid": "a2a48760-2794-11f0-8298-adcef81f873f",
+   "para_idx": 11,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "\u201cactively looking at\u201d suspending habeas corpus",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph reports an official claim to suspend habeas corpus, framing it as a justice/due-process issue.",
+   "n": 8,
+   "uuid": "48fd57c0-3633-11f0-8298-adcef81f873f",
+   "para_idx": 3,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "to target pro-Palestinian non-citizens \u201cprimarily on account of the First Amendment protected political speech.\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    },
+    "equal_protection": {
+     "evidence": "to target pro-Palestinian non-citizens \u201cprimarily on account of the First Amendment protected political speech.\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts government targeting of non-citizens for First Amendment speech, invoking empowerment rights and equal_protection implications.",
+   "n": 9,
+   "uuid": "d2f87fa0-9e3d-11f0-8703-dd10f4052500",
+   "para_idx": 7,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "Attorneys accuse ICE, DHS and U.S. Customs and Border Protection of violating detainees' Fifth Amendment right to due process and First Amendment right to legal counsel,",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph explicitly asserts rights claims (due process and the right to counsel) and advocates for action to address them, framing a justice/fair-process rights claim.",
+   "n": 10,
+   "uuid": "1166b6c0-b66d-11f0-9e70-41343e2d53e9",
+   "para_idx": 6,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes violent events but does not frame a rights claim related to immigration, reproductive rights, or LGBTQ rights.",
+   "n": 11,
+   "uuid": "e0a16910-2209-11f0-8d36-4d74540cea04",
+   "para_idx": 12,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "\"Never before has the federal government moved noncitizens apprehended and detained in the United States on civil immigration charges to Guantanamo,\" the American Civil Liberties Union (ACLU) and other advocates allege in a complaint filed Saturday in U.S. District Court for the District of Columbia. \"Nor is there any legitimate reason to do so now.\"",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "Advocates claim the government moved detainees to Guantanamo unlawfully, framing it as a due\u2011process/justice issue.",
+   "n": 12,
+   "uuid": "c535d4d0-f7b7-11ef-b8ba-7f1fe4beea73",
+   "para_idx": 1,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "\"We saw severe overcrowding during the Trump administration and that severe overcrowding caused lost lives,\" Escobar said during a press call with reporters Friday. \"Children died in custody during the Trump administration, they died of flu-like infections and not being treated ... but it came from severe overcrowding.\"",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph explicitly frames detainee deaths and illness in custody as a consequence of overcrowding, framing bodily safety/physical integrity as at stake.",
+   "n": 13,
+   "uuid": "9f39d530-f118-11ed-8c3f-5565fe4b4569",
+   "para_idx": 33,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph only states a factual backlog in immigration court with no rights claim or framing.",
+   "n": 14,
+   "uuid": "afb64750-cef6-11ef-9d21-55c6080338aa",
+   "para_idx": 15,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "The ruling overturned a federal judge\u2019s order that required the government to give deportees a fair chance to argue their case before being sent to such places.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames due-process rights in immigration as a rights claim by describing deportations without due process protections.",
+   "n": 15,
+   "uuid": "e4e62520-5110-11f0-91c3-07017e93751b",
+   "para_idx": 1,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "a new law against interference with immigration officers, arguing it is so broadly written that it impedes on free speech.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph reports a rights claim asserting that a law restricting interference with immigration officers undermines free speech, a civil-liberties claim under the empowerment family.",
+   "n": 16,
+   "uuid": "73bc71e0-d056-11f0-992d-9df5ef8cad0e",
+   "para_idx": 24,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "The protection Trump has threatened to eliminate includes migrants' abilities to apply for asylum, and laws that prohibit migrants from being removed from the U.S. if their lives or freedom are under threat",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames asylum protections and the ability to seek asylum as a rights claim under immigration law, analyzed here as a due-process/justice concern.",
+   "n": 17,
+   "uuid": "73427b10-e281-11ef-be40-6180658d690c",
+   "para_idx": 8,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "transnationally disappearing people into prisons where they are subject to torture and held incommunicado",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    },
+    "justice": {
+     "evidence": "cutting them off from legal counsel and community support",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    },
+    "privacy_autonomy": {
+     "evidence": "where their whereabouts can be vanished from the ICE database at will",
+     "confidence": "medium",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph describes enforced disappearances and related abuses, invoking rights concerns in bodily integrity, due process, and information/privacy.",
+   "n": 18,
+   "uuid": "545e46b0-9eb1-11f0-b73d-65ada6149cd8",
+   "para_idx": 6,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "you can come here and apply for asylum,",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts that law allows people fleeing terror or torture to apply for asylum, framing asylum access as a civil/immigration liberty within the empowerment rights family.",
+   "n": 19,
+   "uuid": "c55dc560-5510-11f0-91c3-07017e93751b",
+   "para_idx": 2,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "dragged to the showers by two white male officers, beaten and kicked until I was bleeding inside and out, and dumped naked back in my cell.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    },
+    "justice": {
+     "evidence": "I was told that the officers involved could not be disciplined because the assault was not captured on camera.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    },
+    "privacy_autonomy": {
+     "evidence": "dumped naked back in my cell.",
+     "confidence": "medium",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    },
+    "empowerment": {
+     "evidence": "Once again, my own voice was ignored and silenced.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts violations of bodily integrity, due process, privacy, and speech rights in prison.",
+   "n": 20,
+   "uuid": "5c6b2370-ebb4-11ee-a2df-111661c46e02",
+   "para_idx": 8,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes a detention event (including shackling) without asserting, defending, or contesting a specific right; it is descriptive/reporting rather than rights framing.",
+   "n": 21,
+   "uuid": "2bdecdd0-5f5b-11f0-91c3-07017e93751b",
+   "para_idx": 10,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph reports a killing without articulating or framing a rights claim.",
+   "n": 22,
+   "uuid": "307acf30-895e-11ee-8b13-25674a5a9e48",
+   "para_idx": 3,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph does not frame a rights claim; it only cites practical/legal process considerations to argue the policy would be ineffective.",
+   "n": 23,
+   "uuid": "f2b60b10-9077-11f0-8e79-59950a1e46d7",
+   "para_idx": 10,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "I could profess my attraction for women or my desire to present more masculinely and no one could judge me.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph centers on private self-expression of gender and sexual orientation and asserts a need for nonjudgmental space, anchoring to privacy/autonomy.",
+   "n": 24,
+   "uuid": "b9dd43b0-a2a6-11ed-8298-a7f0c946f472",
+   "para_idx": 11,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "had not provided their clients or others held at Bluebonnet with enough time to properly file habeas claims or be heard by the courts, as ordered by the Supreme Court.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "Paragraph frames due-process/fair-hearing rights as at issue, citing lawyers' assertion.",
+   "n": 25,
+   "uuid": "e8baf2d0-1c76-11f0-8d36-4d74540cea04",
+   "para_idx": 5,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "All of them constitute murder because none of the victims, whether or not they were smuggling illegal narcotics, posed an imminent threat to life.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": false
+    },
+    "justice": {
+     "evidence": "the strikes have been illegal under domestic and international law.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": false
+    }
+   },
+   "rationale": "The paragraph reports on state killings and Amnesty's claim that they were murder and illegal under law, framing bodily integrity and legal-justice concerns as rights issues.",
+   "n": 26,
+   "uuid": "2e83e6e0-d46f-11f0-94d6-67d0c032c0b8",
+   "para_idx": 0,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph contains no rights claim or framing; it merely notes a public conversation at the State of the Union.",
+   "n": 27,
+   "uuid": "62b23010-dd6e-11ee-a53f-911693aa180a",
+   "para_idx": 8,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "No rights claim is voiced in this paragraph; it reports on security actions rather than rights.",
+   "n": 28,
+   "uuid": "b6c09e50-bcb3-11f0-abf4-956e50f58ac1",
+   "para_idx": 12,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "\"That recognition that marriage was sacred was a really powerful thing that held a lot of families together and when it disappeared, unfortunately a lot of kids suffered,\" he added.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts the private, personal significance of marriage for family stability and child welfare.",
+   "n": 29,
+   "uuid": "3e297f00-a041-11ef-9f64-25674a5a9e48",
+   "para_idx": 14,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph mentions opposition arguments and lawsuits but does not itself assert or defend a specific rights claim.",
+   "n": 30,
+   "uuid": "9c96aa90-4c80-11f0-82d4-03e13e6fad94",
+   "para_idx": 11,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "anyone who expresses that fear or intention to seek asylum will be screened by a U.S. asylum officer but at a higher standard than what is currently used.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph describes a procedural change to asylum screening, invoking fair-process/justice concerns rather than substantive rights.",
+   "n": 31,
+   "uuid": "a37c9a70-22b2-11ef-903c-c36dd775b79c",
+   "para_idx": 7,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "as long as each person was afforded their Fifth Amendment rights to due process, which the Trump Administration has failed to do.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph centers on due process (a justice-right) and states the administration failed to provide it.",
+   "n": 32,
+   "uuid": "ef196840-1df8-11f0-affc-2790725c3c39",
+   "para_idx": 3,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "Urodlivichenko said that other men brought to the cell had been beaten with rifle butts, punched, and kicked and had their heads covered in bags.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    },
+    "justice": {
+     "evidence": "Detainees received little to no medical treatment and were not told about the reasons for their detention, he said.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "Paragraph describes detainee beatings and denial of medical care and information about detention, signaling rights violations in bodily integrity and due-process.",
+   "n": 33,
+   "uuid": "3cd204c0-d9b8-11ed-a7c1-89742e059430",
+   "para_idx": 100,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "\"taken captive by the Israeli military on December 27 and remains in an Israeli torture camp today.\"",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    },
+    "justice": {
+     "evidence": "\"For Palestinians, imprisonment without due process is commonplace.\"",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts violations of due process and claims of torture/imprisonment, invoking justice and physical_integrity rights.",
+   "n": 34,
+   "uuid": "d98a2040-04c2-11f0-b1c7-ed3623f3fa79",
+   "para_idx": 17,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "\"written notice\" to any migrant facing deportation to a third country. They would then have a chance to voice a \u201creasonable fear\u201d of torture. Then, if the government found that they had failed to demonstrate such a fear, they would have \u201ca minimum of 15 days\u201d to challenge the legality of their deportations in court.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "Describes a judge's order guaranteeing due-process protections for deportation proceedings.",
+   "n": 35,
+   "uuid": "45e69ae0-42b5-11f0-8566-d7b50fdd732d",
+   "para_idx": 32,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph centers on a prison attack and internal union commentary, with no explicit or implicit rights claim framed around immigration, reproductive, or LGBTQ rights.",
+   "n": 36,
+   "uuid": "e7fb9140-76b0-11ef-b6d2-95a5e9f487ef",
+   "para_idx": 0,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "strengthen due process and keep families together.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    },
+    "privacy_autonomy": {
+     "evidence": "keep families together.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph calls for stronger due process in immigration policy and keeping families together, invoking justice and family-life/privacy autonomy concepts.",
+   "n": 37,
+   "uuid": "d60d2d80-6675-11f0-ba69-c7e7c73900dd",
+   "para_idx": 20,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "The judge issued a preliminary injunction requiring that migrants be given adequate notice and the opportunity to raise fears of persecution or torture before being deported to third countries.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames migrants' due-process rights in immigration deportation and describes a court-ordered protection of those procedures.",
+   "n": 38,
+   "uuid": "6f63d650-3ade-11f0-8d36-4d74540cea04",
+   "para_idx": 6,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph documents acts of support for a cancer patient and contains no rights claims or rights framing.",
+   "n": 39,
+   "uuid": "64f5a800-0385-11f0-83ac-1da9e54b3c9b",
+   "para_idx": 13,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "worker": {
+     "evidence": "that workers should get to pocket their hard-earned cash that would otherwise go to union dues.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames a worker-rights claim\u2014privacy/autonomy over how wages are used in relation to union dues\u2014as a libertarian assertion of economic liberty within the labor rights domain.",
+   "n": 40,
+   "uuid": "0e25bb10-ca33-11ed-8538-b9cb17da0cd3",
+   "para_idx": 9,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "\u201chave disappeared\u201d after their release into the United States.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames disappearances and trafficking of unaccompanied children as harm to their physical integrity.",
+   "n": 41,
+   "uuid": "b19af050-491b-11ee-a5f3-e527e8b9d2b0",
+   "para_idx": 0,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph discusses tax policy changes and does not frame any rights claim.",
+   "n": 42,
+   "uuid": "3b4ea150-55f6-11f0-ba69-c7e7c73900dd",
+   "para_idx": 12,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph does not express a rights claim under any defined family; it frames border security and crime risk as a policy issue rather than a rights assertion.",
+   "n": 43,
+   "uuid": "92bb6eb0-75cc-11ef-bbe0-65740838b490",
+   "para_idx": 13,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph discusses immigration policy and national-interest justification, but does not assert, defend, or contest a rights claim.",
+   "n": 44,
+   "uuid": "e7145080-080d-11ef-bffe-912e264d8875",
+   "para_idx": 18,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "detention violated due process",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames a due-process rights claim about detention.",
+   "n": 45,
+   "uuid": "f4fae630-df40-11f0-8132-955b993fbf38",
+   "para_idx": 13,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes propaganda and custody stances without voicing or contesting any specific rights claim.",
+   "n": 46,
+   "uuid": "b4ad7f90-1d6f-11f0-a952-adb315f9bc11",
+   "para_idx": 2,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "saying \u201cthis beautiful young woman from Italy\u201d fought against a \u201cman.\u201d",
+     "confidence": "medium",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames a gender-identity in women's sports as a rights issue by reporting Trump's claim that a female athlete fought a man.",
+   "n": 47,
+   "uuid": "c9959940-72e0-11ef-b0fc-5521e2b0b0e3",
+   "para_idx": 5,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph offers a turnout statistic with no rights framing or claims.",
+   "n": 48,
+   "uuid": "e8db84b0-dec8-11ee-a172-2df4a8a39e43",
+   "para_idx": 19,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "the constitutionally guaranteed right to due process",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts and defends due process as a constitutional right, framing it as a justice issue.",
+   "n": 49,
+   "uuid": "8a08fe00-1dfa-11f0-8298-adcef81f873f",
+   "para_idx": 2,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "Paragraph reports on alleged child abuse and custody history but does not frame any rights claim or invoke a rights-based argument.",
+   "n": 50,
+   "uuid": "73689cd0-fe71-11ef-98af-35c41522dd55",
+   "para_idx": 8,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph discusses union support and manufacturing job counts with no rights-based framing.",
+   "n": 51,
+   "uuid": "36d55e00-80ba-11ef-a4d3-61b83b342ec3",
+   "para_idx": 37,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph notes ICE overtime during raids but does not articulate or invoke a rights claim.",
+   "n": 52,
+   "uuid": "345f6870-db71-11ef-b391-0d346e1dd3b3",
+   "para_idx": 5,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "\u201cAlthough Petitioner has identified more than twenty countries that he purports to fear would persecute or torture him if he were removed there, Liberia is not on that list.\u201d",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph reports a petitioner's claim that deportation to certain countries could expose him to persecution or torture, invoking bodily integrity concerns in immigration policy.",
+   "n": 53,
+   "uuid": "22f26d60-b192-11f0-a761-954818e9cff5",
+   "para_idx": 6,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph merely states that the person was detained and held in solitary confinement without asserting or defending a specific rights claim.",
+   "n": 54,
+   "uuid": "8f1eded0-060a-11f0-ae9c-25e453d55c94",
+   "para_idx": 6,
+   "issue": "immigration"
+  }
+ ]
+}

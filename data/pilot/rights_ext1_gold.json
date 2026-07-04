@@ -1,5 +1,5 @@
 {
- "_about": "Gold for extension batch 1 (54 enriched items, rare-family cells; codebook v0.3). PROVENANCE: LLM-assisted human coding - coded by Claude Fable 5 (claude-fable-5, max reasoning effort) as adjudicating co-coder, 2026-07-04, PENDING David's review. Enriched cells: per-family P/R/F1 only, NOT prevalence. Per-item rationale in 'why'.",
+ "_about": "Gold for extension batch 1 (54 enriched items, rare-family cells; codebook v0.3). PROVENANCE: LLM-assisted human coding - coded by Claude Fable 5 (claude-fable-5, max reasoning effort) as adjudicating co-coder, 2026-07-04, APPROVED by David 2026-07-04 (LOCKED). Enriched cells: per-family P/R/F1 only, NOT prevalence. Per-item rationale in 'why'.",
  "prefill_version": 1,
  "items": [
   {

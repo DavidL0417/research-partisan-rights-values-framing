@@ -153,17 +153,18 @@ ideologically different U.S. news outlets frame the same policy controversies th
   **Next: extend the gold ~40–60 items, targeted oversample of the rare CIRIGHTS families (same
   LLM-assisted protocol, David pre-approved) → per-family F1 with power → Stage-1 plan (gated on Nisbet
   Q1–Q2).**
-- **RIGHTS GOLD EXTENSION BATCH 1 CODED + COMBINED F1 (2026-07-04):** `sample_rights_ext.py` → 54
-  keyword-enriched items (worker/phys-int/justice × pole, pilot articles excluded); co-coder coded all
-  54 (**PENDING David's review** — `data/pilot/rights_ext1_gold.json`, answer key
-  `results/rights_ext1_coder.html`, key `rights_ext1`). Yield: justice 21 / phys-int 14 positives;
-  **worker still only 2 — worker framing is genuinely rare in this corpus** (finding, not a bug). nano
-  pv04 out-of-sample on ext: 63% exact, Jaccard 0.69, stance 74%. **Combined per-family F1 (n=132):
-  privacy_autonomy .89, justice .83, equal_protection .73, physical_integrity .50 — pi RECALL 0.36 is
-  the model's real weak spot (under-calls narrated state violence: disappearances, shackling,
-  trafficking), invisible before the extension.** Next: David reviews ext gold (why-notes flag
-  borderlines #9 #39 #44 #45 #50) → prompt pv05 targeting pi recall, validated on a FRESH batch (no
-  re-tuning on these 132) → numbers to Nisbet package.
+- **RIGHTS GOLD EXTENSIONS + PILOT PHASE CONCLUDED (2026-07-04):** ext1 (54 enriched items,
+  worker/phys-int/justice) coded + **LOCKED** (David approved); found pi recall 0.36 = the model's weak
+  spot; **worker framing genuinely rare in this corpus** (4 positives across 186 enriched items —
+  finding, not a bug). → **Prompt pv05** (narrated state violence, disappearance→pi routing; changelog):
+  pi F1 .50→.64, justice .83→.89 on known 132, no pilot regression. → **ext2 (54, pi-heavy, drawn
+  post-pv05 = true out-of-sample; text-dedup in sampler): 65% exact, Jaccard 0.73** — pi precision .94
+  held, recall 0.53 (disappearance-misroute persists; pv06 candidate, needs ext3). **GRAND TABLE
+  (pv05, n=186): justice .85 (n=41), privacy_autonomy .75 (23), pi .68 (30), equal_protection .65 (14),
+  empowerment .57 (10), macro-F1 .69**; NEG ≈ 50% of gold. **Escalation tested + REJECTED: gpt-5-mini
+  worse everywhere on family sets (ext1 48% vs nano 70%) — nano stands, replicating stance-track.**
+  ext2 gold PENDING David's review (`results/rights_ext2_coder.html`, borderlines #21 #22 #36 #41 #44).
+  **Numbers package for Nisbet READY (triage doc addendum 4). Stage-1 plan gated on Nisbet Q1–Q2 only.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
