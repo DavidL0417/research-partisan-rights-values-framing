@@ -5,6 +5,33 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## rights prompt — pv05 (prompt-only; codebook stays v0.3) + model escalation test · 2026-07-04
+
+**What changed (in `src/rights_llm.py` SYSTEM, tag `pv05`):** physical_integrity recall fixes from the
+ext1 validation — ① narrated-state-violence rule (the outlet's/a source's narration of state violence IS
+an implicit claim: disappearances, torture allegations, deaths/abuse in custody); ② **disappearance
+routes to physical_integrity, not justice** (the missing-process side is a separate justice label only if
+separately voiced); ③ shackling/restraint described as mistreatment → pi at low-to-medium (bare
+procedural restraint = rights-negative); ④ trafficking victims' abuse → worker AND physical_integrity.
+
+**Why (triage cause: prompt):** ext1 exposed pi recall 0.36 — the model under-called narrated state
+violence and misrouted disappearance claims to justice.
+
+**Evidence:** regression on the known 132: pilot unchanged (78%/0.79); ext1 63→70% exact, stance 74→88%;
+per-family pi F1 .50→.64, justice .83→.89 (misroute fps removed), modest pa/ep precision cost. **True
+out-of-sample validation (ext2, 54 pi-heavy items drawn AFTER pv05 was written): 65% exact, Jaccard
+0.73** — pi precision .94 held (crime-narrative / colloquial-'disappeared' traps correctly NEG'd), recall
+0.53 (the misroute partially persists: pv06 candidate, requires an ext3 to validate — parked, diminishing
+returns). Grand combined (n=186): justice .85, privacy_autonomy .75, pi .68, macro-F1 .69; full table in
+the triage doc addendum 4.
+
+**Model escalation tested and REJECTED (per the locked cheap-first policy):** gpt-5-mini, same prompt,
+all 186 gold — worse on family sets on every set (pilot 76 vs 78; ext1 **48 vs 70**; ext2 61 vs 65;
+better only on stance agreement). Replicates the stance-track finding (2026-06-25). **gpt-5-nano-2025-08-07
+stands as the rights-arm classifier.**
+
+---
+
 ## rights prompt — pv04 (prompt-only; codebook stays v0.3) · 2026-07-03
 
 **What changed (in `src/rights_llm.py` SYSTEM, tag `pv04`):** the full-78 punch-list — ① a
