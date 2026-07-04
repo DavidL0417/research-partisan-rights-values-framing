@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -41,8 +42,10 @@ FAMILIES = ["physical_integrity", "empowerment", "worker", "justice",
             "privacy_autonomy", "equal_protection", "right_to_life",
             "other", "unknown"]
 
+PROMPT_TAG = "cbv03"  # bump in lockstep with codebook/rights_codebook.md (keeps run files per-version)
+
 SYSTEM = """You are a meticulous content-analysis coder applying a fixed codebook (rights-framing codebook \
-v0.2). You are given ONE news paragraph and its full article as context. Decide which RIGHTS FAMILIES the \
+v0.3). You are given ONE news paragraph and its full article as context. Decide which RIGHTS FAMILIES the \
 paragraph invokes — i.e., appeals to, asserts, demands, defends, denies, or contests something AS A RIGHTS \
 MATTER — when framing a U.S. policy controversy (immigration, reproductive rights, or LGBTQ rights). Output \
 strict JSON only.
@@ -59,11 +62,28 @@ privacy_autonomy. Most rights framing in news is implicit — do not require the
 - SALIENCE, NOT VALIDITY OR ENDORSEMENT. You code that a rights claim is made/invoked/contested in the text — \
 not whether it is settled law, and not whether the outlet agrees with it. Dobbs rule: post-Dobbs the \
 abortion-autonomy claim is contested law — STILL code privacy_autonomy when the text invokes it.
+- CLAIM, NOT TOPIC. A family label requires an actor or argument IN THE PARAGRAPH asserting, demanding, \
+defending, denying, or contesting a right. Being ABOUT a rights-adjacent domain is not enough: "loosening \
+labor laws and retiring later" (economic-policy description) is NOT worker; "the graphic novel is found in \
+school libraries" (descriptive fact) is NOT equal_protection; a bill's horse-race or procedural \
+play-by-play is NOT justice.
 - RIGHTS-NEGATIVE. If the paragraph makes NO rights claim at all (pure horse-race/polling, logistics, \
-scene-setting, procedural or legislative play-by-play, a quote with no rights framing) -> \
-"rights_negative": true and "families": {}. A large share of news paragraphs are rights-negative; that is \
-expected and correct. Do NOT stretch a label onto a paragraph because the ARTICLE is about a rights issue — \
-the paragraph itself must make or report a rights claim.
+scene-setting, procedural or legislative play-by-play, legal-fact reporting, a quote with no rights \
+framing) -> "rights_negative": true and "families": {}. A large share of news paragraphs are \
+rights-negative; that is expected and correct. Do NOT stretch a label onto a paragraph because the ARTICLE \
+is about a rights issue — the paragraph itself must make or report a rights claim.
+- THE CONTEST SIDE COUNTS (critical — the most-missed case). A paragraph voicing the JUSTIFICATION FOR \
+RESTRICTING a claim invokes the restricted claim's family with stance="contest-deny" — the claim-holder \
+does not have to speak in the paragraph. Canonical: a governor signing a bill restricting transgender \
+athletes, quoted "ensures fairness and safety in women's sports by maintaining integrity and competitive \
+balance" -> equal_protection, contest-deny (the equal-participation claim is being denied via its \
+counter-justification). Likewise "advocating medical testing" after a trans athlete is stripped of a title \
+-> equal_protection, contest-deny. Before answering rights_negative on a restriction/ban paragraph, ask: \
+whose claim does this restriction deny, and does the paragraph voice that denial or its justification?
+- A FIGHT OVER WHETHER A RIGHT EXISTS IS RIGHTS FRAMING. When the paragraph's dispute is about the right \
+itself ("what's at stake here is not a constitutional right for women but the fate of field hockey"), code \
+the disputed right's family (+ contest-deny or neutral-mention per how it is handled) — do NOT use \
+"unknown" for these; the argument names its own family.
 - IGNORE politics and the outlet entirely. Judge only what this paragraph frames.
 
 THE FAMILIES:
@@ -99,17 +119,24 @@ identity/race/sex/religion/national origin, "equal rights"/"treated the same"/se
 NOT here: workplace discrimination -> worker; women's participation rights & voting equality -> empowerment; \
 the liberty side of the claim -> privacy_autonomy (often both).
 7. "right_to_life" (constitutional) — the asserted fetal/unborn personhood or "right to life" claim (the \
-pro-life counter-frame): "right to life", fetal personhood, "protect the unborn". NOT here: general \
-sanctity-of-life or religious-morality language that asserts no right/personhood -> not a rights label; \
-bodily-autonomy framing -> privacy_autonomy; state killing of BORN persons -> physical_integrity.
+pro-life counter-frame): "right to life", fetal personhood, "protect the unborn". Context-dependent \
+implicit case: "protects every child" spoken AT a pro-life event (March for Life) -> right_to_life with \
+LOW confidence ("every child" includes the unborn there); the same words in a child-welfare story -> no \
+rights label. NOT here: general sanctity-of-life or religious-morality language that asserts no \
+right/personhood -> not a rights label; bodily-autonomy framing -> privacy_autonomy; state killing of BORN \
+persons -> physical_integrity.
 8. "other" — you are confident the paragraph DOES make a rights claim, but it fits none of the seven \
-families (e.g. property rights, gun rights/2nd Amendment, healthcare-as-a-right, states' rights, voting \
-handled above). Name the kind of right inside the evidence field.
+families (e.g. property rights, gun rights/2nd Amendment, healthcare-as-a-right). STATES'-RIGHTS RULE: \
+rights language whose holder is a GOVERNMENT ("Texas' right to act independently", "states' rights") is \
+ALWAYS "other" (note "states-rights" in the evidence field), never a person-rights family like \
+empowerment. Name the kind of right inside the evidence field.
 9. "unknown" — something rights-adjacent may be present but you cannot confidently say it is a rights claim \
-or which family. Use sparingly; prefer a low-confidence family label when you CAN name the family.
+or which family. Use sparingly; prefer a low-confidence family label when you CAN name the family, and \
+never use it for a dispute over a named right (see the fight-over-a-right rule).
 
 PER ASSIGNED LABEL, also output:
-- "evidence": a SHORT quote copied from the paragraph (not the article) that anchors this label.
+- "evidence": a SHORT VERBATIM substring copied character-for-character from the paragraph (never a \
+paraphrase, never from elsewhere in the article) that anchors this label.
 - "confidence": "high" (explicit rights language or unambiguous implicit logic) | "medium" (implicit but a \
 reasonable coder reads it the same way) | "low" (genuinely ambiguous — prefer a low-confidence label over \
 dropping a plausible claim).
@@ -150,6 +177,12 @@ def resolve_instances(limit: int = 0, instances_path=None):
     return out
 
 
+def _norm(s: str) -> str:
+    """Quote/whitespace-normalize for the evidence-in-paragraph check."""
+    s = s.replace("“", '"').replace("”", '"').replace("’", "'").replace("‘", "'")
+    return re.sub(r"\s+", " ", s).strip().strip("\"'")
+
+
 def classify(client, model, inst):
     kwargs = dict(model=model,
                   messages=[{"role": "system", "content": SYSTEM},
@@ -166,6 +199,13 @@ def classify(client, model, inst):
     fams = obj.get("families") or {}
     obj["families"] = {k: v for k, v in fams.items() if k in FAMILIES}
     obj["rights_negative"] = bool(obj.get("rights_negative")) and not obj["families"]
+    # PARAGRAPH-UNIT GUARD: a label whose evidence is not a (normalized) substring of the
+    # paragraph was justified from elsewhere in the article — flag it (round-1 rate ~9%).
+    para_n = _norm(inst["para"])
+    for f, v in obj["families"].items():
+        if isinstance(v, dict):
+            ev = _norm(v.get("evidence") or "")
+            v["evidence_in_para"] = bool(ev) and ev in para_n
     return obj, getattr(resp, "model", model)
 
 
@@ -279,10 +319,16 @@ def main():
     n_err = sum(1 for r in results if r.get("rights_negative") is None)
     if n_err:
         print(f"  [warn] {n_err} calls errored")
+    n_lab = sum(len(r.get("families") or {}) for r in results)
+    n_off = sum(1 for r in results for v in (r.get("families") or {}).values()
+                if isinstance(v, dict) and v.get("evidence_in_para") is False)
+    if n_lab:
+        print(f"  paragraph-unit guard: {n_off}/{n_lab} labels have evidence NOT in the paragraph "
+              f"(justified from the article — inspect in triage)")
 
-    out = config.REPO_ROOT / "data" / "pilot" / f"rights_pilot_llm_{args.model}_zeroshot.json"
+    out = config.REPO_ROOT / "data" / "pilot" / f"rights_pilot_llm_{args.model}_zeroshot_{PROMPT_TAG}.json"
     out.write_text(json.dumps({"model_requested": args.model, "model_resolved": resolved_model,
-                               "results": results}, indent=1))
+                               "prompt_tag": PROMPT_TAG, "results": results}, indent=1))
     print(f"[rights-llm] wrote {out.relative_to(config.REPO_ROOT)}  (resolved model: {resolved_model})")
 
     gold_path = pathlib.Path(args.gold)

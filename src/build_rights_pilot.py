@@ -38,8 +38,8 @@ INSTANCES = config.REPO_ROOT / "data" / "pilot" / "rights_pilot_instances.json"
 OUT = config.REPO_ROOT / "results" / "rights_pilot_coder.html"
 
 # Per-family guidance shown by the (i) icon next to each chip — condensed from
-# codebook/rights_codebook.md §4 (definition, cues, boundary routing, worked
-# examples). Keep in sync with the codebook when it revs.
+# codebook/rights_codebook.md §4/§5 (definition, cues, boundary routing, worked
+# examples). Keep in sync with the codebook when it revs. Currently: v0.3.
 FINFO = {
     "physical_integrity":
         "<b>physical_integrity</b> — bodily security of the person: protection from killing, "
@@ -139,7 +139,12 @@ FINFO = {
         "<span class='ex'><b>Examples:</b> “Denying them the right to marry treats gay couples as "
         "second-class citizens.” · implicit: “Trans students are being singled out and shut out of "
         "programs everyone else can join.” · same-sex marriage is the canonical dual-frame → "
-        "equal_protection + privacy_autonomy.</span>",
+        "equal_protection + privacy_autonomy.</span>"
+        "<span class='rt'><b>v0.3 — the contest side counts:</b> a paragraph voicing the "
+        "<i>justification for restricting</i> the claim invokes this family with stance = "
+        "<b>contest-deny</b> — e.g., a governor signing a trans sports ban: “ensures fairness and safety "
+        "in women's sports” → equal_protection (contest-deny). The claim-holder doesn't have to speak in "
+        "the paragraph.</span>",
     "right_to_life":
         "<b>right_to_life</b> — the asserted fetal/unborn personhood or “right to life” claim: the "
         "pro-life counter-frame to privacy_autonomy. <i>(Asserted &amp; contested, not settled law — "
@@ -151,12 +156,19 @@ FINFO = {
         "right or personhood → not a rights label (or <b>other</b>) · state killing of <i>born</i> "
         "persons (death penalty, custody deaths) → <b>physical_integrity</b>.</span>"
         "<span class='ex'><b>Examples:</b> “Every unborn child has a right to life.” · implicit: “At "
-        "six weeks there's a heartbeat — that's a person the law should protect.”</span>",
+        "six weeks there's a heartbeat — that's a person the law should protect.”</span>"
+        "<span class='rt'><b>v0.3 — context-dependent implicit case:</b> “protects every child” spoken "
+        "<i>at the March for Life</i> → right_to_life, <b>low</b> confidence (“every child” includes the "
+        "unborn there). The same words in a child-welfare story → no rights label.</span>",
     "other":
         "<b>other</b> — you're confident the paragraph <b>does</b> make a rights claim, but it fits "
         "none of the seven families. Name what kind of right it is in the evidence field (free-text "
         "now; these become enum candidates later — e.g. property, gun rights/2nd Am., healthcare-as-a-"
-        "right, states' rights)."
+        "right)."
+        "<span class='rt'><b>v0.3 — states'-rights rule:</b> rights language whose holder is a "
+        "<i>government</i> (“Texas' right to act independently,” “states' rights”) is ALWAYS "
+        "<b>other</b> (note “states-rights”), never a person-rights family. The seven families code "
+        "rights of persons and groups.</span>"
         "<span class='rt'>Not a dumping ground for hard calls — if the problem is that you <i>can't "
         "tell</i>, use <b>unknown</b>; if there's no rights claim at all, use "
         "<b>rights-negative</b>.</span>",
@@ -164,13 +176,24 @@ FINFO = {
         "<b>unknown</b> — something rights-adjacent may be present, but you can't confidently say it's "
         "a rights claim or which family it belongs to. Flags the paragraph for review."
         "<span class='rt'>Distinct from <b>rights-negative</b> (confident there's no rights claim). "
-        "Prefer a low-confidence family label over unknown when you <i>can</i> name the family.</span>",
+        "Prefer a low-confidence family label over unknown when you <i>can</i> name the family.</span>"
+        "<span class='rt'><b>v0.3 — not for fights about a right:</b> when the dispute IS about the "
+        "right (“what's at stake here is not a constitutional right for women but the fate of field "
+        "hockey”), code that right's family + contest-deny/neutral-mention — the argument names its own "
+        "family.</span>",
     "rights_negative":
         "<b>rights-negative</b> — the paragraph makes <b>no</b> rights claim: pure horse-race, "
-        "logistics, scene-setting, procedural news, or a quote with no rights framing."
-        "<span class='rt'>Ask first: does it assert, demand, defend, deny, or contest a right — "
-        "explicitly or by implicit logic? Remember implicit counts (“detained without a hearing” ⇒ "
-        "fair trial), so don't mark negative just because no rights <i>word</i> appears.</span>",
+        "logistics, scene-setting, procedural news, legal-fact reporting, or a quote with no rights "
+        "framing."
+        "<span class='rt'><b>v0.3 — claim, not topic (the #1 pilot error):</b> being <i>about</i> a "
+        "rights-adjacent domain is not enough — someone in the paragraph must actually make or contest "
+        "a claim. “Loosening labor laws” (policy description) ≠ worker; “the graphic novel is found in "
+        "school libraries” (descriptive) ≠ equal_protection; bill horse-race ≠ justice. If the family "
+        "only comes to mind because of the article's topic → rights-negative. A label that feels "
+        "“very obscure” is usually this gate firing.</span>"
+        "<span class='rt'>But: implicit still counts (“detained without a hearing” ⇒ fair trial) and so "
+        "does the <b>contest side</b> (a restriction's justification ⇒ the restricted family, "
+        "contest-deny) — check both before marking negative.</span>",
 }
 
 
@@ -317,7 +340,7 @@ D.forEach(function(d){
  c.innerHTML='<div class="meta"><span class="tag t-iss">'+d.issue+'</span><span class="idx">#'+d.n+' / '+D.length+'</span></div>'+
    '<div class="para">'+d.para+'</div>'+
    '<details><summary>Show full article (context)</summary><div class="full">'+d.full+'</div></details>'+
-   '<div class="guard"><b>Pure horse-race / logistics / scene-setting → rights-negative.</b> &middot; A claim that merely <b>touches</b> another domain doesn\'t earn its label — each label needs its own claim + evidence. &middot; Genuinely ambiguous → keep the label, mark <b>low</b> confidence (or use <b>unknown</b>).</div>'+
+   '<div class="guard"><b>Claim, not topic:</b> someone in the paragraph must make/contest a claim — domain-adjacent description → <b>rights-negative</b>. &middot; <b>Contest side counts:</b> a restriction\'s justification invokes the restricted family (contest-deny). &middot; Each label needs its own claim + <b>verbatim</b> evidence. &middot; Genuinely ambiguous → keep the label, mark <b>low</b> confidence.</div>'+
    '<span class="lbl">families invoked (any that apply) — ⓘ = definition, cues, routing, examples</span>'+
    '<div class="fams">'+famBtns+'<span class="opt negb'+(a.rights_negative?" sel":"")+'" data-neg="1">✕ rights-negative (no rights framing)<span class="ib" data-info="rights_negative">i</span></span></div>'+
    '<div class="finfo" id="fi'+d.n+'" hidden></div>'+

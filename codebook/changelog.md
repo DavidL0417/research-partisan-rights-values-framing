@@ -5,6 +5,39 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## rights_codebook.md — v0.3 · 2026-07-03 · DRAFT (pending Nisbet sign-off)
+
+**What changed:** four boundary rules from the pilot round-1 divergence triage, **no label changes**:
+- **§3 claim-not-topic gate** (+ §5j): a family label needs an actor/argument in the paragraph making or
+  contesting a claim — being *about* a rights-adjacent domain is not enough. Worked negatives added (labor
+  reform description, book-in-libraries, horse-race/logistics).
+- **§5k contest-side rule:** a paragraph voicing the *justification for restricting* a claim invokes the
+  restricted claim's family, stance = contest-deny (canonical: trans-sports-ban signing statement "ensures
+  fairness and safety in women's sports" → equal_protection contest-deny).
+- **§5l states'-rights routing:** government-as-rights-holder claims ("Texas' right to act independently")
+  → `other` (note "states-rights"), never a person-rights family.
+- **§5m fight-about-the-right:** a dispute over whether a right exists/applies IS rights framing — code the
+  disputed family + contest-deny/neutral-mention, not `unknown`.
+- Minor: §4.7 implicit-personhood example ("protects every child" **at the March for Life** → right_to_life,
+  low conf; same words elsewhere → no label); §3.5 evidence spans must be **verbatim**.
+- **Prompt synced:** `src/rights_llm.py` SYSTEM updated to match (tagged `cbv03`; output filenames carry the
+  tag so runs against different codebook versions never collide).
+
+**Why (triage cause: codebook design + prompt):** first human-vs-LLM round (David's pass-1 #1–20 vs
+gpt-5-nano zero-shot) landed at 3/20 exact family-set match, Jaccard 0.27 — but the divergence was
+four systematic patterns, not noise: human over-called topic-not-claim (~6 items) and slipped family
+routing (~4), the LLM missed the contest side (equal_protection recall 0.14), and four genuine gaps had no
+rule (states' rights, implicit personhood, fight-about-the-right, paraphrased evidence). Adjudications
+approved by David 2026-07-03.
+
+**Evidence:** per-item adjudication table in
+[7.3 - Rights Pilot — Divergence Triage (first 20).md](<../7.3 - Rights Pilot — Divergence Triage (first 20).md>);
+human pass 1 = `data/pilot/rights_pilot_labels_pass1.json`; LLM round 1 =
+`data/pilot/rights_pilot_llm_gpt-5-nano-2025-08-07_zeroshot.json`. Before/after agreement lands with the
+v0.3 recode (David redoes #1–20 + finishes the 78, LLM re-runs with the synced prompt).
+
+---
+
 ## stance_codebook.md — v0.2 · 2026-06-24
 
 **Two-axis redesign + blind coding** — the product of the pilot's *first* instance (ABC News, LC, "Critics of

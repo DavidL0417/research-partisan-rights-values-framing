@@ -1,9 +1,16 @@
-# Rights Codebook — v0.2 (DRAFT — pending Nisbet sign-off)
+# Rights Codebook — v0.3 (DRAFT — pending Nisbet sign-off)
 
-> **Status:** v0.2 DRAFT, 2026-07-01. **Not locked** — the constitutional-residual layer (§4.5–§4.7,
+> **Status:** v0.3 DRAFT, 2026-07-03. **Not locked** — the constitutional-residual layer (§4.5–§4.7,
 > revised §5c/§5d) is a proposed extension awaiting Nisbet's decision (see §7). v0.1 (2026-06-14) remains
 > the last approved version and is preserved in git. **Living + iterative** — developed against test coding
 > and revised codebook-first (master plan §7). Every change is logged in [changelog.md](changelog.md).
+
+> **What changed in v0.3 (summary):** four rules from the pilot round-1 divergence triage
+> ([7.3 - Rights Pilot — Divergence Triage (first 20).md](<../7.3 - Rights Pilot — Divergence Triage (first 20).md>)):
+> the **claim-not-topic gate** (§3, §5j — the dominant human over-call), the **contest-side rule** (§5k —
+> the dominant LLM under-call), **states'-rights → `other`** (§5l), and **fight-about-the-right ≠
+> `unknown`** (§5m); plus an implicit-personhood boundary example in §4.7 and a verbatim-evidence
+> requirement (§3.5). Labels unchanged.
 > **Anchored in:** the CIRIGHTS Data Project Scoring Manual v2.8 (Mark, Cingranelli & Filippov 2023) for the
 > four state-power families, and — new in v0.2 — the U.S. **constitutional-rights** doctrine (14th Amendment
 > substantive due process + equal protection; 1st/4th Amendment) for the reproductive/LGBTQ residual.
@@ -89,11 +96,19 @@ and equality rights CIRIGHTS lacks.
    a right), explicitly **or** by implicit logic?
    - **No** → no label (rights-negative). Stop.
    - **Unsure if it's rights at all** → `unknown`.
+
+   **⚠️ Claim, not topic (v0.3 — the #1 pilot-coding error).** Being *about* a rights-adjacent domain is
+   NOT enough — someone in the paragraph (the narration or a quoted actor) must actually make, defend,
+   deny, or contest a claim. Worked negatives from the pilot: "loosening labor laws and retiring later"
+   (economic-policy description → NOT `worker`); "the graphic novel is found in school libraries"
+   (descriptive fact → NOT `equal_protection`); a bill's horse-race / procedural play-by-play (→ NOT
+   `justice`). Test: if the family only comes to mind because of the article's *topic*, the paragraph is
+   rights-negative. When a label feels "very obscure," that is usually this gate firing.
 3. If yes, for **each** family (four CIRIGHTS + three constitutional) ask: *does the claim fall within this
    family's scope (§4)?* Assign **every** family that clearly applies (multi-label).
 4. If rights framing is present but **no family** fits → `other` (+ note).
-5. For each assigned label, record: the **evidence span** (short quote from this paragraph) and a
-   **confidence** (§6).
+5. For each assigned label, record: the **evidence span** (short **verbatim** quote copied from this
+   paragraph — never a paraphrase; v0.3) and a **confidence** (§6).
 
 **Tie-breakers** when two families seem to compete: see each family's *Excludes* + §5 boundary rules.
 Prefer assigning **both** when the paragraph genuinely makes both claims (the culture-war norm — a claim is
@@ -313,6 +328,11 @@ personhood arguments applied to the fetus.
 - *Explicit:* "Every unborn child has a right to life." → **right_to_life**.
 - *Implicit:* "At six weeks there's a heartbeat — that's a person the law should protect." →
   **right_to_life** (personhood, implicit).
+- *Implicit, context-dependent (v0.3, pilot #17):* "To forge a society that welcomes and protects every
+  child" spoken **at the March for Life** → **right_to_life, LOW confidence** — in that setting "every
+  child" includes the unborn, so it reads as implicit personhood. The same sentence in a child-welfare
+  story is generic protect-the-children language → **no rights label**. (Use the article context to
+  resolve the referent; keep confidence low.)
 
 **Why it may earn its own label.** Paired with `privacy_autonomy`, it captures the abortion debate's core
 **left-vs-right rights contrast directly** (autonomy vs. life) — the single most valuable measurement in the
@@ -368,6 +388,29 @@ marriage is the canonical dual-frame, and *which* frame each pole leans on is it
 **(i) Multi-label discipline.** Assign multiple families when the paragraph makes multiple claims, not when
 one claim merely *touches* another domain. Each label needs its own paragraph-anchored evidence.
 
+**(j) Claim, not topic (v0.3).** The §3 gate, restated as the boundary rule: a family label requires an
+actor or argument in the paragraph asserting / demanding / defending / denying / contesting a right.
+Domain-adjacent description, policy logistics, legal-fact reporting ("the abortion … a violation of state
+law"), and horse-race content are **rights-negative** no matter what the article is about.
+
+**(k) The contest side counts (v0.3).** A paragraph voicing the *justification for restricting* a claim
+invokes the restricted claim's family, stance = **contest-deny** — the claim-holder does not have to speak
+in the paragraph. Pilot canonical: a governor signing a trans sports ban, "ensures fairness and safety in
+women's sports by maintaining integrity and competitive balance" → **equal_protection (contest-deny)** —
+the equal-participation claim is being denied via its counter-justification. Same structure: "advocating
+medical testing" after a trans athlete is stripped of a title → equal_protection (contest-deny). *(This is
+the LLM's dominant under-call — equal_protection recall 0.14 in round 1 — so weight it in prompts.)*
+
+**(l) States'-rights / sovereignty claims (v0.3).** Rights language whose holder is a **government**
+("Texas' claims of the right to act independently," "states' rights") → **`other`** (note:
+"states-rights"), never a person-rights family. The seven families code rights of persons and groups.
+(Pilot #1.)
+
+**(m) A fight over whether a right exists IS rights framing (v0.3).** When the dispute in the paragraph is
+*about the right itself* — "what's at stake here is not a constitutional right for women but the fate of
+field hockey" — code the disputed right's family (+ contest-deny or neutral-mention per how it's handled).
+Do **not** route these to `unknown`; the argument names its own family. (Pilot #18.)
+
 ---
 
 ## 6. Confidence rubric
@@ -420,6 +463,7 @@ Q2 (bless `right_to_life` as a family). Q3–Q5 are ours to resolve empirically 
 
 ---
 
-*v0.2 keeps all four CIRIGHTS families intact and adds the constitutional residual as a proposed, citable
-layer. It is a DRAFT: do not run full-corpus classification against it until Nisbet signs off on Q1–Q2 and a
-pilot clears Q3. Revised codebook-first against test coding (master plan §7).*
+*v0.3 keeps all four CIRIGHTS families and the v0.2 constitutional residual intact; it adds the four
+pilot-round-1 boundary rules (§3 gate, §5j–m) with no label changes. Still a DRAFT: do not run full-corpus
+classification until Nisbet signs off on Q1–Q2 and the pilot κ clears Q3. Revised codebook-first against
+test coding (master plan §7).*
