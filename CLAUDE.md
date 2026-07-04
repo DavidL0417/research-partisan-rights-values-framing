@@ -124,9 +124,17 @@ ideologically different U.S. news outlets frame the same policy controversies th
   `src/sample_rights_pilot.py` → `data/pilot/rights_pilot_instances.json` (**78 paragraphs**, issue × pole,
   repro+LGBTQ oversampled, 4 seeded hard-case themes × both poles); ③ `src/build_rights_pilot.py` →
   `results/rights_pilot_coder.html` (blind multi-label coder: 7 families + other/unknown, per-label
-  evidence + confidence + 3-way stance; gitignored; smoke-tested headless). **Next: David hand-codes the 78
-  (step 4)** → then `src/rights_llm.py` (gpt-5-nano) + κ validation (steps 5–6). Nisbet's 2 sign-offs still
-  pending but non-blocking (hybrid is reversible by design).
+  evidence + confidence + 3-way stance; gitignored; smoke-tested headless; per-family ⓘ codebook panels).
+  Nisbet's 2 sign-offs still pending but non-blocking (hybrid is reversible by design).
+- **RIGHTS PILOT ROUND 1 + LLM DRY-RUN (2026-07-03):** David coded **#1–20** (pass 1, provisional);
+  `src/rights_llm.py` built (gpt-5-nano zero-shot, codebook-v0.2 prompt, multi-label + per-label
+  evidence/confidence/stance, blind) and run on all 78. Agreement on the 20: **3/20 exact set-match,
+  Jaccard 0.27** — systematic, 4 patterns: P1 human codes *topic-not-claim* (~6 over-calls), P2 human
+  family-routing slips (contraception→privacy_autonomy etc.), P3 **LLM misses the contest side**
+  (equal_protection recall 0.14 — ban-justification paragraphs), P4 real codebook gaps (states'-rights →
+  `other`?, implicit fetal personhood, fight-about-the-right ≠ `unknown`). Per-item adjudications +
+  proposed v0.3 rules in **[7.3 - Rights Pilot — Divergence Triage (first 20).md](<7.3 - Rights Pilot — Divergence Triage (first 20).md>)**
+  — awaiting David's read → codebook v0.3 → recode/finish the 78 → re-run + κ (step 6).
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
