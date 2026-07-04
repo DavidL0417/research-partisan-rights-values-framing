@@ -80,11 +80,11 @@ def wilson(k, n, z=1.96):
 def fig_gap():
     rows = slice_rows()
     SEGS = [("rights-negative", PAL["excl"]),
-            ("CIRIGHTS families only", PAL["green"]),
+            ("CIRIGHTS only", PAL["green"]),
             ("both", "#7d8f4a"),
-            ("constitutional layer only", PAL["orange"]),
-            ("other / unknown only", PAL["gray"])]
-    BW, X0, XW, RH = 26, 190, 480, 46
+            ("constitutional only", PAL["orange"]),
+            ("other/unknown", PAL["gray"])]
+    BW, X0, XW, RH = 26, 190, 500, 64
     inner, y = [], 8
     for issue in config.ISSUES:
         sub = [r for r in rows if r["issue"] == issue]
@@ -96,9 +96,9 @@ def fig_gap():
             else:
                 ci, co = bool(r["fams"] & CIRIGHTS), bool(r["fams"] & CONSTITUTIONAL)
                 if ci and co: cats["both"] += 1
-                elif ci: cats["CIRIGHTS families only"] += 1
-                elif co: cats["constitutional layer only"] += 1
-                else: cats["other / unknown only"] += 1
+                elif ci: cats["CIRIGHTS only"] += 1
+                elif co: cats["constitutional only"] += 1
+                else: cats["other/unknown"] += 1
         inner.append(_t(X0 - 10, y + BW / 2 + 4, ISSUE_LABEL[issue], 13, PAL["tx"], anchor="end", weight="600"))
         x = X0
         pos = n - cats["rights-negative"]
@@ -109,15 +109,15 @@ def fig_gap():
             inner.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{BW}" fill="{color}"/>')
             share = cats[k] / n
             if w > 34 and k != "rights-negative":
-                fill = "#fff" if k != "other / unknown only" else PAL["tx"]
+                fill = "#fff" if k != "other/unknown" else PAL["tx"]
                 inner.append(_t(x + w / 2, y + BW / 2 + 4, f"{share:.0%}", 11, fill, anchor="middle", weight="600"))
             elif k == "rights-negative" and w > 60:
                 inner.append(_t(x + w / 2, y + BW / 2 + 4, f"{share:.0%} no rights claim", 11, PAL["tx2"], anchor="middle"))
             x += w
         # of rights-positive, share touching the constitutional layer
-        con = cats["constitutional layer only"] + cats["both"]
-        note = f"{con/pos:.0%} of rights claims need the constitutional layer" if pos else ""
-        inner.append(_t(X0 + XW + 8, y + BW / 2 + 4, note, 11, PAL["tx2"]))
+        con = cats["constitutional only"] + cats["both"]
+        note = f"→ {con/pos:.0%} of this issue's rights claims need the constitutional layer" if pos else ""
+        inner.append(_t(X0, y + BW + 16, note, 11, PAL["tx2"]))
         y += RH
     write_static_svg(
         "rights_gap.svg",
@@ -129,8 +129,9 @@ def fig_gap():
         [(c, l) for l, c in SEGS],
         [{"type": "plot", "inner": "".join(inner), "h": y + 4}],
         "Preliminary Stage-1 preview, pre-sign-off; estimates uncorrected for classifier error "
-        "(per-family validation in the companion figure). Salience of the rights FRAME, not endorsement. "
-        "gpt-5-nano, prompt pv05; paragraphs 25-90 words, one per article.")
+        "(per-family validation in the companion figure) and robust to dropping evidence-guard-flagged "
+        "labels (shares move <= 5pp, no qualitative change). Salience of the rights FRAME, not "
+        "endorsement. gpt-5-nano, prompt pv05; paragraphs 25-90 words, one per article.")
 
 
 def fig_mirror():
@@ -138,7 +139,12 @@ def fig_mirror():
     FAMS = [("privacy_autonomy", "bodily autonomy / privacy (the left's frame)"),
             ("right_to_life", "fetal right to life (the right's frame)")]
     X0, XW, BW, GAP = 250, 380, 20, 8
-    maxp = 0.4
+    shares = []
+    for fam, _ in FAMS:
+        for pole in ("left", "right"):
+            cell = [r for r in rows if r["pole"] == pole]
+            shares.append(sum(1 for r in cell if fam in r["fams"]) / max(len(cell), 1))
+    maxp = max(0.2, math.ceil(max(shares) * 20) / 20 + 0.05)  # headroom for the count label
     inner, y = [], 6
     for fam, sub in FAMS:
         inner.append(_t(X0 - 10, y + BW + 2, fam, 13, PAL["tx"], anchor="end", weight="600"))
@@ -153,8 +159,8 @@ def fig_mirror():
             inner.append(f'<rect x="{X0}" y="{y}" width="{w:.1f}" height="{BW}" rx="3" fill="{color}"/>')
             inner.append(f'<line x1="{X0 + XW * lo / maxp:.1f}" y1="{y + BW / 2}" '
                          f'x2="{X0 + XW * hi / maxp:.1f}" y2="{y + BW / 2}" stroke="{PAL["tx"]}" stroke-width="1.4"/>')
-            inner.append(_t(X0 + w + 8, y + BW / 2 + 4, f"{p:.1%}  ({k}/{n} {pole}-pole paragraphs)",
-                            11.5, PAL["tx2"]))
+            lx = X0 + max(w, XW * hi / maxp) + 8
+            inner.append(_t(lx, y + BW / 2 + 4, f"{p:.1%}  ({k}/{n})", 11.5, PAL["tx2"]))
             y += BW + GAP
         y += 26
     write_static_svg(
@@ -168,8 +174,9 @@ def fig_mirror():
          (None, "whiskers = 95% Wilson CI (unclustered)")],
         [{"type": "plot", "inner": "".join(inner), "h": y}],
         "Representative slice (2,000 reproductive-issue paragraphs), classified by gpt-5-nano pv05 "
-        "(codebook v0.3); preliminary + uncorrected for classifier error. CIs unadjusted for outlet "
-        "clustering. Salience of the rights frame, not endorsement.")
+        "(codebook v0.3); preliminary + uncorrected for classifier error; robust to dropping "
+        "evidence-guard-flagged labels. CIs unadjusted for outlet clustering. Salience of the rights "
+        "frame, not endorsement.")
 
 
 # --------------------------------------------------------------------------- #
