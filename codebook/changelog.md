@@ -5,6 +5,32 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## rights prompt — pv04 (prompt-only; codebook stays v0.3) · 2026-07-03
+
+**What changed (in `src/rights_llm.py` SYSTEM, tag `pv04`):** the full-78 punch-list — ① a
+commentary/labels/narratives block (culture-war invective, personal narratives, representation talk,
+endorsements, and PROGRAM LABELS like "pro-life legislation" are not claims; named right as passing
+referent → at most low confidence); ② parents'-rights rule made explicit (always privacy_autonomy, never
+empowerment); ③ contest-side STANCE discipline (restriction-justification side = contest-deny, never
+assert-defend); ④ statute/bill-content rule (what a law bans names the family even in neutral report).
+Per-family **F1** added to the report.
+
+**Why (triage cause: prompt):** full-78 validation vs the locked gold showed the model's residual errors
+were commentary over-calls (empowerment P=0.29), the parents'-rights routing slip, stance flips on
+contest-side items, and program-label false positives.
+
+**Evidence (before → after, gpt-5-nano zero-shot vs locked gold, n=78):** exact set-match **72% → 78%**,
+Jaccard **0.73 → 0.79**; privacy_autonomy F1 **0.88** (P .83/R .95), equal_protection F1 **0.86**
+(P .90/R .82); paragraph-unit guard 5/50 labels. Stance on shared labels 79% → 69% (more shared labels,
+36 vs 33; small-n noise). **Known tension logged for a future codebook example:** the statute-content
+rule vs the ban-as-background NEG rule (#62 statute text = privacy_autonomy vs #69 heartbeat ban cited in
+abortion statistics = NEG) — the discriminator is whether conveying the restriction IS the paragraph's
+point. **Stopping prompt-tuning here** — further iteration on the same 78 items would overfit; remaining
+weak spots (empowerment F1 .50; worker/physical_integrity/justice with ≤2 gold positives) are a GOLD
+POWER problem, to be fixed by extending the gold via the same LLM-assisted protocol, not by prompt edits.
+
+---
+
 ## rights_codebook.md — v0.3 · 2026-07-03 · DRAFT (pending Nisbet sign-off)
 
 **What changed:** four boundary rules from the pilot round-1 divergence triage, **no label changes**:

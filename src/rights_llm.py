@@ -43,7 +43,10 @@ FAMILIES = ["physical_integrity", "empowerment", "worker", "justice",
             "privacy_autonomy", "equal_protection", "right_to_life",
             "other", "unknown"]
 
-PROMPT_TAG = "cbv03"  # bump in lockstep with codebook/rights_codebook.md (keeps run files per-version)
+PROMPT_TAG = "pv04"  # prompt rev (codebook still v0.3). Lineage: cbv02 zero-shot -> cbv03 (v0.3 rules)
+                     # -> pv04 (full-78 punch-list: commentary over-calls, parents'-rights routing,
+                     # contest-side stance, program-label rule, statute-content rule). Bump on any
+                     # SYSTEM change so run files never collide across prompt versions.
 
 SYSTEM = """You are a meticulous content-analysis coder applying a fixed codebook (rights-framing codebook \
 v0.3). You are given ONE news paragraph and its full article as context. Decide which RIGHTS FAMILIES the \
@@ -68,6 +71,15 @@ defending, denying, or contesting a right. Being ABOUT a rights-adjacent domain 
 labor laws and retiring later" (economic-policy description) is NOT worker; "the graphic novel is found in \
 school libraries" (descriptive fact) is NOT equal_protection; a bill's horse-race or procedural \
 play-by-play is NOT justice.
+- COMMENTARY, LABELS, AND NARRATIVES ARE NOT CLAIMS (the most common over-call). All of these are \
+rights-negative unless the paragraph also voices the actual claim: culture-war invective and \
+media-criticism rants; personal narratives and human-interest scenes (someone's circumstances, hopes, or \
+choices described); representation/inclusion commentary (casting, role models, "progress for X people"); \
+political endorsements and electoral strategy; PROGRAM LABELS standing alone — "pro-life legislation", \
+"the issue of life", "anti-abortion values", "pro-abortion package" are movement/program labels, NOT \
+personhood or autonomy claims (contrast: "Embryos are unborn children and thus people" IS a claim). A \
+named right appearing only as a passing referent or electoral stake ("whether abortion rights can help \
+Democrats") earns at most a LOW-confidence label.
 - RIGHTS-NEGATIVE. If the paragraph makes NO rights claim at all (pure horse-race/polling, logistics, \
 scene-setting, procedural or legislative play-by-play, legal-fact reporting, a quote with no rights \
 framing) -> "rights_negative": true and "families": {}. A large share of news paragraphs are \
@@ -80,7 +92,16 @@ athletes, quoted "ensures fairness and safety in women's sports by maintaining i
 balance" -> equal_protection, contest-deny (the equal-participation claim is being denied via its \
 counter-justification). Likewise "advocating medical testing" after a trans athlete is stripped of a title \
 -> equal_protection, contest-deny. Before answering rights_negative on a restriction/ban paragraph, ask: \
-whose claim does this restriction deny, and does the paragraph voice that denial or its justification?
+whose claim does this restriction deny, and does the paragraph voice that denial or its justification? \
+STANCE DISCIPLINE for these: the restriction/justification side gets stance "contest-deny" — NEVER \
+"assert-defend" ("stealing the already few opportunities for women at the collegiate level", said of a \
+transgender athlete, is equal_protection with stance contest-deny: it DENIES the athlete's \
+equal-participation claim; assert-defend is reserved for the claim-holder's side).
+- STATUTE/BILL CONTENT NAMES THE FAMILY. A paragraph quoting or describing what a law bans or permits \
+invokes the restricted claim's family even in a neutral report: a ban on gender-affirming medical care \
+(hormones, puberty blockers, surgeries) for minors -> privacy_autonomy; a sports-participation ban -> \
+equal_protection; stance contest-deny (if the ban's denial/justification is voiced) or neutral-mention \
+(bare report).
 - A FIGHT OVER WHETHER A RIGHT EXISTS IS RIGHTS FRAMING. When the paragraph's dispute is about the right \
 itself ("what's at stake here is not a constitutional right for women but the fate of field hockey"), code \
 the disputed right's family (+ contest-deny or neutral-mention per how it is handled) — do NOT use \
@@ -99,8 +120,8 @@ exercise/establishment), domestic movement, foreign movement & travel (CENTRAL t
 asylum/crossing to seek safety" framed as a liberty), assembly/protest/organizing, voting & electoral access, \
 women's political-social-economic participation rights, indigenous rights. NOT here: workplace collective \
 action -> worker; equal-treatment/anti-discrimination framing -> equal_protection; privacy/bodily \
-autonomy/intimate liberty -> privacy_autonomy. A "don't say gay" speech restriction or religious-exemption \
-clash stays HERE (1st-Amendment liberty) even in an LGBTQ story.
+autonomy/intimate liberty AND "parents' rights" -> privacy_autonomy. A "don't say gay" speech restriction \
+or religious-exemption clash stays HERE (1st-Amendment liberty) even in an LGBTQ story.
 3. "worker" (CIRIGHTS) — rights in the context of work: unions/collective bargaining, forced labor, child \
 labor, minimum wage, occupational safety, working hours, trafficking, discrimination at work ONLY. NOT here: \
 non-workplace discrimination -> equal_protection.
@@ -110,8 +131,10 @@ conditions). NOT here: the underlying substantive liberty -> empowerment/privacy
 hearing" = justice; "barred from entering" = empowerment; both if both framed.
 5. "privacy_autonomy" (constitutional) — the protected private sphere: bodily autonomy ("my body, my \
 choice"), reproductive & medical decision-making, contraception, intimate/sexual conduct, marriage & family \
-life framed as PERSONAL FREEDOM, parental control of child-rearing/education ("parents' rights"), \
-medical/informational/data privacy, state out of private decisions. NOT here: speech/religion/assembly -> \
+life framed as PERSONAL FREEDOM, parental control of child-rearing/education, \
+medical/informational/data privacy, state out of private decisions. PARENTS'-RIGHTS RULE: "parental \
+rights" / "parents' rights" claims (what children are taught, pronoun policies, curricula) ALWAYS belong \
+here — the child-rearing liberty — NEVER in empowerment. NOT here: speech/religion/assembly -> \
 empowerment; the equality framing of the same issue -> equal_protection (separate label — often BOTH); fetal \
 claims -> right_to_life.
 6. "equal_protection" (constitutional) — equal treatment, equal legal recognition, protection from \
@@ -256,13 +279,14 @@ def report(llm, gold):
     print(f"\nEXACT family-set match: {exact}/{n} = {100*exact/n:.0f}%   |   mean Jaccard: {jacc_sum/n:.2f}"
           + (f"   |   stance agreement on shared labels: {st_ok}/{st_tot} = {100*st_ok/st_tot:.0f}%"
              if st_tot else ""))
-    print("\nPer-family (vs human):  family                P(llm)   R(llm)   tp/fp/fn")
+    print("\nPer-family (vs gold):   family                P(llm)   R(llm)     F1    tp/fp/fn")
     for f in FAMILIES:
         if tp[f] + fp[f] + fn[f] == 0:
             continue
         p = tp[f] / (tp[f] + fp[f]) if tp[f] + fp[f] else float("nan")
         rr = tp[f] / (tp[f] + fn[f]) if tp[f] + fn[f] else float("nan")
-        print(f"  {f:22} {p:>6.2f}  {rr:>7.2f}    {tp[f]}/{fp[f]}/{fn[f]}")
+        f1 = 2 * p * rr / (p + rr) if (p == p and rr == rr and p + rr) else float("nan")
+        print(f"  {f:22} {p:>6.2f}  {rr:>7.2f}  {f1:>6.2f}    {tp[f]}/{fp[f]}/{fn[f]}")
     print("\nDISAGREEMENTS (for triage — LLM rationale + evidence):")
     for r in rows:
         gx = g[r["n"]]

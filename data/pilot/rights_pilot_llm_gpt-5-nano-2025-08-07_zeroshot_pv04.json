@@ -1,0 +1,1056 @@
+{
+ "model_requested": "gpt-5-nano-2025-08-07",
+ "model_resolved": "gpt-5-nano-2025-08-07",
+ "prompt_tag": "pv04",
+ "results": [
+  {
+   "rights_negative": false,
+   "families": {
+    "other": {
+     "evidence": "the right to act independently",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph reports a government-held right claim by Texas (state sovereignty in immigration policy) and thus is coded under 'other' with a neutral mention of the claim.",
+   "n": 1,
+   "uuid": "98eb50e0-ec63-11ee-a986-6f1e434fd04c",
+   "para_idx": 14,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "\u201cFew decisions in life are more private than the decision whether to terminate a pregnancy. Our privacy right must be implicated by restrictions on that decision,\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph explicitly frames privacy-autonomy in the abortion decision as a rights claim.",
+   "n": 2,
+   "uuid": "e1f6c000-8d53-11ed-b901-0ba5964f66af",
+   "para_idx": 2,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "\u201censures fairness and safety in women\u2019s sports by maintaining integrity and competitive balance in athletic competitions.\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames the policy as promoting equal protection by safeguarding fairness in women's sports.",
+   "n": 3,
+   "uuid": "e963acb0-46a0-11ef-bc4b-33f1b14712f9",
+   "para_idx": 2,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph does not present a rights claim; it discusses international alliance policy.",
+   "n": 4,
+   "uuid": "5b512240-ccee-11ed-b130-b9f9df8ee5af",
+   "para_idx": 12,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph discusses labor reform policy and unemployment trends in France, with no explicit or implicit rights claim framed around a U.S. rights issue.",
+   "n": 5,
+   "uuid": "893cf670-d97c-11ee-91fc-c9aabe79f0e9",
+   "para_idx": 8,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes supportive school actions to remove obstacles for students but does not express or frame a rights claim in itself.",
+   "n": 6,
+   "uuid": "9a4e33a0-b7b3-11ef-b7e7-31e2080cc532",
+   "para_idx": 62,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "weigh life, even at the embryonic level,",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    },
+    "privacy_autonomy": {
+     "evidence": "protecting families who use the IVF practice",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames a dilemma weighing embryonic life against IVF-related family protections, signaling rights framing around right_to_life and privacy_autonomy.",
+   "n": 7,
+   "uuid": "cb5ede20-d29b-11ee-84a8-25e453d55c94",
+   "para_idx": 23,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "And I wanted my lesbian sisters to go on an insane adventure while they're sitting in their armchairs and they have to go to work the next day.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph expresses a desire for lesbians to have freedom to pursue adventures, framing it as empowerment.",
+   "n": 8,
+   "uuid": "48eca701-9b93-11ed-b185-eda6edb9d1a7",
+   "para_idx": 97,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "specifically seeks to permanently permit abortion by adding a \u201cright to reproductive freedom\u201d to the state constitution.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph describes a proposed amendment that would create a right to reproductive freedom (privacy autonomy) without endorsing or opposing it.",
+   "n": 9,
+   "uuid": "5c573fa0-5b39-11ef-a4fd-bf7742d3b091",
+   "para_idx": 4,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "cheek swabs for a DNA test and having to provide identification.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": false
+    }
+   },
+   "rationale": "The paragraph describes advocating medical testing (DNA cheek swabs/ID checks) to determine sex, framing bodily autonomy/privacy as a rights concern in sports.",
+   "n": 10,
+   "uuid": "a37f2180-d5ff-11f0-a959-eff0283b5cb2",
+   "para_idx": 23,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "finds it troubling that prosecutors would not pursue abortion cases.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames enforcement of abortion restrictions as a privacy_autonomy/reproductive-rights matter.",
+   "n": 11,
+   "uuid": "31b7acf0-10b5-11ee-8d68-2b99579aa3c4",
+   "para_idx": 61,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "appealed to his First Amendment rights.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames Phillips's action as a rights claim under the First Amendment (empowerment).",
+   "n": 12,
+   "uuid": "1b934220-a6f4-11ed-b185-eda6edb9d1a7",
+   "para_idx": 2,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "denying them access to critical healthcare",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": false
+    },
+    "equal_protection": {
+     "evidence": "preventing transgender individuals from participating in sports aligned with their gender identity",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": false
+    }
+   },
+   "rationale": "The paragraph frames LGBTQ rights as at stake, asserting bodily autonomy through access to healthcare and equal protection in sports participation.",
+   "n": 13,
+   "uuid": "1de692b0-25c1-11ee-a038-354f8fbfe344",
+   "para_idx": 2,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph merely describes the book and its presence in certain libraries and does not assert or contest any right.",
+   "n": 14,
+   "uuid": "1a707020-f36b-11ed-b20d-adab4250fa94",
+   "para_idx": 14,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph reports a factual claim about alleged illegal concealment of a minor abortion and does not articulate a rights-based claim.",
+   "n": 15,
+   "uuid": "eaf9a930-7881-11f0-909f-bbe263a6af58",
+   "para_idx": 4,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "because \u201cwe are talking about a situation where a 10-year-old child is being forced to carry a pregnancy that may kill her\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames a claim to allow a rape/incest exception to abortion bans to protect a minor's life/health as a privacy_autonomy issue.",
+   "n": 16,
+   "uuid": "12a4f170-8e0e-11ee-b5e5-bd757911e16c",
+   "para_idx": 41,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "\u201cTo forge a society that welcomes and protects every child is a beautiful gift from the hand of our creator,\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph presents a pro-life framing that advocates protecting every child (unborn life).",
+   "n": 17,
+   "uuid": "51cdce50-da91-11ef-b391-0d346e1dd3b3",
+   "para_idx": 2,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "\u201cNow we hear what\u2019s at stake here is not a constitutional right for women but the fate of field hockey, I, I, am trying to keep up with the arguments here.\u201d",
+     "confidence": "high",
+     "stance": "contest-deny",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph explicitly denies a constitutional right for women in this context, framing the issue as the fate of field hockey rather than women's rights (equal_protection claim).",
+   "n": 18,
+   "uuid": "5cf38010-b944-11ed-8538-b9cb17da0cd3",
+   "para_idx": 10,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "It sounds like in your testimony you want to ensure every form of birth control is available.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames access to contraception as a private, bodily autonomy issue by citing a question about ensuring all forms of birth control are available.",
+   "n": 19,
+   "uuid": "ee5ab440-ed5c-11ee-954f-bdcbca756ace",
+   "para_idx": 16,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes political opposition to a proposed tech-regulation bill and does not assert, demand, or defend a rights claim.",
+   "n": 20,
+   "uuid": "88ebfe80-e207-11ee-84a8-25e453d55c94",
+   "para_idx": 2,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "\"Further restrictions on medication to end a pregnancy will not end the problems that the anti-abortion individuals described today. It will only make them worse,\"",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph presents a reproductive autonomy claim and argues that restricting abortion medication will worsen outcomes.",
+   "n": 21,
+   "uuid": "124a09d0-229c-11f0-8298-adcef81f873f",
+   "para_idx": 50,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph reports a criminal indictment about smuggling migrants; it contains no rights-based claim or framing.",
+   "n": 22,
+   "uuid": "ab89e830-b73b-11ef-9ff5-155fbc1108d9",
+   "para_idx": 6,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "\"it is imperative for the EO\u2019s definition of \u201cmother\u201d and \u201cfather\u201d to include children created through U.S. donor egg or sperm and surrogacy.\"",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph advocates expanding citizenship parentage definitions to include children from donor gametes and surrogacy, framing it as an equal_protection issue.",
+   "n": 23,
+   "uuid": "811efd40-dfd3-11ef-9286-7f097e05aa46",
+   "para_idx": 5,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph reports a coroner focusing on the injury-related cause of death and potential further investigation; it does not contain any rights-claims or rights framing.",
+   "n": 24,
+   "uuid": "decec080-8fce-11ed-a0e7-09b68039e910",
+   "para_idx": 12,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "banned different types of transgender \u201cmedical interventions for children, including the likes of hormone therapy and puberty blockers\u201d and surgeries.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph describes a state ban on gender-affirming medical care for minors, implicating bodily autonomy, without explicit advocacy or opposition within the paragraph.",
+   "n": 25,
+   "uuid": "4a93e600-35c9-11ef-a335-eba8bd6da57e",
+   "para_idx": 5,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "it does not apply this principle to gender-diverse people",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames an equal-protection/dignity claim for gender-diverse people, voiced by an LGBTQ+ Catholic advocate.",
+   "n": 26,
+   "uuid": "c91f8020-f5b3-11ee-bb10-77210f3db172",
+   "para_idx": 6,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "A Los Angeles County Superior Court judge ordered 31-year-old William Applegate to stay 100 yards away from the pop star, her sister Sarah and Sarah\u2019s boyfriend, George, for the next 5 years.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph reports a court-ordered restraining measure implicating due process/safety, but does not argue for or against a right.",
+   "n": 27,
+   "uuid": "8458c4f0-5c29-11f0-bd7a-cbb7a27baf3f",
+   "para_idx": 29,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph does not present any rights claim related to immigration, reproductive rights, or LGBTQ rights.",
+   "n": 28,
+   "uuid": "7df56df0-808b-11ee-907a-2905b4199ca4",
+   "para_idx": 2,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "whether abortion rights can help Democrats in otherwise tough political terrain.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "Identifies abortion rights as a topic in the race.",
+   "n": 29,
+   "uuid": "16c594d0-7194-11ee-8512-e527e8b9d2b0",
+   "para_idx": 2,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph presents a narrative scene of a medical emergency without asserting or contesting any rights claim.",
+   "n": 30,
+   "uuid": "d5a1a930-7786-11f0-ba4a-5333287f176a",
+   "para_idx": 55,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "There's a fight over the destiny of our children and the survival of parental rights,",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph explicitly frames 'parential rights' as a rights claim related to parental autonomy/privacy.",
+   "n": 31,
+   "uuid": "eafaa080-ad61-11ed-9182-cb780f6fd79e",
+   "para_idx": 1,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "The South Carolina Supreme Court struck down the state\u2019s heartbeat law banning abortion as unconstitutional earlier this year because of a \u201cright to privacy\u201d even though privacy rights don\u2019t allow someone to kill another person.",
+     "confidence": "high",
+     "stance": "contest-deny",
+     "evidence_in_para": false
+    },
+    "right_to_life": {
+     "evidence": "\u201cI remain optimistic that we will prevail in our historic fight to protect and defend the right to, and the sanctity of, life,\u201d McMaster said this week.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": false
+    }
+   },
+   "rationale": "The paragraph frames a rights clash between privacy/autonomy and the protection of fetal life in the abortion ban debate.",
+   "n": 32,
+   "uuid": "b4a28b30-9e5a-11ed-b375-0ffdba032b09",
+   "para_idx": 1,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "Most recently, he led a successful campaign to defeat a well-funded ballot initiative to enshrine a \u201cright\u201d to abortion in the Florida Constitution that would have invalidated all of the Sunshine State\u2019s pro-life laws, including its six-week, heartbeat-based abortion ban.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames abortion rights as a policy issue by noting a ballot measure to enshrine a right to abortion and its defeat.",
+   "n": 33,
+   "uuid": "54612670-9ca3-11ef-a62c-65aeeac878df",
+   "para_idx": 12,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph reports on actions and a doctor's statement in an abortion context but does not articulate or argue a rights claim.",
+   "n": 34,
+   "uuid": "210210a0-8552-11ee-8b13-25674a5a9e48",
+   "para_idx": 14,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes law-enforcement actions without asserting or contesting a rights claim.",
+   "n": 35,
+   "uuid": "5d308930-126a-11ef-a5fe-db5fd41cb49d",
+   "para_idx": 2,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph does not make or invoke a rights claim; it is a political critique of IVF policy.",
+   "n": 36,
+   "uuid": "1861a060-7605-11ef-9976-ffcc82c8a63c",
+   "para_idx": 10,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph only notes a religious figure condemning a church's decision to bless same-sex marriages, with no explicit rights claim or framing.",
+   "n": 37,
+   "uuid": "f839cfd0-a8c7-11ed-b573-61a3a1853103",
+   "para_idx": 0,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph snippet is a critical statement about transgender people and body modification, but it does not articulate, defend, or contest a specific right.",
+   "n": 38,
+   "uuid": "16036980-d173-11ed-adb0-6b72b825a14c",
+   "para_idx": 25,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "Abortion seemed her best option.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph presents abortion as a private reproductive decision made by the pregnant woman.",
+   "n": 39,
+   "uuid": "6defcd60-ee50-11ed-b1d9-7d178fe6ebfc",
+   "para_idx": 42,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph does not express or contest a rights claim; it criticizes media framing around transgender ideology without asserting a specific right.",
+   "n": 40,
+   "uuid": "821a7170-4380-11ee-9ad3-f3ac62608497",
+   "para_idx": 0,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "actions contrary to this court\u2019s specific ruling\u201d that the government provide notice and time to challenge deportations.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "ACLU asserts the government violated due-process rights by not providing notice and time to challenge deportations.",
+   "n": 41,
+   "uuid": "20a0a440-3295-11f0-8d36-4d74540cea04",
+   "para_idx": 25,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "Even the defensive tackle admits it\u2019s difficult to know exactly how to make everyone feel welcome all the time, but says that if you\u2019re trying to be more open-minded, then that\u2019s all you need to do.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames inclusive acceptance in sports as an empowerment/participation issue and asserts that open-mindedness is enough to welcome everyone.",
+   "n": 42,
+   "uuid": "a0766ad0-597b-11f0-a10c-b9371b6ea0a0",
+   "para_idx": 21,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph only describes a novel's reception and availability with no rights-based claim.",
+   "n": 43,
+   "uuid": "527da160-81c9-11f0-98f3-07ba5cc67b24",
+   "para_idx": 11,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph mentions abortion bans and gender, but does not itself assert, defend, or contest any right.",
+   "n": 44,
+   "uuid": "79c5c160-77f9-11ef-87d3-a3368ca2fbbf",
+   "para_idx": 3,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "In 2017, the state Supreme Court \u2014 then with a conservative majority \u2014 quashed an effort to strengthen recusal standards following a petition from a group of 54 retired jurists, citing freedom of speech.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph invokes freedom of speech to justify a judicial action, signaling an empowerment rights framing (speech/liberty).",
+   "n": 45,
+   "uuid": "edd7a030-50dd-11ee-adf1-e527e8b9d2b0",
+   "para_idx": 25,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "Embryos are unborn children and thus people as Texas defines them,",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts embryo personhood and rights under Texas law.",
+   "n": 46,
+   "uuid": "8850ad20-2a7a-11ef-a683-8374b4a49520",
+   "para_idx": 18,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph reports criminal charges and agency contact but does not frame a rights claim.",
+   "n": 47,
+   "uuid": "b1ecb630-2f68-11f0-b679-adb315f9bc11",
+   "para_idx": 2,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "The shift in attitude on school pronoun mandates is part of the overall groundswell of support for parental rights,",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames parental rights as a rights claim and asserts support for them.",
+   "n": 48,
+   "uuid": "f4cf20e0-b481-11ee-beb9-c9aabe79f0e9",
+   "para_idx": 10,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "\"The unfortunate reality of Senate Bill 775 is that, now in effect, it includes criminal penalties for individual educators,\" said one school administrator after the law was passed. \"We are not willing to risk those potential consequences and will err on the side of caution on behalf of the individuals who serve our students.\"",
+     "confidence": "medium",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph centers on a law imposing criminal penalties on educators and a administrator's caution about potential consequences, invoking justice/due process without explicitly endorsing a rights claim.",
+   "n": 49,
+   "uuid": "5b8af2a0-df94-11ed-9748-c936dcf7559f",
+   "para_idx": 56,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph contains a plot detail and nominations with no rights claims or framing.",
+   "n": 50,
+   "uuid": "78178000-986c-11ee-b666-b9cb17da0cd3",
+   "para_idx": 30,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "Schriever is not only concerned that she would be unable to provide elective abortions in her home state. She\u2019s also worried that South Dakota\u2019s restrictive law would impede her ability to provide medically necessary abortions when treating patients experiencing pregnancy loss.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames a reproductive-rights claim about a doctor's (and patients') medical decision-making being restricted, invoking privacy/autonomy.",
+   "n": 51,
+   "uuid": "6d82c320-69b4-11ee-b8a3-072d619951c4",
+   "para_idx": 33,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "Medicaid is critical to ensuring that millions of low-income Americans can access sexual and reproductive health services.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames Medicaid funding as essential to accessing reproductive health services, defending bodily autonomy and private medical decision-making.",
+   "n": 52,
+   "uuid": "760764d0-310c-11f0-8d36-4d74540cea04",
+   "para_idx": 6,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "\u201cto pass the strongest pro-life legislation possible.\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph urges passage of strongest pro-life legislation, signaling a defense/promotion of the fetal right to life.",
+   "n": 53,
+   "uuid": "95bda9c0-d523-11ed-8957-8b7806a07b06",
+   "para_idx": 4,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph reports on Pride Night and rainbow tape but does not assert, deny, or contest any rights claim.",
+   "n": 54,
+   "uuid": "814a0e50-9777-11ed-bbdd-d9bd5e566d50",
+   "para_idx": 11,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "a pro-abortion package that would repeal a number of informed consent measures and protections for women \u2014 including removing mandatory waiting periods, eliminating safety regulations for abortion facilities, and requiring Medicaid to pay for abortions",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames expansion of abortion access as a matter of reproductive autonomy by describing repeal of protections tied to women's health decisions.",
+   "n": 55,
+   "uuid": "2b838f50-5662-11ee-bbd3-37bf1111cd76",
+   "para_idx": 3,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes an enforcement scene without asserting or contesting any rights claim.",
+   "n": 56,
+   "uuid": "0023df50-d099-11f0-9519-d7fc34a8312b",
+   "para_idx": 89,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "\"curtail existing protections in education, employment, and healthcare, as well as institute new policies targeting same-sex couples, transgender people, and LGBTQ+ youth.\"",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames LGBTQ+ rights as protected under equal_protection and attributes to HRC the claim that Project 2025 would curtail protections and target LGBTQ+ people.",
+   "n": 57,
+   "uuid": "69d0b920-776a-11ef-9c19-abab734a8aa3",
+   "para_idx": 0,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "parents' rights to decide what their kids should be learning in public schools.",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames a parental-education rights claim under privacy_autonomy.",
+   "n": 58,
+   "uuid": "5ccae150-c277-11ed-adb0-6b72b825a14c",
+   "para_idx": 28,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph is a personal, non-rights statement about serving in Congress; no rights claim is voiced.",
+   "n": 59,
+   "uuid": "86b8f2f0-fedd-11ef-b38e-d1cd6394e93f",
+   "para_idx": 19,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "assaults on LGBTQ+ rights",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph frames LGBTQ+ rights as under assault and defends their protection, anchoring to equal_protection.",
+   "n": 60,
+   "uuid": "bddea1e0-5869-11f0-afac-c9a9c5f7200a",
+   "para_idx": 14,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes services and Medicaid funding without asserting, defending, or contesting any rights claim.",
+   "n": 61,
+   "uuid": "6a306480-9a21-11f0-b838-cb3630cccd04",
+   "para_idx": 9,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph simply states the ban on gender-affirming care and does not articulate a rights claim or position.",
+   "n": 62,
+   "uuid": "0e424870-3242-11ef-976d-119e6a7381b0",
+   "para_idx": 7,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph provides a factual statistic about immigration enforcement with no rights framing or claim.",
+   "n": 63,
+   "uuid": "aa5eb630-d3f7-11ed-b59c-af3f2497db9d",
+   "para_idx": 1,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "Paragraph reports no explicit rights claim; it merely notes positions on same-sex marriage within Hinduism and Buddhism.",
+   "n": 64,
+   "uuid": "6345c800-ad5f-11ee-9b33-c91091bfb60f",
+   "para_idx": 39,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "\u201cstealing the already few opportunities for women at the collegiate level.\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph attributes an assertion that women's opportunities are being stolen by a transgender athlete, framing it as an equal_protection concern.",
+   "n": 65,
+   "uuid": "9839a970-9ae8-11ee-a33d-67031099f284",
+   "para_idx": 7,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "\"I fully support fertility treatments and I think they deserve the protection of the law,\"",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts a privacy_autonomy claim about reproductive medical decision-making by supporting IVF and its legal protection.",
+   "n": 66,
+   "uuid": "2495ccf0-d239-11ee-91fc-c9aabe79f0e9",
+   "para_idx": 33,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "The arts are filled with gay people. As a conductor, it\u2019s an interesting situation because I do think that, culturally, for all the progress that has been they made for gay people on the podium, we have to thank the female conductors\u2014because there\u2019s so many more female conductors now. And I think that what they\u2019ve done is they have broken down this conditioning that authority and leadership has to be \u201cmasculine.\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph explicitly frames LGBTQ inclusion and the breaking of masculine leadership norms as progress and empowerment.",
+   "n": 67,
+   "uuid": "d03f2670-a988-11ee-99c1-93aea7d68876",
+   "para_idx": 22,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph describes library governance with no explicit or implicit rights framing.",
+   "n": 68,
+   "uuid": "ad4b8620-5c12-11f0-9b90-afc3f3d57bc3",
+   "para_idx": 32,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "which bans abortions once a fetal heartbeat is detected.",
+     "confidence": "high",
+     "stance": "contest-deny",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph treats the Heartbeat Act as a justification for restricting abortion, invoking unborn protection (right_to_life) to explain lower abortion numbers.",
+   "n": 69,
+   "uuid": "28b764d0-9624-11ed-b573-61a3a1853103",
+   "para_idx": 4,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "I feel like anyone that has a problem with someone who\u2019s not a straight white man playing this character, you\u2019re not really, truly a fan of the show. You\u2019ve not been watching!",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph defends inclusive casting of an openly queer actor and denounces discrimination against non-straight white men, framing it as an equality/anti-discrimination claim.",
+   "n": 70,
+   "uuid": "2dc2f830-03de-11ef-8fa2-4755aaacf0ef",
+   "para_idx": 1,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "right_to_life": {
+     "evidence": "JD Vance understands and cares about the issue of life at a deep level",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts a pro-life position and frames the unborn as having a right to life.",
+   "n": 71,
+   "uuid": "78719f60-437d-11ef-ae76-53e21afddafb",
+   "para_idx": 3,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph only discusses a hypothetical transgender appointment without asserting or contesting any rights claim.",
+   "n": 72,
+   "uuid": "d8bbe280-6fcf-11ef-a20a-25674a5a9e48",
+   "para_idx": 13,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "This paragraph is a generic consent notice about privacy policy and ads; it does not assert or contest any rights claim.",
+   "n": 73,
+   "uuid": "aed277f0-f12b-11ed-95e5-0ded592c87f7",
+   "para_idx": 22,
+   "issue": "lgbtq"
+  },
+  {
+   "rights_negative": true,
+   "families": {},
+   "rationale": "The paragraph discusses AI policy and government capability without framing any rights-based claim in immigration, reproductive, or LGBTQ contexts.",
+   "n": 74,
+   "uuid": "bbfddd50-3622-11f0-a9e8-ed65ea93b2d0",
+   "para_idx": 222,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "\u201cI just want to tell women that, if they\u2019re ever in the same situation, there is hope,\u201d Vigarino said. \u201cYou could go on to have a healthy baby.\u201d",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph contains a direct assertion about a woman's reproductive outcome and decision-making in pregnancy, implying bodily autonomy in the context of pregnancy.",
+   "n": 75,
+   "uuid": "4096b770-da76-11ef-bc1e-57cf2f82bee5",
+   "para_idx": 18,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "\"This is a reality that women and girls will have to live under, for quite some time before a change is made.\"",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph discusses abortion rights and the impact on women's bodily autonomy, anchored by a quoted line about women living under current restrictions.",
+   "n": 76,
+   "uuid": "c2cbe970-0864-11ef-8300-bf9febccdc1e",
+   "para_idx": 19,
+   "issue": "reproductive_rights"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "Many supported the WSWS campaign to liberate Bogdan and the demand for the unification of Russian and Ukrainian workers.",
+     "confidence": "high",
+     "stance": "neutral-mention",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph centers a liberty/due-process claim (liberation of a political prisoner) within an anti-war context.",
+   "n": 77,
+   "uuid": "7415e300-3990-11ef-b631-d961be694366",
+   "para_idx": 3,
+   "issue": "immigration"
+  },
+  {
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "ensuring that those babies who survived botched abortions enjoy the equal protection under law",
+     "confidence": "high",
+     "stance": "assert-defend",
+     "evidence_in_para": true
+    }
+   },
+   "rationale": "The paragraph asserts an equal-protection claim for babies who survive abortion, anchored by the Born-Alive Abortion Act.",
+   "n": 78,
+   "uuid": "10f480e0-da9b-11ef-9082-1dd828aefc5a",
+   "para_idx": 18,
+   "issue": "reproductive_rights"
+  }
+ ]
+}

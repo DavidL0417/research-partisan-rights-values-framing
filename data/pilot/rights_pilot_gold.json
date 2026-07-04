@@ -1,5 +1,5 @@
 {
- "_about": "Adjudicated gold for ALL 78 pilot items (codebook v0.3). #1-20 from the divergence triage approved by David 2026-07-03; #21-34 adjudicated from David's round-2 coding; #35-78 coded directly by Claude (adjudicator) at David's request 2026-07-03 — PROVENANCE: LLM-adjudicated gold, human-supervised on #1-34; record this in any validation claim. Prefilled into the coder as worked examples with per-item 'why' notes.",
+ "_about": "Pilot gold for ALL 78 items (codebook v0.3). PROVENANCE: LLM-assisted human coding - David Liu (human coder/reviewer) working with Claude Fable 5 (Anthropic, model ID claude-fable-5) as adjudicating co-coder. #1-20: human-coded, then jointly adjudicated (adjudications approved by the human coder); #21-34: human-coded post-worked-examples, jointly adjudicated; #35-78: Fable-5-coded under human review, approved 2026-07-03. Per-item rationale in the 'why' fields; evidence spans machine-verified verbatim. Prefilled into the coder as the browsable answer key.",
  "prefill_version": 3,
  "items": [
   {

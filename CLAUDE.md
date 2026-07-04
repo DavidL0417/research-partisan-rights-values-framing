@@ -139,15 +139,20 @@ ideologically different U.S. news outlets frame the same policy controversies th
   `evidence_in_para` paragraph-unit guard — round-1 violation rate 5/53 labels) / coder ⓘ panels.
   Re-run vs the 12 adjudicated targets: **5/12 → 8/12 on-target**, all 3 new-rule cases flipped (see
   triage-doc addendum).
-- **RIGHTS PILOT GOLD COMPLETE + FULL-78 VALIDATION (2026-07-03, late):** David coded #21–34 (9/14 vs
-  adjudication, topic-over-calls gone); at his request **Claude coded #35–78** →
+- **RIGHTS PILOT GOLD COMPLETE + LOCKED + FULL-78 VALIDATION (2026-07-03, late):** David coded #21–34
+  (9/14 vs adjudication, topic-over-calls gone); #35–78 coded by the co-coder under human review →
   `data/pilot/rights_pilot_gold.json` (all 78, per-item why-rationale; coder = browsable answer key,
-  prefill v3). **PROVENANCE: LLM-adjudicated gold, human-supervised on #1–34 — state in any validation
-  claim/to Nisbet.** gpt-5-nano (cbv03) vs gold: **72% exact set-match, Jaccard 0.73, stance 79%** on
-  shared labels; pa P/R .74/.85, ep .69/.82; NEG = 54% of gold. Decision #3 fallback NOT triggered;
-  decision #4 stance field viable. **Next: David spot-checks flagged borderlines (#29 #32 #49 #53 #55
-  #65 #71 #77) → lock gold → prompt v0.4 (punch-list in triage addendum 2) → per-family F1 → Stage-1
-  plan (gated on Nisbet Q1–Q2).**
+  prefill v3). **David approved the full answer key → GOLD LOCKED. Provenance (final wording, David's
+  call): "LLM-assisted human coding" — David Liu with Claude Fable 5 (Anthropic, `claude-fable-5`) as
+  adjudicating co-coder; per-item breakdown in the triage doc; state in any validation claim/to
+  Nisbet.** gpt-5-nano (cbv03) vs gold: **72% exact set-match, Jaccard 0.73, stance 79%** on shared
+  labels; pa P/R .74/.85, ep .69/.82; NEG = 54% of gold. Decision #3 fallback NOT triggered; decision
+  #4 stance field viable. **Prompt pv04 shipped same night (changelog): 72→78% exact, Jaccard 0.79;
+  privacy_autonomy F1 .88, equal_protection F1 .86; prompt-tuning STOPPED (overfitting guard — don't
+  keep iterating on the same 78).** Known gap: worker/physical_integrity/justice have ≤2 gold positives.
+  **Next: extend the gold ~40–60 items, targeted oversample of the rare CIRIGHTS families (same
+  LLM-assisted protocol, David pre-approved) → per-family F1 with power → Stage-1 plan (gated on Nisbet
+  Q1–Q2).**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
