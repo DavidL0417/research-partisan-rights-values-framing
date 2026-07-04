@@ -143,9 +143,9 @@ ideologically different U.S. news outlets frame the same policy controversies th
   (9/14 vs adjudication, topic-over-calls gone); #35–78 coded by the co-coder under human review →
   `data/pilot/rights_pilot_gold.json` (all 78, per-item why-rationale; coder = browsable answer key,
   prefill v3). **David approved the full answer key → GOLD LOCKED. Provenance (final wording, David's
-  call): "LLM-assisted human coding" — David Liu with Claude Fable 5 (Anthropic, `claude-fable-5`) as
-  adjudicating co-coder; per-item breakdown in the triage doc; state in any validation claim/to
-  Nisbet.** gpt-5-nano (cbv03) vs gold: **72% exact set-match, Jaccard 0.73, stance 79%** on shared
+  call): "LLM-assisted human coding" — David Liu with Claude Fable 5 (Anthropic, `claude-fable-5`,
+  max reasoning effort) as adjudicating co-coder; per-item breakdown in the triage doc; state in any
+  validation claim/to Nisbet.** gpt-5-nano (cbv03) vs gold: **72% exact set-match, Jaccard 0.73, stance 79%** on shared
   labels; pa P/R .74/.85, ep .69/.82; NEG = 54% of gold. Decision #3 fallback NOT triggered; decision
   #4 stance field viable. **Prompt pv04 shipped same night (changelog): 72→78% exact, Jaccard 0.79;
   privacy_autonomy F1 .88, equal_protection F1 .86; prompt-tuning STOPPED (overfitting guard — don't
@@ -153,6 +153,17 @@ ideologically different U.S. news outlets frame the same policy controversies th
   **Next: extend the gold ~40–60 items, targeted oversample of the rare CIRIGHTS families (same
   LLM-assisted protocol, David pre-approved) → per-family F1 with power → Stage-1 plan (gated on Nisbet
   Q1–Q2).**
+- **RIGHTS GOLD EXTENSION BATCH 1 CODED + COMBINED F1 (2026-07-04):** `sample_rights_ext.py` → 54
+  keyword-enriched items (worker/phys-int/justice × pole, pilot articles excluded); co-coder coded all
+  54 (**PENDING David's review** — `data/pilot/rights_ext1_gold.json`, answer key
+  `results/rights_ext1_coder.html`, key `rights_ext1`). Yield: justice 21 / phys-int 14 positives;
+  **worker still only 2 — worker framing is genuinely rare in this corpus** (finding, not a bug). nano
+  pv04 out-of-sample on ext: 63% exact, Jaccard 0.69, stance 74%. **Combined per-family F1 (n=132):
+  privacy_autonomy .89, justice .83, equal_protection .73, physical_integrity .50 — pi RECALL 0.36 is
+  the model's real weak spot (under-calls narrated state violence: disappearances, shackling,
+  trafficking), invisible before the extension.** Next: David reviews ext gold (why-notes flag
+  borderlines #9 #39 #44 #45 #50) → prompt pv05 targeting pi recall, validated on a FRESH batch (no
+  re-tuning on these 132) → numbers to Nisbet package.
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

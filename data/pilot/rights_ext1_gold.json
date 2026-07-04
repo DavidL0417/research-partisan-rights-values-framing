@@ -1,0 +1,580 @@
+{
+ "_about": "Gold for extension batch 1 (54 enriched items, rare-family cells; codebook v0.3). PROVENANCE: LLM-assisted human coding - coded by Claude Fable 5 (claude-fable-5, max reasoning effort) as adjudicating co-coder, 2026-07-04, PENDING David's review. Enriched cells: per-family P/R/F1 only, NOT prevalence. Per-item rationale in 'why'.",
+ "prefill_version": 1,
+ "items": [
+  {
+   "n": 1,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "challenging the Biden administration’s new policy of limiting asylum",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "ACLU challenge defends asylum access = foreign movement (empowerment). Reported challenge = attributed assertion."
+  },
+  {
+   "n": 2,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "His habeas action will be heard in federal court",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Habeas + 'courts can put a stop to this' = fair-process claim asserted."
+  },
+  {
+   "n": 3,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "whether U.S. citizens and noncitizens both deserve due process as laid out in the Fifth Amendment",
+     "confidence": "high",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Fight-about-the-right: due process explicitly at issue; Trump noncommittal → neutral-mention (no clear denial voiced)."
+  },
+  {
+   "n": 4,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "those decisions aren’t being made with courts and with due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Obama asserts the due-process claim against the administration."
+  },
+  {
+   "n": 5,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "non-citizens are entitled to due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Explicit entitlement claim by ACLU."
+  },
+  {
+   "n": 6,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "shackled for weeks inside an air-conditioned shipping container",
+     "confidence": "medium",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Weeks shackled in a shipping container = implicit cruel-treatment framing (rises past prisoners'-conditions to physical_integrity). LLM's NEG under-called narrated state mistreatment."
+  },
+  {
+   "n": 7,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "picking people up without any due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Quoted speaker asserts the due-process violation."
+  },
+  {
+   "n": 8,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "violates due process as it is unconstitutionally vague",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Vagueness-doctrine due-process argument. 'Discriminatory enforcement' is one phrase inside that argument — a touch, not a separate equal_protection claim (§5i); LLM over-multi-labeled."
+  },
+  {
+   "n": 9,
+   "rights_negative": true,
+   "families": {},
+   "why": "Borderline. A mobilization call ('come out and show solidarity… met with protest') advocates protesting but asserts no right — nobody's entitlement is claimed or denied. (An assembly-rights claim would look like 'they can't stop us from marching.')"
+  },
+  {
+   "n": 10,
+   "rights_negative": true,
+   "families": {},
+   "why": "Border-security alert reporting; no claim."
+  },
+  {
+   "n": 11,
+   "rights_negative": false,
+   "families": {
+    "worker": {
+     "evidence": "Children forced to work in meat packing plants and other dangerous places kill",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Child-labor claim defended by the author against the loosening law (the author is the claim-DEFENDER → assert-defend; the law is the contest side). The danger language supports the worker claim — no separate physical_integrity (state violence) claim."
+  },
+  {
+   "n": 12,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "To say these men have been disappeared is not an exaggeration",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Explicit enforced-disappearance claim in the outlet's own voice. LLM's justice-only missed the named disappearance."
+  },
+  {
+   "n": 13,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "blatant violation of the most fundamental due process principles",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Gelernt asserts the due-process claim; 'lifetime sentence in a foreign gulag' colors it (a physical_integrity reading is defensible at low, not required)."
+  },
+  {
+   "n": 14,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "impede residents’ rights to due process",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    },
+    "equal_protection": {
+     "evidence": "promote racial profiling",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Attributed opponents voice two distinct claims: due process (justice) + racial profiling (equal_protection). A quoted side's claims count → assert-defend."
+  },
+  {
+   "n": 15,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "a blatant violation of due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "physical_integrity": {
+     "evidence": "The families were disappeared",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Two claims voiced: due process + disappearance ('cut off from their lawyers' supports the justice half)."
+  },
+  {
+   "n": 16,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "Not a forced disappearance",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The speaker names his own treatment a forced disappearance — physical_integrity, not justice (the LLM routed to the wrong family: the claim is about the disappearance, not the process)."
+  },
+  {
+   "n": 17,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "to be chased, cuffed, caged, and disappeared",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "The author asserts a state-violence experience claim (chased/cuffed/caged/disappeared, lynch mobs). The racial dimension is intrinsic but no distinct equal-treatment claim is voiced — pi is the operative family, not equal_protection (LLM's pick)."
+  },
+  {
+   "n": 18,
+   "rights_negative": true,
+   "families": {},
+   "why": "Fundraising boilerplate — the physical_integrity seed matched 'advertising revenues have all but disappeared' (keyword false positive). The Big-Tech-censorship line is promotional copy, not news rights-framing (cf. pilot #73 boilerplate rule)."
+  },
+  {
+   "n": 19,
+   "rights_negative": true,
+   "families": {},
+   "why": "Border-politics interview claims ('so the border doesn't look as out of control') — horse-race/policy talk, no right claimed."
+  },
+  {
+   "n": 20,
+   "rights_negative": true,
+   "families": {},
+   "why": "Natural-law culture-war commentary ('homosexual unions are sterile by their nature') — no legal right asserted or denied (pilot #37/#38 commentary rule)."
+  },
+  {
+   "n": 21,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "summary deportation without due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "His lawyers' motion asserts the due-process violation (attributed assertion, not mere neutral report)."
+  },
+  {
+   "n": 22,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "to make sure that the children understood the proceedings and could present their claims in court",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Right-to-counsel / fair-hearing claim for unaccompanied children, asserted via the attorney's account."
+  },
+  {
+   "n": 23,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "was \"egregiously wrong.\"",
+     "confidence": "high",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "Contests Obergefell — the marriage right framed here via '14th Amendment's due process protections' (the LIBERTY side) → privacy_autonomy, contest-deny. The equality prong isn't invoked in this paragraph."
+  },
+  {
+   "n": 24,
+   "rights_negative": true,
+   "families": {},
+   "why": "Supply-chain AI product description — forced labor is the tool's subject, not a claim anyone makes (claim-not-topic)."
+  },
+  {
+   "n": 25,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "decades-long documented history of abuse and torture there",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "justice": {
+     "evidence": "unsanitary conditions, and medical neglect",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Advocacy quote voices both: torture/abuse (physical_integrity) AND detention conditions/medical neglect (justice: prisoners' rights) — the codebook's may-be-both case."
+  },
+  {
+   "n": 26,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "the due process that they deserve",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Asserts the due-process entitlement by parallel to wrongful detention abroad."
+  },
+  {
+   "n": 27,
+   "rights_negative": false,
+   "families": {
+    "equal_protection": {
+     "evidence": "scapegoating and criminalizing migrants",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    },
+    "physical_integrity": {
+     "evidence": "deserving of being disappeared into the legal black hole of Guantánamo",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Counsel asserts discriminatory group-targeting (all Venezuelan men painted as gang members) + disappearance. 'Legal black hole' is evocative but the process claim isn't developed → no third label (§5i)."
+  },
+  {
+   "n": 28,
+   "rights_negative": true,
+   "families": {},
+   "why": "Attorney describes program-disenrollment harm to immigrant families — the lawsuit's legal theory isn't voiced in this paragraph; harm description ≠ rights claim."
+  },
+  {
+   "n": 29,
+   "rights_negative": true,
+   "families": {},
+   "why": "Historical fact about church blessings — religious practice, not legal recognition; no claim (cf. ext #20, pilot #37)."
+  },
+  {
+   "n": 30,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "you have to be beaten up by somebody before you’re even allowed to go into a superior court",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "physical_integrity": {
+     "evidence": "without having to be harmed first",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Court-access claim (be heard by a judge before harm) + protection-from-violence claim, both asserted by the bill's advocate."
+  },
+  {
+   "n": 31,
+   "rights_negative": true,
+   "families": {},
+   "why": "'Just plain disappeared' = colloquial (activists left the scene post-Dobbs), a keyword false positive — movement commentary, no claim. LLM over-called right_to_life off the topic."
+  },
+  {
+   "n": 32,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "have some due process rights that the administration must comply with",
+     "confidence": "high",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Report of the Supreme Court ruling affirming due-process rights — reported holding → neutral-mention (nobody in the paragraph argues it)."
+  },
+  {
+   "n": 33,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "If the person dies or they torture them",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Refoulement claim: returning someone to death/torture — asserted via the rhetorical challenge."
+  },
+  {
+   "n": 34,
+   "rights_negative": true,
+   "families": {},
+   "why": "Awards-show logistics; 'strike' appears only as background circumstance."
+  },
+  {
+   "n": 35,
+   "rights_negative": false,
+   "families": {
+    "empowerment": {
+     "evidence": "The first amendment explicitly guarantees freedom of expression",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "justice": {
+     "evidence": "is entitled to due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Padilla asserts two distinct claims: speech (empowerment) + due process (justice). 'Everyone including green card holders' phrasing belongs to the due-process claim — no third equal_protection label (LLM over-labeled)."
+  },
+  {
+   "n": 36,
+   "rights_negative": true,
+   "families": {},
+   "why": "Exact duplicate of ext #18 (same syndicated boilerplate from a different article) — same call: NEG, keyword false positive. Note for the sampler: dedupe identical text next batch."
+  },
+  {
+   "n": 37,
+   "rights_negative": true,
+   "families": {},
+   "why": "Media-coverage-volume complaint (buoys vs child-labor airtime) — child labor is a topic mention, no claim."
+  },
+  {
+   "n": 38,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "expelled hundreds of ethnic Bengali Muslims to Bangladesh in recent weeks without due process",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "HRW asserts expulsion without due process. The ethnic-targeting dimension is descriptive here — a separate equal_protection claim isn't argued in-paragraph (defensible at low)."
+  },
+  {
+   "n": 39,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "had her wrists, waist and ankles shackled",
+     "confidence": "low",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Borderline narrative-vs-claim: the vivid restraint detail (surrounded, handcuffed, 'dragged out', full shackling) functions as an implicit mistreatment claim in her attributed account — LOW confidence (a NEG reading is defensible; contrast #6's weeks-long container shackling at medium)."
+  },
+  {
+   "n": 40,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "prevalent violence has resulted in serious injuries and homicides",
+     "confidence": "high",
+     "stance": "assert-defend"
+    },
+    "justice": {
+     "evidence": "Fulton County Jail is structurally unsafe",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "DOJ allegations: violence/homicides/excessive force (physical_integrity) + unsafe jail conditions (justice: prisoners' rights) — may-be-both."
+  },
+  {
+   "n": 41,
+   "rights_negative": true,
+   "families": {},
+   "why": "Counsel-of-record listing. NEG."
+  },
+  {
+   "n": 42,
+   "rights_negative": true,
+   "families": {},
+   "why": "Culture-war attack column — the torture reference is used to indict media/community, no rights claim voiced (commentary rule)."
+  },
+  {
+   "n": 43,
+   "rights_negative": true,
+   "families": {},
+   "why": "Bare enumeration of districts with parental-notification policies — the policy content isn't conveyed or argued (contrast pilot #62, where the statute's operative text was quoted). NEG; the parents-rights/student-privacy fight lives elsewhere in the article."
+  },
+  {
+   "n": 44,
+   "rights_negative": true,
+   "families": {},
+   "why": "Deportation-efficiency policy advocacy ('deportations must be possible', Frontex role) — operational demands; no right named or denied in-paragraph. Borderline contest-side, but there's no restricted CLAIM voiced to attach it to."
+  },
+  {
+   "n": 45,
+   "rights_negative": false,
+   "families": {
+    "privacy_autonomy": {
+     "evidence": "keeping the abortion-rights amendment from passing",
+     "confidence": "low",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Named right as ballot-fight stake (pilot #29 precedent): opponents allege Issue 1 targets the abortion-rights amendment → privacy_autonomy at LOW, neutral-mention (both sides reported)."
+  },
+  {
+   "n": 46,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "may take precedence over giving immigrants the right to due process under the Constitution",
+     "confidence": "high",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "Trump deprioritizes the named due-process right → contest-deny (the LLM found the family but flipped the stance to assert)."
+  },
+  {
+   "n": 47,
+   "rights_negative": true,
+   "families": {},
+   "why": "Salacious website-history background. NEG."
+  },
+  {
+   "n": 48,
+   "rights_negative": true,
+   "families": {},
+   "why": "Judicial-nomination ethics-rules analysis — compliance question, no rights claim."
+  },
+  {
+   "n": 49,
+   "rights_negative": true,
+   "families": {},
+   "why": "Raid-aftermath reporting; the union appears as an actor ('working to contact families'), not as a rights claim."
+  },
+  {
+   "n": 50,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "All of the detainees have been in shackles",
+     "confidence": "low",
+     "stance": "neutral-mention"
+    }
+   },
+   "why": "Flight-monitoring documentation whose punch detail is universal shackling — implicit degrading-treatment framing at LOW (consistent with #39; a NEG reading is defensible)."
+  },
+  {
+   "n": 51,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "the due process rights afforded to everyone in the United States",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Van Hollen asserts compliance with court orders + due process ('his constitutional rights – and the rights of all')."
+  },
+  {
+   "n": 52,
+   "rights_negative": false,
+   "families": {
+    "justice": {
+     "evidence": "The Left demands Abrego Garcia be returned to the U.S. and receive his due process",
+     "confidence": "medium",
+     "stance": "contest-deny"
+    }
+   },
+   "why": "The due-process demand is attributed, then dismissed as dishonest — the outlet's frame contests the claim → contest-deny (LLM said neutral)."
+  },
+  {
+   "n": 53,
+   "rights_negative": false,
+   "families": {
+    "worker": {
+     "evidence": "Sex-trafficking victims often suffer horrific abuse",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    },
+    "physical_integrity": {
+     "evidence": "so tortured by their traffickers they can barely function",
+     "confidence": "medium",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Human trafficking is a worker sub-right (codebook §4.3) and the torture framing adds physical_integrity — the codebook's explicit trafficking may-be-both case. The LLM's NEG under-called an advocacy feature. (One of only 2 worker positives in this batch — worker framing is genuinely rare in this corpus.)"
+  },
+  {
+   "n": 54,
+   "rights_negative": false,
+   "families": {
+    "physical_integrity": {
+     "evidence": "allegedly subjected to torture",
+     "confidence": "high",
+     "stance": "assert-defend"
+    }
+   },
+   "why": "Narration asserts torture + indefinite foreign imprisonment ('never knowing when or even if he would ever get out')."
+  }
+ ]
+}
