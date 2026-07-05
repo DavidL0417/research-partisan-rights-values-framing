@@ -1,8 +1,9 @@
 """
-rights_slice_cluster_check.py — outlet-clustering robustness for the slice findings.
+rights_slice_cluster_check.py — representativeness + clustering diagnostics for the slice.
 
-Answers "is 6,000 enough, and is it too concentrated?" with numbers (paper §6
-preamble + §8; conversation 2026-07-04). Three checks:
+Answers "is 6,000 enough, is it too concentrated, and what does the flat
+1,000-per-cell design mean for pooled claims?" with numbers (paper §6 preamble,
+§8, §10). Five checks:
 
   1. Composition: paragraphs per article (1 by design), outlets overall and per
      issue x pole cell, top-outlet concentration.
@@ -12,6 +13,14 @@ preamble + §8; conversation 2026-07-04). Three checks:
      L-R gaps.
   3. Leave-one-out: drop the largest outlet from each reproductive pole cell
      and recompute the shares.
+  4. Allocation vs population: the slice is EQUAL-allocation stratified
+     (1,000/cell) but the corpus is not flat (immigration = 55-59% of each
+     pole's codeable paragraphs). Per-cell/per-issue estimates are unaffected;
+     POOLED cross-issue numbers must use the printed population weights.
+     Prints pooled rights-negative by pole, equal- vs population-weighted.
+  5. Coverage of the sampling frame: compound multi-issue articles (issue =
+     "a;b") are excluded by the sampler's exact-match filter; prints how much
+     of the eligible population that is (~1.8%).
 
 Usage:
     python src/rights_slice_cluster_check.py
@@ -101,6 +110,42 @@ def main(reps: int = 4000, seed: int = 7):
         kept = [r for r in cell if r["outlet"] != top]
         print(f"[cluster]   {pole:5} minus {top:16}: pa {share(cell, 'pa'):.1%} -> {share(kept, 'pa'):.1%}   "
               f"rtl {share(cell, 'rtl'):.1%} -> {share(kept, 'rtl'):.1%}   (n {len(cell)} -> {len(kept)})")
+
+    # 4 + 5. allocation vs population, and compound-issue frame coverage
+    import pyarrow.parquet as pq
+    tbl = pq.read_table(config.REPO_ROOT / "data" / "processed" / "paragraphs.parquet",
+                        columns=["issue", "pole", "n_words", "boilerplate"])
+    prows = tbl.to_pylist()
+    elig_all = [r for r in prows if 25 <= r["n_words"] <= 90 and not r["boilerplate"]
+                and r["pole"] in ("left", "right")]
+    compound = [r for r in elig_all if r["issue"] not in config.ISSUES]
+    elig = [r for r in elig_all if r["issue"] in config.ISSUES]
+    pop = Counter((r["issue"], r["pole"]) for r in elig)
+    tot = sum(pop.values())
+    print("\n[cluster] allocation vs population (codeable single-issue pole paragraphs):")
+    for issue in config.ISSUES:
+        for pole in ("left", "right"):
+            n = pop[(issue, pole)]
+            print(f"[cluster]   {issue[:20] + '/' + pole:28} pop {n:>9,} ({n / tot:5.1%})   slice 1,000 (16.7%)")
+    # pooled rights-negative by pole, both weightings
+    cellstats = defaultdict(lambda: {"n": 0, "neg": 0})
+    for j, x in enumerate(spec, 1):
+        r = res[j]
+        if r.get("rights_negative") is None:
+            continue
+        c = cellstats[(x["issue"], x["pole"])]
+        c["n"] += 1
+        c["neg"] += 1 if (r["rights_negative"] or not r.get("families")) else 0
+    print("[cluster] pooled rights-negative by pole (equal-weight vs population-weight):")
+    for pole in ("left", "right"):
+        eq = sum(cellstats[(i, pole)]["neg"] / cellstats[(i, pole)]["n"] for i in config.ISSUES) / 3
+        wt = sum(pop[(i, pole)] for i in config.ISSUES)
+        pw = sum((cellstats[(i, pole)]["neg"] / cellstats[(i, pole)]["n"]) * pop[(i, pole)]
+                 for i in config.ISSUES) / wt
+        print(f"[cluster]   {pole:5}: equal {eq:.1%}   population-weighted {pw:.1%}")
+    print(f"[cluster] compound multi-issue paragraphs excluded from the frame: "
+          f"{len(compound):,} / {len(elig_all):,} = {len(compound) / len(elig_all):.1%} "
+          f"(top: {Counter(r['issue'] for r in compound).most_common(2)})")
 
 
 if __name__ == "__main__":
