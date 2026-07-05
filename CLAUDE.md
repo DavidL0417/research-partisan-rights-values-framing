@@ -191,6 +191,16 @@ ideologically different U.S. news outlets frame the same policy controversies th
   privacy_autonomy on the left (z=+2.9) but right_to_life on the right (z=−3.0); *children* is the
   right's privacy_autonomy word (parents-rights) vs the left's *care/access/doctors*; rtl family lean
   2.82× right. Regenerate both figure chains after Stage 1.
+- **AFFECTED-PARTY ARM STARTED (2026-07-05):** codebook **v0.1 DRAFT** shipped —
+  `codebook/affected_party_codebook.md` (locked 6-label core: Individual + 5 HURIDOCS buckets, single-label,
+  stage-2 on rights-positive paragraphs only; + 2 provisional symmetry labels `unborn` / `public_state` where
+  HURIDOCS orphans the right's protagonists — the right_to_life lesson applied in advance, both collapsible
+  to `other`; parents = status_based example). **Wave-2 rights slice drawn + classifying** for stage-2 power:
+  wave 1 had only 2,722 rights-positive (imm 313/246 — party-share gaps <9–12pp undetectable), so +9,550
+  paragraphs rate-adjusted per cell (seed 46; `--exclude`/`--per-cell` added to the sampler; no article
+  overlap) → target ~1,000 positives per issue×pole cell (~18.5K pooled). Same pinned nano + pv05 so the
+  waves pool. Next: pooled re-analysis + figure regen (rights-doc numbers shift slightly), then the
+  affected-party pilot (sampler → blind coder HTML → `affected_party_llm.py` — the rights playbook verbatim).
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
