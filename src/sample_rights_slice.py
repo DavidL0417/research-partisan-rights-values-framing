@@ -18,6 +18,19 @@ classified results land next to it — both gitignored, reproducible by seed).
 
 Usage:
     python src/sample_rights_slice.py                 # 1000/cell -> 6,000, seed 45
+
+Wave-2 supplement (2026-07-05, affected-party power): the affected-party arm runs
+only on rights-positive paragraphs, and wave 1 left the immigration cells thin
+(313/246 positives). The supplement tops every issue x pole cell up to ~1,000
+rights-positive, sized by each cell's observed positive rate. Same population,
+new seed, wave-1 articles excluded via --exclude so one-paragraph-per-article
+holds across the POOLED sample:
+    python src/sample_rights_slice.py --seed 46 \
+        --exclude data/processed/rights_slice/instances.json \
+        --per-cell immigration:left=2400 --per-cell immigration:right=3400 \
+        --per-cell reproductive_rights:left=850 --per-cell reproductive_rights:right=900 \
+        --per-cell lgbtq:left=950 --per-cell lgbtq:right=1050 \
+        --out data/processed/rights_slice/instances_wave2.json
 """
 from __future__ import annotations
 
@@ -47,11 +60,21 @@ def main():
     ap.add_argument("--max-words", type=int, default=90)
     ap.add_argument("--seed", type=int, default=45)
     ap.add_argument("--out", default=str(OUT_DIR / "instances.json"))
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="instance JSON(s) whose articles are excluded (e.g. a prior wave)")
+    ap.add_argument("--per-cell", action="append", default=[], metavar="ISSUE:POLE=N",
+                    help="override --n-per-cell for one cell, e.g. immigration:left=2400")
     args = ap.parse_args()
     rnd = random.Random(args.seed)
 
+    cell_n = {}
+    for spec in args.per_cell:
+        cell, n = spec.split("=")
+        issue, pole = cell.split(":")
+        cell_n[(issue, pole)] = int(n)
+
     used = set()
-    for f in GOLD_SETS:
+    for f in GOLD_SETS + [pathlib.Path(p) for p in args.exclude]:
         if f.exists():
             used |= {x["uuid"] for x in json.loads(f.read_text())["instances"]}
 
@@ -69,11 +92,12 @@ def main():
     instances = []
     for issue in config.ISSUES:
         for pole in ("left", "right"):
+            n_target = cell_n.get((issue, pole), args.n_per_cell)
             cands = [r for r in elig if r["issue"] == issue and r["pole"] == pole]
             rnd.shuffle(cands)
             got = 0
             for r in cands:
-                if got >= args.n_per_cell:
+                if got >= n_target:
                     break
                 if r["uuid"] in taken:
                     continue
@@ -81,11 +105,13 @@ def main():
                 instances.append({"uuid": r["uuid"], "para_idx": r["para_idx"],
                                   "issue": issue, "pole": pole, "kind": "slice"})
                 got += 1
-            if got < args.n_per_cell:
-                print(f"[slice] WARNING — {issue}/{pole}: only {got}/{args.n_per_cell}")
+            if got < n_target:
+                print(f"[slice] WARNING — {issue}/{pole}: only {got}/{n_target}")
 
     rnd.shuffle(instances)
     outp = pathlib.Path(args.out)
+    if not outp.is_absolute():
+        outp = config.REPO_ROOT / outp
     outp.parent.mkdir(parents=True, exist_ok=True)
     outp.write_text(json.dumps(
         {"_about": "Representative Stage-1 preview slice: RANDOM per issue x pole "
@@ -93,6 +119,8 @@ def main():
                    "excluded. Supports preliminary prevalence estimates; cluster by "
                    "outlet for inference.",
          "seed": args.seed, "n_per_cell": args.n_per_cell,
+         "per_cell_overrides": {f"{i}:{p}": n for (i, p), n in cell_n.items()},
+         "excluded_instance_files": args.exclude,
          "min_words": args.min_words, "max_words": args.max_words,
          "instances": instances}, indent=1))
     by = Counter((x["issue"], x["pole"]) for x in instances)

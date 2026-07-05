@@ -5,6 +5,32 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## affected_party_codebook.md — v0.1 · 2026-07-05 · DRAFT (arm started)
+
+**What changed:** first draft of the affected-party codebook (`affected_party_codebook.md`), the stage-2
+instrument ("whose right is at stake") run only on rights-positive paragraphs. Core = the locked
+2026-06-18 design: **single-label**, **Individual + 5 HURIDOCS Micro-thesaurus-23 group buckets**
+(affiliation_based, status_based, characteristics_not_tolerated, vulnerable_situations, protest_context),
+descriptors as in-codebook examples; + residuals `other` / `unspecified` / `unknown`.
+
+**v0.1 additions (provisional, reversible):** two labels where HURIDOCS — a state-repression-victims
+taxonomy, like CIRIGHTS — is blind to the right's protagonists: **`unborn`** (the right_to_life
+claim-holder) and **`public_state`** (citizens/communities/taxpayers/crime-victims-as-class; the state as
+claim-holder). Same instrument-symmetry rationale as right_to_life-as-family (rights codebook §7.2): a
+study of partisan framing cannot measure the left's protagonists precisely while dumping the right's into
+`other`. Both collapse mechanically to `other:*` if rejected. **Parents** routed as an explicit
+status_based example (not a label). Key rules: affected party ≠ actor ≠ speaker; exemplar individuals
+code as their group; identity-vs-status tie-break; fetus is never "children" (§5c — count the claim
+without endorsing it); stage-2 sees stage-1 labels + evidence (error propagation disclosed).
+
+**Also (same date, rights arm):** wave-2 slice supplement drawn for affected-party statistical power —
+9,550 new paragraphs, rate-adjusted per cell (imm 2400L/3400R, repro 850/900, lgbtq 950/1050, seed 46,
+wave-1 + gold articles excluded) targeting ~1,000 rights-positive per issue×pole cell (wave 1 left
+immigration at 313/246 — party-share gaps under ~9–12pp undetectable). Classified with the same pinned
+nano + pv05 so the waves pool; pooled slice analysis + figures to be re-run on ~18.5K.
+
+---
+
 ## rights STANCE stage — split into a second-stage classifier (sv01→sv02) + per-stage model escalation · 2026-07-04
 
 **What changed:** stance is no longer asked of the family classifier. New `src/rights_stance_llm.py`:

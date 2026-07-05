@@ -372,7 +372,8 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"model_requested": args.model, "model_resolved": resolved_model,
                                "prompt_tag": PROMPT_TAG, "results": results}, indent=1))
-    print(f"[rights-llm] wrote {out.relative_to(config.REPO_ROOT)}  (resolved model: {resolved_model})")
+    out_disp = out.relative_to(config.REPO_ROOT) if out.is_relative_to(config.REPO_ROOT) else out
+    print(f"[rights-llm] wrote {out_disp}  (resolved model: {resolved_model})")
 
     gold_path = pathlib.Path(args.gold)
     if not gold_path.is_absolute():
