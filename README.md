@@ -39,7 +39,7 @@ python -c "import config"        # sanity check; also creates runtime data dirs
 
 The pipeline in run order. Steps 1–5 (corpus + scrape) are built. Of the measurement half, the
 **values arm is complete** (PVD scoring + inference + stance audit + figures — see
-`6.27 - Values Arm — Methodology & Findings.md` for that program chain) and the **rights arm pilot
+`paper/6.27 - Values Arm — Methodology & Findings.md` for that program chain) and the **rights arm pilot
 harness is built** (below); affected parties is not started.
 
 **Corpus construction & filtering (pipeline steps 1–4)**

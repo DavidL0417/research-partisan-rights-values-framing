@@ -331,7 +331,7 @@ needed; neutral↔endorse/oppose threshold calibration; replace illustrative exa
   cut per variant on its own *real* metric; uuid dedup): **9,400,685 scanned → 253,888 unique
   scrape-ready articles** (`data/processed/corpus_scrape_list.csv`).
 - Full design, locked decisions, and realized funnel in
-  [6.16 - Corpus Filtering & Pipeline Methodology.md](<../6.16 - Corpus Filtering & Pipeline Methodology.md>).
+  [6.16 - Corpus Filtering & Pipeline Methodology.md](<../methodology/6.16 - Corpus Filtering & Pipeline Methodology.md>).
 
 ---
 

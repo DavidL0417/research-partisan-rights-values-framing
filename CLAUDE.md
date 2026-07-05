@@ -81,7 +81,7 @@ ideologically different U.S. news outlets frame the same policy controversies th
   universalism/benevolence (left) + security (right) significant; **tradition directionally right but not
   significant** (CI crosses 0); effects small (|d|≈0.05–0.15). Morphological robustness confirmed
   (`pvd_lemma_check.py`: stemming +72% hits, all directions hold). **VALUES ARM COMPLETE + WRITTEN UP** in
-  `6.27 - Values Arm — Methodology & Findings.md` (paper rough draft) + figures `values_knowngroups.html` /
+  `paper/6.27 - Values Arm — Methodology & Findings.md` (paper rough draft) + figures `values_knowngroups.html` /
   `values_stance.html`. The other arms (rights, affected parties) are the unstarted next half (LLM tracks).
 - **PVD word-level diagnostic (2026-06-18):** `src/pvd_word_skew.py` — per-WORD left/right lean (left={L,LC},
   right={R,RC}) for all 1,068 dictionary words: log2 rate-ratio + Monroe et al. "Fightin' Words" log-odds z.
