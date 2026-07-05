@@ -165,6 +165,17 @@ ideologically different U.S. news outlets frame the same policy controversies th
   worse everywhere on family sets (ext1 48% vs nano 70%) — nano stands, replicating stance-track.**
   ext2 gold PENDING David's review (`results/rights_ext2_coder.html`, borderlines #21 #22 #36 #41 #44).
   **Numbers package for Nisbet READY (triage doc addendum 4). Stage-1 plan gated on Nisbet Q1–Q2 only.**
+- **RIGHTS STANCE AXIS RETRACTED (2026-07-04, ext3):** the piggybacked 3-way stance field (assert/
+  contest/neutral) **failed out-of-sample validation and is withdrawn from all findings.** Two-stage
+  stance classifier (`src/rights_stance_llm.py`, mini sv02) scored 88% on the tuned 128-label gold but
+  **44% / Cohen κ 0.20 / contest precision 0.18** on ext3 (54 fresh blind-coded slice labels,
+  `rights_ext3_stance_gold.json`, PENDING David review). Failure: model calls "contest" on any
+  ban/restriction/violation in the *events*, ignoring the paragraph's *voice* → inflated contest ~5.5×.
+  **Codebook decision #4 resolved negative: stance does NOT ship.** Everything stance-based retracted
+  (the "asymmetric contestation" §3, "left ambient/deliberate", etc.); `rights_contest.svg` pulled from
+  the figure page. **ALL FAMILY-BASED FINDINGS UNAFFECTED** (they never used stance). Frame everything
+  as *salience of the rights frame* (always the primary framing). Lesson = out-of-sample validation
+  caught an overfit measurement before the paper; report it as a methods win.
 - **RIGHTS STAGE-1 PREVIEW SLICE + FIGURES (2026-07-04):** `sample_rights_slice.py` → **6,000 random
   paragraphs** (1,000/issue×pole, 1/article, gold excluded) classified by nano pv05 (~$1.5,
   `data/processed/rights_slice/`, gitignored). **Preliminary findings (n=6000, CIs tight):** NEG imm

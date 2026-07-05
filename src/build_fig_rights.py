@@ -359,27 +359,19 @@ def fig_validation():
         y += 14
     h_b = y + 4
 
-    # panel c: the STANCE second stage (per-task model selection)
-    def stance_acc(path):
-        rs = json.loads((PILOT / path).read_text())["results"]
-        ok = sum(1 for r in rs if r["stance_sv"] == r["gold_stance"])
-        n = sum(1 for r in rs if r["stance_sv"])
-        return ok, n
-    stance_rows = [("single-stage (nano pv05, piggybacked)", 72, 99, PAL["gray"])]
-    for lab, f, color in [("second stage, nano sv02", "rights_stance_gold_gpt-5-nano-2025-08-07_sv02.json", PAL["gray"]),
-                          ("second stage, gpt-5-mini sv02 — ADOPTED", "rights_stance_gold_gpt-5-mini_sv02.json", PAL["green"])]:
-        ok, n = stance_acc(f)
-        stance_rows.append((lab, ok, n, color))
+    # panel c: the STANCE axis — the overfit-vs-out-of-sample collapse (retraction)
+    stance_rows = [("stance on the TUNED gold (128 labels)", 112, 128, PAL["gray"]),
+                   ("stance OUT-OF-SAMPLE (ext3, 54 fresh)", 24, 54, PAL["red"])]
     inner_c, y = [], 6
-    X0c, XWc, BWc = 300, 280, 15
+    X0c, XWc, BWc = 320, 260, 15
     for lab, ok, n, color in stance_rows:
         inner_c.append(_t(X0c - 10, y + BWc / 2 + 4, lab, 11.5, PAL["tx"], anchor="end"))
         w = XWc * (ok / n)
         inner_c.append(f'<rect x="{X0c}" y="{y}" width="{w:.1f}" height="{BWc}" rx="3" fill="{color}"/>')
         inner_c.append(_t(X0c + w + 6, y + BWc / 2 + 4, f"{ok/n:.0%}  ({ok}/{n})", 10.5, PAL["tx2"]))
         y += BWc + 6
-    inner_c.append(_t(X0c, y + 12, "adopted config per-class: assert P.89/R.99 · contest P.77/R.62 · neutral P.87/R.59",
-                      10.5, PAL["tx3"]))
+    inner_c.append(_t(X0c, y + 12, "κ = 0.20; contest precision 0.18 → the 3-way stance field does NOT ship (retracted).",
+                      10.5, PAL["red"]))
     h_c = y + 24
 
     write_static_svg(
@@ -394,13 +386,13 @@ def fig_validation():
         [{"type": "plot", "inner": "".join(inner), "h": h_a},
          {"type": "heading", "text": "Exact family-set agreement by evaluation set — and the escalation test"},
          {"type": "plot", "inner": "".join(inner_b), "h": h_b},
-         {"type": "heading", "text": "Stance: split into a dedicated second stage — models selected per task"},
+         {"type": "heading", "text": "The stance field: caught overfitting — out-of-sample validation retired it"},
          {"type": "plot", "inner": "".join(inner_c), "h": h_c}],
         "worker's rarity is a corpus finding (4 gold positives across 186 enriched items), not an "
-        "instrument gap. Per-task model selection, each validated: gpt-5-mini is WORSE on family sets "
-        "(ext1 48% vs nano 70%) but BEST on the stance stage (88% vs 77%) - families run on nano pv05, "
-        "stance on mini sv02. physical_integrity recall (0.53) is the known residual family weakness "
-        "(narrated state violence); stance numbers pending ext3 out-of-sample gold.")
+        "instrument gap. gpt-5-mini is WORSE on family sets (ext1 48% vs nano 70%) - families run on "
+        "nano pv05. The stance field scored 88% on the gold it was tuned against but only 44% (κ 0.20) "
+        "out-of-sample, so it is retracted - the FAMILY findings never used stance and stand. "
+        "physical_integrity recall (0.53) is the known residual family weakness (narrated state violence).")
 
 
 # --------------------------------------------------------------------------- #
@@ -420,7 +412,8 @@ __FIGS__
 
 def write_html(done):
     figs = []
-    for name in ("rights_gap", "rights_mirror", "rights_contest", "rights_validation"):
+    # rights_contest intentionally omitted: it visualized the retracted stance finding (§3).
+    for name in ("rights_gap", "rights_mirror", "rights_validation"):
         p = FIGURES / f"{name}.svg"
         if p.exists():
             figs.append(f'<div class="fig">{p.read_text()}</div>')
@@ -442,7 +435,8 @@ if __name__ == "__main__":
     if a.fig in ("mirror", "all"):
         if slice_ready: fig_mirror(); done.append("mirror")
         else: print("[fig] slice results not ready — skipping mirror")
-    if a.fig in ("contest", "all"):
+    # 'contest' only builds on explicit request — the stance finding it showed is retracted (ext3).
+    if a.fig == "contest":
         if SLICE_STANCE.exists(): fig_contest(); done.append("contest")
         else: print("[fig] stance overlay not ready — skipping contest")
     write_html(done)

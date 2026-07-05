@@ -1,0 +1,438 @@
+{
+ "_about": "ext3 \u2014 out-of-sample stance validation. Fresh slice labels (gold + prompt-example articles already excluded), stratified by the sv02 PREDICTED stance to oversample contest. pred_stance is for analysis only; NEVER shown to the co-coder.",
+ "seed": 46,
+ "instances": [
+  {
+   "n": 4830,
+   "family": "privacy_autonomy",
+   "evidence": "Another hospital had already turned the patient away \u2014 effectively, in petitioner's words, 'dumping' the patient, citing its inability to provide care under Idaho\u2019s total abortion ban.",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 908,
+   "family": "privacy_autonomy",
+   "evidence": "would bar doctors from providing hormone therapy and puberty-blocking treatments to minors, as well as gender-affirming surgeries. Patients already receiving care would be required to \u201cwean\u201d themselves off such treatment in a \u201cmedically appropriate\u201d way.",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 1190,
+   "family": "empowerment",
+   "evidence": "- Risk of World War Three \u2013 AI technology and new methods of censorship could be put to devastating use if war breaks out. And \u201cif\u201d is quickly becoming \u201cwhen\u201d\u2026",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 772,
+   "family": "physical_integrity",
+   "evidence": "\u201clacerated and perforated\u201d a woman\u2019s uterus during a D&E and left the baby\u2019s head \u201cfree-floating in the patient\u2019s abdomen,\u201d a lawsuit says.",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 847,
+   "family": "other",
+   "evidence": "The Supreme Court has decided that the Second Amendment is a nearly inviolable civil right, which means that there are very few ways to take guns away from people.",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 5671,
+   "family": "equal_protection",
+   "evidence": "Under Biden, FEMA apparently stands for First Embrace Migrants and Aliens. FEMA is the welcome wagon for illegals.",
+   "issue": "immigration",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 4076,
+   "family": "equal_protection",
+   "evidence": "will segregate all bathrooms, changing and locker rooms, as well as sleeping quarters by sex in public schools, domestic violence shelters and correctional facilities.",
+   "issue": "lgbtq",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 5474,
+   "family": "empowerment",
+   "evidence": "The Republican majority on Wednesday voted to bar her from the House floor for the rest of the session.",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 583,
+   "family": "privacy_autonomy",
+   "evidence": "rip away fundamental rights from half the population",
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 4980,
+   "family": "worker",
+   "evidence": "The ensuing probe found that the company hired 102 children between the ages of 13 and 17 among PSSI\u2019s thousands of workers at 13 meat-packing plants in eight different states.",
+   "issue": "immigration",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 883,
+   "family": "empowerment",
+   "evidence": "violated the first clause of the First Amendment: \u201cCongress shall make no law respecting an establishment of religion.\u201d",
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 1042,
+   "family": "equal_protection",
+   "evidence": "creating an environment that facilitated the bullying of LGBTQ+ students like Benedict.",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 2221,
+   "family": "physical_integrity",
+   "evidence": "- The risk of child sex trafficking, forced child labor, and sexual exploitation and abuse of these children is immediate and grave.",
+   "issue": "immigration",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 5833,
+   "family": "physical_integrity",
+   "evidence": "they describe using a Taser on one of Laynez's coworkers as \"funny\" and boasting about a $30,000 bonus.",
+   "issue": "immigration",
+   "pole": "left",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 3480,
+   "family": "privacy_autonomy",
+   "evidence": "\u201cMind your own business,\u201d I suppose. It boils down to that.\u201d",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 1904,
+   "family": "justice",
+   "evidence": "The administration is facing a lawsuit aimed at curtailing its ability to release migrants from custody even when facilities are over capacity.",
+   "issue": "immigration",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 3545,
+   "family": "right_to_life",
+   "evidence": "The bill would also include text that reads the \u201cright to life is voluntarily forfeit by a person during the commission of violence or threats of violence against another person or property, as self-defense and defense of property are key elements of the Right to Life, Liberty and the Pursuit of Happiness.\u201d",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 4328,
+   "family": "worker",
+   "evidence": "That Saturday, multiple local labor and reproductive rights organizations gathered outside a United Auto Workers local in Pleasant Valley, a Kansas City suburb, for a rally and canvass kickoff for Amendment 3 and Proposition A, which would create paid sick leave and raise the minimum wage to $15 an hour.",
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 4015,
+   "family": "worker",
+   "evidence": "Democrats believe we need to pay illegal immigrants illegal wages because illegal aliens only pick fruits and vegetables.",
+   "issue": "immigration",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 5039,
+   "family": "justice",
+   "evidence": "focuses a lot clearer on what is a criminal abortion and what isn\u2019t a criminal abortion, and makes it easier to focus when someone does something wrong, and on the other hand, also to get protections when people are doing things right.",
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 5584,
+   "family": "justice",
+   "evidence": "The plaintiffs\u2019 claims that they have \u201csincere legal, moral, ideological, and policy objections to mifepristone being prescribed and used by others\u201d do not meet the threshold of standing to sue, Justice Kavanaugh wrote.",
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 3115,
+   "family": "equal_protection",
+   "evidence": "That's not always the case for same-sex couples, even if they're legally married.",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 233,
+   "family": "other",
+   "evidence": "arguing that the ban does not violate constitutional rights",
+   "issue": "lgbtq",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 2460,
+   "family": "right_to_life",
+   "evidence": "This is wholesale genocide of a category of human beings because of their genetic makeup. It is denying the dignity of people who do not measure up to our standards of perfection, by making sure they never see the light of day.",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 2806,
+   "family": "physical_integrity",
+   "evidence": "toilets and hygiene facilities, as well as medical care to both ICE personnel and detained migrants.",
+   "issue": "immigration",
+   "pole": "left",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 2377,
+   "family": "justice",
+   "evidence": "the lack of \u201ccorrective action\u201d taken by prison guards when it comes to the \u201csexually aggressive and harassing behavior of the transgenders.\u201d",
+   "issue": "lgbtq",
+   "pole": "right",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 2004,
+   "family": "justice",
+   "evidence": "judicial immunity for official acts and her prosecution is unconstitutional.",
+   "issue": "immigration",
+   "pole": "left",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 3711,
+   "family": "physical_integrity",
+   "evidence": "\"The only thing that we\u2019re not doing is we\u2019re not shooting people who come across the border, because of course, the Biden administration would charge us with murder,\" Abbott said during the Jan. 5 radio interview with Dana Loesch, a former editor at Breitbart News and spokesperson for the National Rifle Association.",
+   "issue": "immigration",
+   "pole": "left",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 2885,
+   "family": "empowerment",
+   "evidence": "Religious groups in New York should not be required to provide insurance coverage that violates their deeply held religious beliefs.",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 994,
+   "family": "empowerment",
+   "evidence": "allowing a high school football coach to pray with his team before games.",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 4781,
+   "family": "other",
+   "evidence": "\"The right to shelter wasn\u2019t designed for the entire world,\" he said.",
+   "issue": "immigration",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 2964,
+   "family": "equal_protection",
+   "evidence": "barred males from competing in female sports.",
+   "issue": "lgbtq",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 493,
+   "family": "other",
+   "evidence": "granting citizenship to people born here, long seen as a constitutional promise",
+   "issue": "immigration",
+   "pole": "right",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 1296,
+   "family": "physical_integrity",
+   "evidence": "\"What I thought was innocent and flirtatious affection quickly turned sexual and into a full-fledged rape,\u201d Troy wrote. \u201cI panicked as he undressed me, unable to yell out and frozen by fear.\"",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 3640,
+   "family": "privacy_autonomy",
+   "evidence": "The standard of care for miscarrying patients in the second trimester is to offer to empty the uterus, according to leading medical organizations, which can lower the risk of contracting an infection and developing sepsis.",
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 280,
+   "family": "right_to_life",
+   "evidence": "\u201cto defend and nurture life from the moment a new human being is conceived. The Catholic Church has been clear and consistent in this teaching,\u201d Broglio said. \u201cThe Catholic bishops of the United States are united in our commitment to life and will continue to work as one body in Christ to make abortion unthinkable.\u201d",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 358,
+   "family": "privacy_autonomy",
+   "evidence": "denied an abortion after experiencing serious pregnancy complications that threatened their lives and fertility.",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 3348,
+   "family": "equal_protection",
+   "evidence": "this will happen more and more- women\u2019s sports is NOT THE PLACE for trans identified male athletes",
+   "issue": "lgbtq",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 5717,
+   "family": "privacy_autonomy",
+   "evidence": "[a] person may not knowingly perform, induce, or attempt an abortion.",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 1456,
+   "family": "right_to_life",
+   "evidence": "\"Every veteran deserves a VA that respects the value of every life, especially the unborn,\"",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 2271,
+   "family": "worker",
+   "evidence": "The main cause of the issue appears to stem from understaffing and mismanagement of a \u201cpayment-processing system that has faced multiple long-term catastrophic outages.\u201d",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 4354,
+   "family": "justice",
+   "evidence": "The venue has 21 days to request a hearing, where they can be represented by counsel and present evidence and arguments.",
+   "issue": "lgbtq",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 5358,
+   "family": "empowerment",
+   "evidence": "The people of Pensacola have been told the large \u201cBlack Lives Matter\u201d painting on A Street, the words spelled out with flags of nations that have contributed to Florida culture, is verboten.",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 3050,
+   "family": "privacy_autonomy",
+   "evidence": "commanders who are aware of service members in their units with gender dysphoria, a history of gender dysphoria, or symptoms consistent with gender dysphoria will direct individualized medical record reviews of such service members to confirm compliance with medical standards.",
+   "issue": "lgbtq",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 5170,
+   "family": "right_to_life",
+   "evidence": "the killing of innocent unborn babies under the guise of women\u2019s rights.",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 5056,
+   "family": "other",
+   "evidence": "this task does not constitute a right",
+   "issue": "lgbtq",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 2968,
+   "family": "equal_protection",
+   "evidence": "one must be a woman from birth.",
+   "issue": "lgbtq",
+   "pole": "right",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 2041,
+   "family": "other",
+   "evidence": "AT ISSUE: Major gun rights case challenging the constitutionality of a federal ban on gun possession by individuals subject to domestic violence restraining orders (DVROs).",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 5847,
+   "family": "empowerment",
+   "evidence": "\"deny migrants the right to enter the U.S. to claim asylum\"",
+   "issue": "immigration",
+   "pole": "left",
+   "pred_stance": "neutral-mention"
+  },
+  {
+   "n": 519,
+   "family": "justice",
+   "evidence": "\"have no ability to audit meaningfully the votes that are cast because the servers are somewhere else and are considered proprietary.\"",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 674,
+   "family": "equal_protection",
+   "evidence": "\"gives more to the rich while cutting essentials for the poor\"",
+   "issue": "immigration",
+   "pole": "right",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 4634,
+   "family": "right_to_life",
+   "evidence": "The concept of having an abortion in the later months, and even execution after birth [\u2026] is unacceptable and almost everyone agrees with that.",
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "pred_stance": "contest-deny"
+  },
+  {
+   "n": 1576,
+   "family": "right_to_life",
+   "evidence": "protect the unborn",
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "pred_stance": "assert-defend"
+  },
+  {
+   "n": 988,
+   "family": "physical_integrity",
+   "evidence": "A coalition of human rights groups filed a petition to Indonesia's Supreme Court in 2016 seeking a review of Aceh's regional regulations allowing caning",
+   "issue": "lgbtq",
+   "pole": "left",
+   "pred_stance": "contest-deny"
+  }
+ ]
+}

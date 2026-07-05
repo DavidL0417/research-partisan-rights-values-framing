@@ -24,10 +24,21 @@ stance auditing are separate instruments.
 72% (contest over-fires on violation *events*: P 1.00→0.38) → nano sv02 77% → **gpt-5-mini sv02 88%**
 (assert P .89/R .99; contest P .77/R .62; neutral P .87/R .59). **Per-stage escalation: mini REJECTED
 for families (worse everywhere) but ADOPTED for stance** — model choice is per-task, validated
-per-task. Final rights architecture: families = gpt-5-nano pv05; stance = gpt-5-mini sv02 overlay.
-Caveats: ~5 gold quotes appear as in-prompt examples (small in-sample credit); out-of-sample stance
-validation (ext3, fresh items, co-coded per the LLM-assisted protocol) is the remaining step before
-stance-based claims graduate from SUGGESTIVE.
+per-task. Caveats: ~5 gold quotes appear as in-prompt examples; out-of-sample validation (ext3) pending.
+
+**⛔ 2026-07-04, ext3 — STANCE AXIS RETRACTED (the 88% was overfit).** Out-of-sample validation on 54
+fresh slice labels (never seen by the prompt; stratified to oversample contest; co-coded blind by the
+Fable co-coder, PENDING David review) gives **44% agreement, Cohen's κ = 0.20, contest precision 0.18**
+(4/22 model-contest labels truly contest) — vs 88% on the tuned gold. Best 2-way collapse κ = 0.24.
+Failure mode: the model marks "contest" whenever a ban/restriction/violation appears in the *events*,
+ignoring the paragraph's *voice* (bare statute reports and victims-recounting-violations both mis-read
+as contest) — inflating the slice's right-pole contest rate ~5.5×. **Codebook decision #4 ("piggyback a
+stance field, let pilot κ decide if it ships") is resolved in the negative: the 3-way stance field does
+NOT ship as a measurement.** All claims stay framed as *salience of the rights frame* (always the primary
+framing). Family axis unaffected (never used stance). Lesson: the sv02 gains were fit to the gold; only
+out-of-sample testing exposed it — the validation protocol worked. Files: `rights_ext3_stance_gold.json`,
+`rights_ext3_stance_instances.json`. `rights_stance_llm.py` retained (may support a future coarser
+construct) but its output is not used for findings.
 
 ---
 
