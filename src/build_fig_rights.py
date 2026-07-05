@@ -174,10 +174,11 @@ def fig_mirror():
         [(PAL["blue"], "left-pole outlets"), (PAL["red"], "right-pole outlets"),
          (None, "whiskers = 95% Wilson CI (unclustered)")],
         [{"type": "plot", "inner": "".join(inner), "h": y}],
-        "Representative slice (2,000 reproductive-issue paragraphs), classified by gpt-5-nano pv05 "
-        "(codebook v0.3); preliminary + uncorrected for classifier error; robust to dropping "
-        "evidence-guard-flagged labels. CIs unadjusted for outlet clustering. Salience of the rights "
-        "frame, not endorsement.")
+        "Representative slice (2,000 reproductive-issue paragraphs, one per article, 154 left / 99 right "
+        "outlets), classified by gpt-5-nano pv05 (codebook v0.3); uncorrected for classifier error; robust "
+        "to dropping evidence-guard-flagged labels. Both gaps hold under outlet-clustered inference "
+        "(z = 4.5 and 4.0; src/rights_slice_cluster_check.py) and survive dropping each pole's largest "
+        "outlet. Salience of the rights frame, not endorsement.")
 
 
 # --------------------------------------------------------------------------- #
