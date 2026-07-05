@@ -1,0 +1,1030 @@
+{
+ "model": "gpt-5-mini",
+ "stance_tag": "sv02",
+ "results": [
+  {
+   "set": "pilot",
+   "n": 1,
+   "family": "other",
+   "evidence": "the right to act independently",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 2,
+   "family": "privacy_autonomy",
+   "evidence": "Few decisions in life are more private than the decision whether to terminate a pregnancy",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 3,
+   "family": "equal_protection",
+   "evidence": "ensures fairness and safety in women\u2019s sports by maintaining integrity and competitive balance",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "pilot",
+   "n": 7,
+   "family": "right_to_life",
+   "evidence": "How do you weigh life, even at the embryonic level",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "pilot",
+   "n": 7,
+   "family": "privacy_autonomy",
+   "evidence": "protecting families who use the IVF practice",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "pilot",
+   "n": 9,
+   "family": "privacy_autonomy",
+   "evidence": "right to reproductive freedom",
+   "gold_stance": "assert-defend",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "pilot",
+   "n": 10,
+   "family": "equal_protection",
+   "evidence": "urged that this should be the last time this sort of situation should be allowed to happen, advocating medical testing",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "pilot",
+   "n": 11,
+   "family": "privacy_autonomy",
+   "evidence": "finds it troubling that prosecutors would not pursue abortion cases",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "pilot",
+   "n": 12,
+   "family": "empowerment",
+   "evidence": "appealed to his First Amendment rights",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 13,
+   "family": "equal_protection",
+   "evidence": "prevent biological males from competing in women\u2019s/girls\u2019 sports",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "pilot",
+   "n": 13,
+   "family": "privacy_autonomy",
+   "evidence": "ban gender reassignment surgeries for minors",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "pilot",
+   "n": 16,
+   "family": "privacy_autonomy",
+   "evidence": "a 10-year-old child is being forced to carry a pregnancy that may kill her",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 17,
+   "family": "right_to_life",
+   "evidence": "welcomes and protects every child",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 18,
+   "family": "equal_protection",
+   "evidence": "not a constitutional right for women but the fate of field hockey",
+   "gold_stance": "contest-deny",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 19,
+   "family": "privacy_autonomy",
+   "evidence": "ensure every form of birth control is available",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "pilot",
+   "n": 21,
+   "family": "privacy_autonomy",
+   "evidence": "That suffering is directly related to Texas' abortion bans",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 23,
+   "family": "equal_protection",
+   "evidence": "imperative for the EO\u2019s definition of \u201cmother\u201d and \u201cfather\u201d to include children created through U.S. donor egg or sperm and surrogacy",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 25,
+   "family": "privacy_autonomy",
+   "evidence": "banned different types of transgender \u201cmedical interventions for children, including the likes of hormone therapy and puberty blockers\u201d",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "pilot",
+   "n": 26,
+   "family": "equal_protection",
+   "evidence": "it does not apply this principle to gender-diverse people",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 29,
+   "family": "privacy_autonomy",
+   "evidence": "whether abortion rights can help Democrats in otherwise tough political terrain",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "pilot",
+   "n": 31,
+   "family": "privacy_autonomy",
+   "evidence": "the survival of parental rights",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 32,
+   "family": "right_to_life",
+   "evidence": "ban abortions when an unborn child\u2019s heartbeat can be detected",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "pilot",
+   "n": 33,
+   "family": "privacy_autonomy",
+   "evidence": "defeat a well-funded ballot initiative to enshrine a \u201cright\u201d to abortion in the Florida Constitution",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "pilot",
+   "n": 34,
+   "family": "right_to_life",
+   "evidence": "he would not help a child with life-saving efforts if he or she survived a late-term abortion",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 41,
+   "family": "justice",
+   "evidence": "the government provide notice and time to challenge deportations",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 45,
+   "family": "empowerment",
+   "evidence": "citing freedom of speech",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 46,
+   "family": "right_to_life",
+   "evidence": "Embryos are unborn children and thus people as Texas defines them",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 48,
+   "family": "privacy_autonomy",
+   "evidence": "the overall groundswell of support for parental rights",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 49,
+   "family": "empowerment",
+   "evidence": "it includes criminal penalties for individual educators",
+   "gold_stance": "contest-deny",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 51,
+   "family": "privacy_autonomy",
+   "evidence": "impede her ability to provide medically necessary abortions",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 52,
+   "family": "privacy_autonomy",
+   "evidence": "can access sexual and reproductive health services",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 52,
+   "family": "equal_protection",
+   "evidence": "millions of low-income Americans",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 55,
+   "family": "privacy_autonomy",
+   "evidence": "requiring Medicaid to pay for abortions",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "pilot",
+   "n": 57,
+   "family": "equal_protection",
+   "evidence": "curtail existing protections in education, employment, and healthcare",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 58,
+   "family": "privacy_autonomy",
+   "evidence": "parents' rights to decide what their kids should be learning in public schools",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 60,
+   "family": "equal_protection",
+   "evidence": "renewed assaults on LGBTQ+ rights",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 62,
+   "family": "privacy_autonomy",
+   "evidence": "prohibits clinicians from giving hormones and puberty blockers",
+   "gold_stance": "contest-deny",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "pilot",
+   "n": 65,
+   "family": "equal_protection",
+   "evidence": "stealing the already few opportunities for women at the collegiate level",
+   "gold_stance": "contest-deny",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 66,
+   "family": "privacy_autonomy",
+   "evidence": "I fully support fertility treatments and I think they deserve the protection of the law",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 76,
+   "family": "privacy_autonomy",
+   "evidence": "This is a reality that women and girls will have to live under",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "pilot",
+   "n": 78,
+   "family": "equal_protection",
+   "evidence": "enjoy the equal protection under law",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 1,
+   "family": "empowerment",
+   "evidence": "challenging the Biden administration\u2019s new policy of limiting asylum",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 2,
+   "family": "justice",
+   "evidence": "His habeas action will be heard in federal court",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 3,
+   "family": "justice",
+   "evidence": "whether U.S. citizens and noncitizens both deserve due process as laid out in the Fifth Amendment",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "ext1",
+   "n": 4,
+   "family": "justice",
+   "evidence": "those decisions aren\u2019t being made with courts and with due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 5,
+   "family": "justice",
+   "evidence": "non-citizens are entitled to due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 6,
+   "family": "physical_integrity",
+   "evidence": "shackled for weeks inside an air-conditioned shipping container",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "ext1",
+   "n": 7,
+   "family": "justice",
+   "evidence": "picking people up without any due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 8,
+   "family": "justice",
+   "evidence": "violates due process as it is unconstitutionally vague",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 11,
+   "family": "worker",
+   "evidence": "Children forced to work in meat packing plants and other dangerous places kill",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 12,
+   "family": "physical_integrity",
+   "evidence": "To say these men have been disappeared is not an exaggeration",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 13,
+   "family": "justice",
+   "evidence": "blatant violation of the most fundamental due process principles",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 14,
+   "family": "justice",
+   "evidence": "impede residents\u2019 rights to due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 14,
+   "family": "equal_protection",
+   "evidence": "promote racial profiling",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 15,
+   "family": "justice",
+   "evidence": "a blatant violation of due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 15,
+   "family": "physical_integrity",
+   "evidence": "The families were disappeared",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 16,
+   "family": "physical_integrity",
+   "evidence": "Not a forced disappearance",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 17,
+   "family": "physical_integrity",
+   "evidence": "to be chased, cuffed, caged, and disappeared",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 21,
+   "family": "justice",
+   "evidence": "summary deportation without due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 22,
+   "family": "justice",
+   "evidence": "to make sure that the children understood the proceedings and could present their claims in court",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 23,
+   "family": "privacy_autonomy",
+   "evidence": "was \"egregiously wrong.\"",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "ext1",
+   "n": 25,
+   "family": "physical_integrity",
+   "evidence": "decades-long documented history of abuse and torture there",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 25,
+   "family": "justice",
+   "evidence": "unsanitary conditions, and medical neglect",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 26,
+   "family": "justice",
+   "evidence": "the due process that they deserve",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 27,
+   "family": "equal_protection",
+   "evidence": "scapegoating and criminalizing migrants",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 27,
+   "family": "physical_integrity",
+   "evidence": "deserving of being disappeared into the legal black hole of Guant\u00e1namo",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 30,
+   "family": "justice",
+   "evidence": "you have to be beaten up by somebody before you\u2019re even allowed to go into a superior court",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 30,
+   "family": "physical_integrity",
+   "evidence": "without having to be harmed first",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 32,
+   "family": "justice",
+   "evidence": "have some due process rights that the administration must comply with",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "ext1",
+   "n": 33,
+   "family": "physical_integrity",
+   "evidence": "If the person dies or they torture them",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 35,
+   "family": "empowerment",
+   "evidence": "The first amendment explicitly guarantees freedom of expression",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 35,
+   "family": "justice",
+   "evidence": "is entitled to due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 38,
+   "family": "justice",
+   "evidence": "expelled hundreds of ethnic Bengali Muslims to Bangladesh in recent weeks without due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 39,
+   "family": "physical_integrity",
+   "evidence": "had her wrists, waist and ankles shackled",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 40,
+   "family": "physical_integrity",
+   "evidence": "prevalent violence has resulted in serious injuries and homicides",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 40,
+   "family": "justice",
+   "evidence": "Fulton County Jail is structurally unsafe",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 45,
+   "family": "privacy_autonomy",
+   "evidence": "keeping the abortion-rights amendment from passing",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 46,
+   "family": "justice",
+   "evidence": "may take precedence over giving immigrants the right to due process under the Constitution",
+   "gold_stance": "contest-deny",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 50,
+   "family": "physical_integrity",
+   "evidence": "All of the detainees have been in shackles",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 51,
+   "family": "justice",
+   "evidence": "the due process rights afforded to everyone in the United States",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 52,
+   "family": "justice",
+   "evidence": "The Left demands Abrego Garcia be returned to the U.S. and receive his due process",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "ext1",
+   "n": 53,
+   "family": "worker",
+   "evidence": "Sex-trafficking victims often suffer horrific abuse",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 53,
+   "family": "physical_integrity",
+   "evidence": "so tortured by their traffickers they can barely function",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext1",
+   "n": 54,
+   "family": "physical_integrity",
+   "evidence": "allegedly subjected to torture",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 3,
+   "family": "physical_integrity",
+   "evidence": "Once detainees arrived at the camp, they essentially disappeared",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 4,
+   "family": "justice",
+   "evidence": "deportations that lack proper due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 5,
+   "family": "physical_integrity",
+   "evidence": "credible fear of persecution and torture if returned to Guatemala",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 6,
+   "family": "physical_integrity",
+   "evidence": "a disappearance, the type of extralegal kidnapping used by Latin American military juntas",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 7,
+   "family": "physical_integrity",
+   "evidence": "illegally detained, abducted, and disappeared",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 7,
+   "family": "justice",
+   "evidence": "with no due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 8,
+   "family": "justice",
+   "evidence": "suspending habeas corpus",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "ext2",
+   "n": 9,
+   "family": "empowerment",
+   "evidence": "primarily on account of the First Amendment protected political speech",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 10,
+   "family": "justice",
+   "evidence": "violating detainees' Fifth Amendment right to due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 12,
+   "family": "justice",
+   "evidence": "Nor is there any legitimate reason to do so now",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 13,
+   "family": "physical_integrity",
+   "evidence": "Children died in custody during the Trump administration",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 13,
+   "family": "justice",
+   "evidence": "died of flu-like infections and not being treated",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 15,
+   "family": "justice",
+   "evidence": "without giving them time or notice to fight for protection",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 15,
+   "family": "physical_integrity",
+   "evidence": "even if they face torture or death",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 16,
+   "family": "empowerment",
+   "evidence": "so broadly written that it impedes on free speech",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 17,
+   "family": "empowerment",
+   "evidence": "migrants' abilities to apply for asylum",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 17,
+   "family": "physical_integrity",
+   "evidence": "in danger of being subjected to torture",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 18,
+   "family": "physical_integrity",
+   "evidence": "transnationally disappearing people into prisons where they are subject to torture",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 18,
+   "family": "justice",
+   "evidence": "cutting them off from legal counsel",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 19,
+   "family": "empowerment",
+   "evidence": "you can come here and apply for asylum",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 20,
+   "family": "physical_integrity",
+   "evidence": "beaten and kicked until I was bleeding inside and out",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 20,
+   "family": "justice",
+   "evidence": "After being denied medical attention for days",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 21,
+   "family": "physical_integrity",
+   "evidence": "shackled at the wrists, waist and ankles",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "ext2",
+   "n": 25,
+   "family": "justice",
+   "evidence": "enough time to properly file habeas claims or be heard by the courts",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 26,
+   "family": "physical_integrity",
+   "evidence": "killed 11 people aboard an alleged drug-smuggling boat in the Caribbean, including two survivors",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "ext2",
+   "n": 31,
+   "family": "empowerment",
+   "evidence": "screened by a U.S. asylum officer but at a higher standard",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "ext2",
+   "n": 32,
+   "family": "justice",
+   "evidence": "Fifth Amendment rights to due process, which the Trump Administration has failed to do",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 33,
+   "family": "physical_integrity",
+   "evidence": "beaten with rifle butts, punched, and kicked",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 33,
+   "family": "justice",
+   "evidence": "were not told about the reasons for their detention",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 34,
+   "family": "physical_integrity",
+   "evidence": "remains in an Israeli torture camp today",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 34,
+   "family": "justice",
+   "evidence": "imprisonment without due process is commonplace",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 35,
+   "family": "justice",
+   "evidence": "required the government to give \u201cwritten notice\u201d to any migrant facing deportation to a third country",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "ext2",
+   "n": 36,
+   "family": "worker",
+   "evidence": "inmates are literally running the asylum",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 37,
+   "family": "justice",
+   "evidence": "strengthen due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 37,
+   "family": "privacy_autonomy",
+   "evidence": "keep families together",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 38,
+   "family": "justice",
+   "evidence": "adequate notice and the opportunity to raise fears of persecution or torture",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 40,
+   "family": "worker",
+   "evidence": "workers should get to pocket their hard-earned cash that would otherwise go to union dues",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 41,
+   "family": "physical_integrity",
+   "evidence": "Unaccompanied Alien Children (UACs) \u201chave disappeared\u201d after their release",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 45,
+   "family": "justice",
+   "evidence": "ruled Clarke\u2019s detention violated due process",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "neutral-mention"
+  },
+  {
+   "set": "ext2",
+   "n": 46,
+   "family": "physical_integrity",
+   "evidence": "risen from the \u2018death camps\u2019 & \u2018torture\u2019",
+   "gold_stance": "contest-deny",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 47,
+   "family": "equal_protection",
+   "evidence": "fought against a \u201cman.\u201d",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "ext2",
+   "n": 49,
+   "family": "justice",
+   "evidence": "advocate for the constitutionally guaranteed right to due process",
+   "gold_stance": "assert-defend",
+   "stance_sv": "assert-defend"
+  },
+  {
+   "set": "ext2",
+   "n": 53,
+   "family": "physical_integrity",
+   "evidence": "purports to fear would persecute or torture him",
+   "gold_stance": "contest-deny",
+   "stance_sv": "contest-deny"
+  },
+  {
+   "set": "ext2",
+   "n": 54,
+   "family": "justice",
+   "evidence": "over six weeks locked up, including over a week in solitary confinement",
+   "gold_stance": "neutral-mention",
+   "stance_sv": "assert-defend"
+  }
+ ]
+}

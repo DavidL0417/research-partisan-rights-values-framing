@@ -5,6 +5,32 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## rights STANCE stage — split into a second-stage classifier (sv01→sv02) + per-stage model escalation · 2026-07-04
+
+**What changed:** stance is no longer asked of the family classifier. New `src/rights_stance_llm.py`:
+one narrow call per (paragraph, family, evidence-span) label, judged **relative to the claim in the
+evidence span**, with a 3-step decision procedure (contest checklist: restriction-justification,
+citation-to-attack, scare quotes, unrebutted move-against; attributed-positions-count; narrowed
+neutral). sv02 adds the **dominant-voice guard**: stance follows the paragraph's *handling*, not the
+*events* — a violation recounted by victims/advocates is assert-defend, not contest.
+
+**Why (triage cause: prompt/architecture):** 186-gold confusion matrix showed single-stage stance at
+73% with contest-deny R=0.33 and neutral P=0.31 (the model neutralizes attributed advocates). A
+single-prompt fix attempt (pv06, discarded) bought stance 73→78% but cost family accuracy (ext1 exact
+70→61%) — stance rules crowd out the primary task. Architecture follows the values arm: counting and
+stance auditing are separate instruments.
+
+**Evidence (128 gold stance labels, conditional on gold family):** nano single-stage 73% → nano sv01
+72% (contest over-fires on violation *events*: P 1.00→0.38) → nano sv02 77% → **gpt-5-mini sv02 88%**
+(assert P .89/R .99; contest P .77/R .62; neutral P .87/R .59). **Per-stage escalation: mini REJECTED
+for families (worse everywhere) but ADOPTED for stance** — model choice is per-task, validated
+per-task. Final rights architecture: families = gpt-5-nano pv05; stance = gpt-5-mini sv02 overlay.
+Caveats: ~5 gold quotes appear as in-prompt examples (small in-sample credit); out-of-sample stance
+validation (ext3, fresh items, co-coded per the LLM-assisted protocol) is the remaining step before
+stance-based claims graduate from SUGGESTIVE.
+
+---
+
 ## rights prompt — pv05 (prompt-only; codebook stays v0.3) + model escalation test · 2026-07-04
 
 **What changed (in `src/rights_llm.py` SYSTEM, tag `pv05`):** physical_integrity recall fixes from the
