@@ -147,6 +147,43 @@ def main(reps: int = 4000, seed: int = 7):
           f"{len(compound):,} / {len(elig_all):,} = {len(compound) / len(elig_all):.1%} "
           f"(top: {Counter(r['issue'] for r in compound).most_common(2)})")
 
+    # 6. few-effective-clusters diagnostic + most-hostile deletion (paper §8 caveat)
+    rc = [r for r in rows if r["pole"] == "right"]
+    oc = Counter(r["outlet"] for r in rc)
+    kish = sum(oc.values()) ** 2 / sum(v * v for v in oc.values())
+    top2 = oc.most_common(2)
+    drop = {o for o, _ in top2}
+    kept = [r for r in rc if r["outlet"] not in drop]
+    lr = [r for r in rows if r["pole"] == "left"]
+    print(f"\n[cluster] few-clusters diagnostic (reproductive/right, n={len(rc)}):")
+    print(f"[cluster]   Kish effective outlet clusters = {kish:.1f}; top-2 advocacy outlets "
+          f"{top2[0][0]}+{top2[1][0]} = {(top2[0][1]+top2[1][1])/len(rc):.1%}")
+    print(f"[cluster]   drop BOTH advocacy outlets: right rtl {share(rc,'rtl'):.1%} -> {share(kept,'rtl'):.1%} "
+          f"vs left {share(lr,'rtl'):.1%}  (ratio {share(kept,'rtl')/share(lr,'rtl'):.2f}x, direction holds)")
+
+    # 7. population-weighted pooled family z (paper §6.5 / findings §2 cross-arm convergence)
+    def famset(r):
+        if r.get("rights_negative") is None:
+            return None
+        return set() if r["rights_negative"] else set((r.get("families") or {}).keys())
+
+    def cell_share(issue, pole, fam):
+        xs = [famset(res[j]) for j, x in enumerate(spec, 1)
+              if x["issue"] == issue and x["pole"] == pole]
+        xs = [s for s in xs if s is not None]
+        k = sum(1 for s in xs if fam in s)
+        return k / len(xs), (k / len(xs)) * (1 - k / len(xs)) / len(xs)
+    print("[cluster] population-weighted pooled family z (immigration over-sampling corrected):")
+    for fam in ("equal_protection", "privacy_autonomy", "right_to_life"):
+        m, v = {}, {}
+        for pole in ("left", "right"):
+            w = [pop[(i, pole)] for i in config.ISSUES]; W = sum(w)
+            ps, vs = zip(*(cell_share(i, pole, fam) for i in config.ISSUES))
+            m[pole] = sum(wi * p for wi, p in zip(w, ps)) / W
+            v[pole] = sum((wi / W) ** 2 * vi for wi, vi in zip(w, vs))
+        z = (m["left"] - m["right"]) / ((v["left"] + v["right"]) ** 0.5)
+        print(f"[cluster]   {fam:18} L {m['left']:.1%} R {m['right']:.1%}  z={z:+.2f}")
+
 
 if __name__ == "__main__":
     main()

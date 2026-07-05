@@ -60,10 +60,12 @@ def slice_rows():
     meta = {(j + 1): x for j, x in enumerate(spec)}
     out = []
     for r in json.loads(SLICE_LLM.read_text())["results"]:
+        if r.get("rights_negative") is None:
+            continue  # errored classification (1 item, lgbtq/left) -> excluded, n=5,999 like cluster_check
         m = meta[r["n"]]
-        fams = set() if r.get("rights_negative") else set(r.get("families") or {})
+        fams = set() if r["rights_negative"] else set(r.get("families") or {})
         out.append({"issue": m["issue"], "pole": m["pole"], "fams": fams,
-                    "neg": bool(r.get("rights_negative"))})
+                    "neg": bool(r["rights_negative"])})
     return out
 
 

@@ -446,10 +446,12 @@ Full rationale in [changelog.md](changelog.md) and [7.2 - Rights Arm — Decisio
    triage codebook-first. **Named fallback:** if κ drags after revision, merge `privacy_autonomy` +
    `equal_protection` → one `constitutional_liberty_equality` family (last resort — sacrifices the
    liberty-vs-equality finding).
-4. **Stance axis → PIGGYBACK a 3-way field, let pilot κ decide.** Add a lightweight per-label field
-   `assert-defend / contest-deny / neutral-mention` (modeled on the validated stance two-axis design, κ=0.76);
-   ~zero marginal LLM cost. Ships in the full run **iff** pilot κ clears; else drop to a values-style post-hoc
-   audit. All primary claims stay framed as **salience of the rights frame** regardless.
+4. **Stance axis → RESOLVED NEGATIVE (2026-07-04): the 3-way field does NOT ship.** The piggybacked
+   `assert-defend / contest-deny / neutral-mention` field scored 88% on the tuned 128-label gold but failed
+   out-of-sample validation (ext3: 44% agreement, Cohen κ = 0.20, contest precision 0.18, best 2-way collapse
+   κ = 0.24) — it marks "contest" on any ban/restriction/violation in the *events*, ignoring the paragraph's
+   *voice*. Retracted from all findings; see the 2026-07-04 changelog entry. All primary claims stay framed
+   as **salience of the rights frame** — which was always the plan, so nothing family-based depends on this.
 5. **Carried v0.1 items:**
    - `other` sub-types → **free-text note now, enum later** (don't invent categories before seeing what the
      constitutional layer leaves in the *true* residual).
