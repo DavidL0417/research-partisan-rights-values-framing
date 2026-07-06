@@ -5,6 +5,27 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## affected-party STAGE-2 SLICE COMPLETE + analysis + figures · 2026-07-06
+
+**Run:** gpt-5-mini + apv03 on all 6,345 pooled rights-positive paragraphs — 6,345/6,345, 0 errors,
+evidence-guard flags 0.8% (vs nano's ~17% on rights labels). Survived an app-restart kill at 3,440 via
+the new `--checkpoint`/resume path (atomic partial writes; resume verified idempotent).
+
+**Findings (prelim, salience-of-the-party):** ① repro scissors has a human mirror — left centers women
+66.7/48.5 (clustered z +4.1), right centers the unborn 24.5/6.3 (clustered z −5.2; a hard-right cliff
+6/7/10/27% by bin; the right ADDS the fetus rather than dropping the woman); ② LGBTQ protagonist swap =
+the arm's largest effect — left centers LGBTQ people 71/44 (z +9.5), right recasts onto status groups
+36/13 (z −9.9; right's evidence: women/children/parents/girls); ③ immigration protagonist hypothesis =
+NULL (both poles center migrants ~50/49; the divide is whether rights framing is used, not whose story);
+④ family × party cross-tab: pa→women 61%, ep→LGBTQ 59%, rtl→unborn 79% (near-definitional, disclosed),
+justice/pi→migrants, other→public_state 38% (the sovereignty residual found its holder — both
+provisional labels empirically vindicated). Full record:
+`paper/7.6 - Affected-Party Arm — Preliminary Findings (slice).md`; figures
+`outputs/figures/affected_{who,matrix,validation}.svg` (+ `results/affected_prelim_figures.html`) via
+new `src/build_fig_affected.py`.
+
+---
+
 ## affected-party ext1 LOCKED · per-label gate · MODEL ESCALATION nano→mini · Stage-2 slice launched · 2026-07-06
 
 **ext1 LOCKED** (David approved). **Combined gate table (apv03, n=132): nano exact 54%, κ 0.47,

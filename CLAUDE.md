@@ -246,8 +246,19 @@ ideologically different U.S. news outlets frame the same policy controversies th
   **Mini adopted for this stage** (3rd per-task bake-off: families→nano, stance→mini, party→mini).
   **Stage-2 slice running:** mini+apv03 on all 6,345 pooled rights-positive paragraphs
   (`data/processed/affected_slice/`, gitignored, ~$8; 132 gold articles included, pilot-78
-  prompt-exposure 1.2% disclosed). **Next (on completion): ideology × issue × party + rights-family ×
-  party tables, scissors-style figures, prelim findings doc.**
+  prompt-exposure 1.2% disclosed). Survived an app-restart kill via new `--checkpoint`/resume
+  (atomic partial writes) in `affected_party_llm.py`.
+- **AFFECTED-PARTY STAGE-2 COMPLETE + PRELIM FINDINGS (2026-07-06):** run clean (6,345/6,345, 0 errors,
+  guard 0.8%). **Findings:** ① repro scissors' human mirror — left centers WOMEN 66.7/48.5 (clustered
+  z 4.1), right centers the UNBORN 24.5/6.3 (z 5.2; hard-right cliff 6/7/10/27% by bin; the right adds
+  the fetus, keeps the woman); ② **LGBTQ protagonist swap = headline** — left centers LGBTQ people 71/44
+  (z 9.5), right recasts onto parents/children/girls (status 36/13, z 9.9); ③ immigration = NULL (both
+  poles center migrants ~50%; divide is whether-rights-framing, not whose-story — 3 issues, 3 mechanisms);
+  ④ family×party: pa→women 61%, ep→LGBTQ 59%, rtl→unborn 79%, other→public_state 38% (both provisional
+  labels vindicated). Docs/figures: **[7.6 - Affected-Party Arm — Preliminary Findings (slice).md](<paper/7.6 - Affected-Party Arm — Preliminary Findings (slice).md>)**,
+  `affected_{who,matrix,validation}.svg` (`src/build_fig_affected.py`), `results/affected_prelim_figures.html`.
+  **Next: apv04+ext2 before any full-corpus run; David blind spot-check of slice output; per-outlet
+  concentration check on the unborn cliff; paper-draft integration (the three-arm synthesis).**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
