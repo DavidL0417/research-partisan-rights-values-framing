@@ -313,6 +313,9 @@ def main():
     ap.add_argument("--gold", default=str(GOLD), help="human labels JSON to score against")
     ap.add_argument("--out", default=None)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--checkpoint", type=int, default=200,
+                    help="write partial results to --out every N calls (0 = off); "
+                         "an existing --out file is RESUMED (its completed items are skipped)")
     args = ap.parse_args()
 
     try:
@@ -326,8 +329,36 @@ def main():
                if args.instances else "pilot")
     print(f"[affected-llm] model={args.model}  set={setname}  instances={len(insts)}  prompt={PROMPT_TAG}")
 
+    out = (pathlib.Path(args.out) if args.out else
+           config.REPO_ROOT / "data" / "pilot" / f"affected_{setname}_llm_{args.model}_{PROMPT_TAG}.json")
+    if not out.is_absolute():
+        out = config.REPO_ROOT / out
+
+    # RESUME: skip items already present in an existing output file (kill-safe, 2026-07-06 —
+    # the first Stage-2 launch died at 3,440/6,345 with nothing on disk).
+    prev_results = []
+    if out.exists() and not args.limit:
+        prev = json.loads(out.read_text())
+        prev_results = [r for r in prev.get("results", []) if r.get("party") is not None]
+        done_keys = {(r["uuid"], r["para_idx"]) for r in prev_results}
+        before = len(insts)
+        insts = [i for i in insts if (i["uuid"], i["para_idx"]) not in done_keys]
+        print(f"[affected-llm] resume: {len(prev_results)} done in {out.name}, "
+              f"{len(insts)}/{before} remaining")
+
     from concurrent.futures import ThreadPoolExecutor
     resolved_model = args.model
+
+    def write_out(results_now, partial):
+        merged = sorted(prev_results + results_now, key=lambda r: r["n"])
+        payload = {"model_requested": args.model, "model_resolved": resolved_model,
+                   "prompt_tag": PROMPT_TAG, "results": merged}
+        if partial:
+            payload["partial"] = True
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(".tmp")
+        tmp.write_text(json.dumps(payload, indent=1))
+        tmp.replace(out)  # atomic — a kill mid-write can't corrupt the checkpoint
 
     def work(inst):
         try:
@@ -345,22 +376,19 @@ def main():
             results.append(obj); done += 1
             if done % 20 == 0 or done == len(insts):
                 print(f"  ...{done}/{len(insts)}", flush=True)
-    results.sort(key=lambda r: r["n"])
+            if args.checkpoint and done % args.checkpoint == 0:
+                write_out(results, partial=True)
     n_err = sum(1 for r in results if r.get("party") is None)
     if n_err:
         print(f"  [warn] {n_err} calls errored")
-    n_off = sum(1 for r in results if r.get("evidence_in_para") is False)
-    print(f"  paragraph-unit guard: {n_off}/{len(results)} evidence spans NOT in the paragraph")
+    all_results = prev_results + results
+    n_off = sum(1 for r in all_results if r.get("evidence_in_para") is False)
+    print(f"  paragraph-unit guard: {n_off}/{len(all_results)} evidence spans NOT in the paragraph")
 
-    out = (pathlib.Path(args.out) if args.out else
-           config.REPO_ROOT / "data" / "pilot" / f"affected_{setname}_llm_{args.model}_{PROMPT_TAG}.json")
-    if not out.is_absolute():
-        out = config.REPO_ROOT / out
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"model_requested": args.model, "model_resolved": resolved_model,
-                               "prompt_tag": PROMPT_TAG, "results": results}, indent=1))
+    write_out(results, partial=False)
+    results = sorted(all_results, key=lambda r: r["n"])
     out_disp = out.relative_to(config.REPO_ROOT) if out.is_relative_to(config.REPO_ROOT) else out
-    print(f"[affected-llm] wrote {out_disp}  (resolved model: {resolved_model})")
+    print(f"[affected-llm] wrote {out_disp}  (resolved model: {resolved_model}, {len(results)} total)")
 
     gold_path = pathlib.Path(args.gold)
     if not gold_path.is_absolute():
