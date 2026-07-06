@@ -1,5 +1,5 @@
 {
- "_about": "Affected-party gold EXTENSION 1 (54, label-enriched for rare-label power; NOT representative). Co-coded by Claude Fable 5 under codebook v0.2 (blind to pole/kind; article context for referents only) \u2014 PENDING DAVID'S REVIEW. Also the out-of-sample apv02-vs-apv03 test set (both prompts predate this draw).",
+ "_about": "Affected-party gold EXTENSION 1 (54, label-enriched; NOT representative) \u2014 LOCKED 2026-07-05 (David approved; borderlines #4 #9 #14 #20 #24 #28 #32 #34 #35 #40 #41 #46 #49 reviewed). Co-coded by Claude Fable 5 under codebook v0.2. Provenance: LLM-assisted human coding. Also the out-of-sample apv02-vs-apv03 test (apv03 won, 27/54 vs 22/54).",
  "prefill_version": 1,
  "codebook": "v0.2",
  "items": [
@@ -543,5 +543,6 @@
    "confidence": "low",
    "why": "Cookie-consent boilerplate leak #2 (upstream: segmenter/boilerplate filter). \u00a75k trap."
   }
- ]
+ ],
+ "locked": "2026-07-05"
 }

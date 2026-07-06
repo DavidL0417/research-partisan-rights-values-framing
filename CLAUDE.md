@@ -237,9 +237,17 @@ ideologically different U.S. news outlets frame the same policy controversies th
   key; borderlines #4 #9 #14 #20 #28 #32 #34 #35 #40 #41 #46 #49). Power: public_state 0→13, affiliation
   1→4, individual 3→6, protest 5→8; other still 2 (genuinely rare). apv04 punch-list (validate on a
   future ext2): individual over-call, unspecified never predicted, protest→vs misroute, unknown over-use.
-  Upstream: boilerplate leak #2 (#54), issue-tag FPs (#16 Titan / #25 Rahimi / #42 Fauci). **Next: David
-  reviews ext1 → lock → combined per-label F1 table (n=132) → Stage-2 slice run on the pooled
-  rights-positives (~6.3K, apv03) → the ideology × issue × party + rights-family × party tables/figures.**
+  Upstream: boilerplate leak #2 (#54), issue-tag FPs (#16 Titan / #25 Rahimi / #42 Fauci).
+- **AFFECTED-PARTY: ext1 LOCKED + nano→mini ESCALATION + STAGE-2 SLICE LAUNCHED (2026-07-06):** David
+  approved ext1 → locked. **Gate table (apv03, n=132): nano κ 0.47 / macro-F1 0.51 = FAIL** (unspecified
+  never predicted; cnt→status confusion on the LGBTQ contrast) → per the locked policy tested
+  **gpt-5-mini, same prompt: κ 0.66 / macro-F1 0.66 = PASS** (status .81, cnt .81, vs .77, unborn .74,
+  public_state .64; caveat: unspecified P 1.00/R .17 → slight party-share over-estimates, disclosed).
+  **Mini adopted for this stage** (3rd per-task bake-off: families→nano, stance→mini, party→mini).
+  **Stage-2 slice running:** mini+apv03 on all 6,345 pooled rights-positive paragraphs
+  (`data/processed/affected_slice/`, gitignored, ~$8; 132 gold articles included, pilot-78
+  prompt-exposure 1.2% disclosed). **Next (on completion): ideology × issue × party + rights-family ×
+  party tables, scissors-style figures, prelim findings doc.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

@@ -5,6 +5,25 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## affected-party ext1 LOCKED · per-label gate · MODEL ESCALATION nano→mini · Stage-2 slice launched · 2026-07-06
+
+**ext1 LOCKED** (David approved). **Combined gate table (apv03, n=132): nano exact 54%, κ 0.47,
+macro-F1 0.51** — below the rights-arm bar (.69), with two analysis-threatening failures: `unspecified`
+never predicted (F1 0.00 → forced-party share inflation) and cnt→status_based confusion ×6 (sits
+exactly on the LGBTQ trans-people-vs-parents contrast). **Per the locked per-task escalation policy,
+tested gpt-5-mini with the same prompt on the same gold: exact 70%, κ 0.66, macro-F1 0.66** — pilot
+79% (κ 0.75) / ext1 57% (κ 0.50); status .81, cnt .81 (the cnt→status confusion gone), vs .77,
+protest .77, unborn .74, public_state .64; residual: `unspecified` under-recall (P 1.00 / R .17,
+disclosed caveat) and muddy individual/affiliation (small n). **Mini ADOPTED for the affected-party
+stage** — third per-task bake-off, second mini win (families→nano, stance→mini, party→mini).
+
+**Stage-2 slice run LAUNCHED:** gpt-5-mini + apv03 on all 6,345 pooled rights-positive paragraphs
+(`data/processed/affected_slice/`, gitignored; ~$8). Gold-article overlap 132/6,345 with
+prompt-exposure only on the pilot 78 (1.2%, disclosed). Analysis next: ideology × issue × party +
+rights-family × party.
+
+---
+
 ## affected-party GOLD LOCKED + apv03 + ext1 (rare-label enrichment, out-of-sample) · 2026-07-05 (late)
 
 **Pilot gold LOCKED:** David approved the full 78-item answer key (borderlines #28 #31 #34 #47 #52 #59

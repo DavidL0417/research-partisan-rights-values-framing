@@ -438,8 +438,12 @@ Low-confidence cases feed the revision loop, same as rights (master plan §7).
    protest_context and individual to be the thin cells; if a bucket is near-absent in a representative
    draw, enrich for it (the rights ext1/ext2 playbook) or report its rarity as a finding (the worker
    precedent).
-6. **Model policy unchanged:** gpt-5-nano (pinned snapshot) first, per-task escalation only on validation
-   failure, never frontier.
+6. **Model policy: ESCALATED TO gpt-5-mini (2026-07-06, per-task evidence).** nano failed the combined
+   gate (n=132: κ 0.47, macro-F1 0.51, `unspecified` F1 0.00, cnt→status confusion on the LGBTQ
+   contrast); mini with the identical prompt cleared it (κ 0.66, macro-F1 0.66, both headline
+   confusions resolved). Third per-task bake-off in the project: families→nano, stance→mini,
+   affected-party→mini. Never frontier. Residual disclosed caveat: `unspecified` under-recall
+   (P 1.00 / R .17) — party shares are slight over-estimates on abstract paragraphs.
 
 ---
 
