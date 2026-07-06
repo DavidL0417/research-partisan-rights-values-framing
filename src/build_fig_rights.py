@@ -13,9 +13,10 @@ so the rights figures read as siblings of values_knowngroups/values_stance.
   fig 3 "validation" — per-family P/R/F1 vs the 186-item gold + exact-match by
                        set incl. the gpt-5-mini escalation test.
 
-Data: figs 1-2 read the Stage-1 preview slice (data/processed/rights_slice/ —
-6,000 random paragraphs, 1,000 per issue x pole, classified by gpt-5-nano pv05);
-fig 3 reads the committed gold + run files in data/pilot/.
+Data: figs 1-2 read the Stage-1 preview slice via rights_slice_data.load_slice()
+(data/processed/rights_slice/ — 15,549 random paragraphs pooled across waves 1+2,
+classified by gpt-5-nano pv05; allocation is NOT flat across cells, so issue-level
+bars are pole-balanced); fig 3 reads the committed gold + run files in data/pilot/.
 
 Writes outputs/figures/rights_{gap,mirror,validation}.svg
    +   results/rights_prelim_figures.html (all three, self-contained)
@@ -55,18 +56,12 @@ NANO, MINI = "gpt-5-nano-2025-08-07", "gpt-5-mini"
 
 
 def slice_rows():
-    """Slice classifications joined to issue/pole; one dict per paragraph."""
-    spec = json.loads((SLICE_DIR / "instances.json").read_text())["instances"]
-    meta = {(j + 1): x for j, x in enumerate(spec)}
-    out = []
-    for r in json.loads(SLICE_LLM.read_text())["results"]:
-        if r.get("rights_negative") is None:
-            continue  # errored classification (1 item, lgbtq/left) -> excluded, n=5,999 like cluster_check
-        m = meta[r["n"]]
-        fams = set() if r["rights_negative"] else set(r.get("families") or {})
-        out.append({"issue": m["issue"], "pole": m["pole"], "fams": fams,
-                    "neg": bool(r["rights_negative"])})
-    return out
+    """Slice classifications joined to issue/pole; one dict per paragraph (all pooled waves)."""
+    from rights_slice_data import load_slice
+    return [{"issue": d["issue"], "pole": d["pole"],
+             "fams": set() if d["rights_negative"] else set(d["families"]),
+             "neg": d["rights_negative"]}
+            for d in load_slice()]
 
 
 def wilson(k, n, z=1.96):
@@ -90,51 +85,59 @@ def fig_gap():
     BW, X0, XW, RH = 26, 190, 500, 64
     inner, y = [], 8
     for issue in config.ISSUES:
-        sub = [r for r in rows if r["issue"] == issue]
-        n = len(sub)
-        cats = {k: 0 for k, _ in SEGS}
-        for r in sub:
-            if r["neg"] or not r["fams"]:
-                cats["rights-negative"] += 1
-            else:
-                ci, co = bool(r["fams"] & CIRIGHTS), bool(r["fams"] & CONSTITUTIONAL)
-                if ci and co: cats["both"] += 1
-                elif ci: cats["CIRIGHTS only"] += 1
-                elif co: cats["constitutional only"] += 1
-                else: cats["other/unknown"] += 1
+        # pole-balanced: mean of the two pole cells' shares (the pooled waves are
+        # NOT flat across cells — wave 2 oversampled immigration for stage-2 power)
+        shares = {k: 0.0 for k, _ in SEGS}
+        con_pos = []
+        for pole in ("left", "right"):
+            sub = [r for r in rows if r["issue"] == issue and r["pole"] == pole]
+            n = len(sub)
+            cats = {k: 0 for k, _ in SEGS}
+            for r in sub:
+                if r["neg"] or not r["fams"]:
+                    cats["rights-negative"] += 1
+                else:
+                    ci, co = bool(r["fams"] & CIRIGHTS), bool(r["fams"] & CONSTITUTIONAL)
+                    if ci and co: cats["both"] += 1
+                    elif ci: cats["CIRIGHTS only"] += 1
+                    elif co: cats["constitutional only"] += 1
+                    else: cats["other/unknown"] += 1
+            for k in shares:
+                shares[k] += cats[k] / n / 2
+            pos = n - cats["rights-negative"]
+            con_pos.append((cats["constitutional only"] + cats["both"]) / pos if pos else 0)
         inner.append(_t(X0 - 10, y + BW / 2 + 4, ISSUE_LABEL[issue], 13, PAL["tx"], anchor="end", weight="600"))
         x = X0
-        pos = n - cats["rights-negative"]
         for k, color in SEGS:
-            w = XW * cats[k] / n
+            share = shares[k]
+            w = XW * share
             if w <= 0:
                 continue
             inner.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{BW}" fill="{color}"/>')
-            share = cats[k] / n
             if w > 34 and k != "rights-negative":
                 fill = "#fff" if k != "other/unknown" else PAL["tx"]
                 inner.append(_t(x + w / 2, y + BW / 2 + 4, f"{share:.0%}", 11, fill, anchor="middle", weight="600"))
             elif k == "rights-negative" and w > 60:
                 inner.append(_t(x + w / 2, y + BW / 2 + 4, f"{share:.0%} no rights claim", 11, PAL["tx2"], anchor="middle"))
             x += w
-        # of rights-positive, share touching the constitutional layer
-        con = cats["constitutional only"] + cats["both"]
-        note = f"→ {con/pos:.0%} of this issue's rights claims need the constitutional layer" if pos else ""
+        # of rights-positive, share touching the constitutional layer (pole-balanced)
+        note = f"→ {sum(con_pos)/2:.0%} of this issue's rights claims need the constitutional layer"
         inner.append(_t(X0, y + BW + 16, note, 11, PAL["tx2"]))
         y += RH
     write_static_svg(
         "rights_gap.svg",
         "Where rights claims land: the CIRIGHTS coverage gap",
-        "Representative sample: 6,000 random paragraphs (1,000 per issue x outlet pole), classified per "
-        "codebook v0.3 by the validated classifier. Immigration's rights claims live in the four CIRIGHTS "
-        "families; reproductive and LGBTQ claims overwhelmingly need the added constitutional layer "
+        "Representative sample: 15,549 random paragraphs (two pooled waves, 1,850-4,400 per issue x outlet "
+        "pole; issue bars pole-balanced), classified per codebook v0.3 by the validated classifier. "
+        "Immigration's rights claims live in the four CIRIGHTS families; reproductive and LGBTQ claims "
+        "overwhelmingly need the added constitutional layer "
         "(privacy_autonomy, equal_protection, right_to_life) — without it they fall into 'other'.",
         [(c, l) for l, c in SEGS],
         [{"type": "plot", "inner": "".join(inner), "h": y + 4}],
         "Preliminary Stage-1 preview, pre-sign-off; estimates uncorrected for classifier error "
         "(per-family validation in the companion figure) and robust to dropping evidence-guard-flagged "
-        "labels (shares move <= 5pp, no qualitative change). Salience of the rights FRAME, not "
-        "endorsement. gpt-5-nano, prompt pv05; paragraphs 25-90 words, one per article.")
+        "labels (family shares move <= 5pp, any-claim rates <= 8pp; no qualitative change). Salience of "
+        "the rights FRAME, not endorsement. gpt-5-nano, prompt pv05; paragraphs 25-90 words, one per article.")
 
 
 def fig_mirror():
@@ -176,10 +179,10 @@ def fig_mirror():
         [(PAL["blue"], "left-pole outlets"), (PAL["red"], "right-pole outlets"),
          (None, "whiskers = 95% Wilson CI (unclustered)")],
         [{"type": "plot", "inner": "".join(inner), "h": y}],
-        "Representative slice (2,000 reproductive-issue paragraphs, one per article, 154 left / 99 right "
-        "outlets), classified by gpt-5-nano pv05 (codebook v0.3); uncorrected for classifier error; robust "
-        "to dropping evidence-guard-flagged labels. Both gaps hold under outlet-clustered inference "
-        "(z = 4.5 and 4.0; src/rights_slice_cluster_check.py) and survive dropping each pole's largest "
+        "Representative pooled slice (3,750 reproductive-issue paragraphs, one per article, 198 left / 129 "
+        "right outlets), classified by gpt-5-nano pv05 (codebook v0.3); uncorrected for classifier error; "
+        "robust to dropping evidence-guard-flagged labels. Both gaps hold under outlet-clustered inference "
+        "(z = 7.1 and 4.2; src/rights_slice_cluster_check.py) and survive dropping each pole's largest "
         "outlet. Salience of the rights frame, not endorsement.")
 
 
@@ -407,7 +410,8 @@ HTML = """<!DOCTYPE html>
 h1{font-size:22px;color:#1a1a18}p{font-size:13px;color:#5f5e5a;line-height:1.5}
 svg{max-width:100%;height:auto}</style></head><body><div class="wrap">
 <h1>Rights arm — preliminary figures</h1>
-<p>Figures 1–2: Stage-1 preview on a representative 6,000-paragraph slice (gpt-5-nano pv05, codebook v0.3).
+<p>Figures 1–2: Stage-1 preview on a representative pooled slice — 15,549 paragraphs, waves 1+2
+(gpt-5-nano pv05, codebook v0.3).
 Figure 3: instrument validation vs the 186-item gold. Regenerate: <code>python src/build_fig_rights.py</code>.</p>
 __FIGS__
 </div></body></html>"""

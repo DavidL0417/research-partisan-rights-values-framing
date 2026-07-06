@@ -43,35 +43,33 @@ SCORES = config.REPO_ROOT / "data" / "processed" / "pvd_scores.csv"
 
 
 def main(reps: int = 4000, seed: int = 7):
-    spec = json.loads((SLICE_DIR / "instances.json").read_text())["instances"]
-    res = {r["n"]: r for r in json.loads((SLICE_DIR / "llm_gpt-5-nano_pv05.json").read_text())["results"]}
+    from rights_slice_data import load_slice
+    data = load_slice()  # all classified waves, pooled
     outlet = {}
     with open(SCORES) as f:
         for r in csv.DictReader(f):
             outlet[r["uuid"]] = r["outlet"]
+    for d in data:
+        d["outlet"] = outlet[d["uuid"]]
 
     # 1. composition
-    uuids = [x["uuid"] for x in spec]
-    print(f"[cluster] paragraphs={len(spec)}  unique articles={len(set(uuids))}  "
-          f"unique outlets={len({outlet[u] for u in uuids})}")
-    print(f"[cluster] {'cell':28}{'outlets':>8}{'top-outlet share':>18}{'top-5 share':>12}")
+    uuids = [d["uuid"] for d in data]
+    n_w = Counter(d["wave"] for d in data)
+    print(f"[cluster] paragraphs={len(data)} ({' + '.join(f'wave{w}={n}' for w, n in sorted(n_w.items()))})  "
+          f"unique articles={len(set(uuids))}  unique outlets={len({d['outlet'] for d in data})}")
+    print(f"[cluster] {'cell':28}{'n':>6}{'outlets':>8}{'top-outlet share':>18}{'top-5 share':>12}")
     for issue in config.ISSUES:
         for pole in ("left", "right"):
-            cell = [outlet[x["uuid"]] for x in spec if x["issue"] == issue and x["pole"] == pole]
+            cell = [d["outlet"] for d in data if d["issue"] == issue and d["pole"] == pole]
             c = Counter(cell)
             t1, t5 = c.most_common(1)[0], sum(n for _, n in c.most_common(5))
-            print(f"[cluster] {issue[:20] + '/' + pole:28}{len(c):>8}"
+            print(f"[cluster] {issue[:20] + '/' + pole:28}{len(cell):>6}{len(c):>8}"
                   f"{t1[1] / len(cell):>13.1%} ({t1[0][:14]}){t5 / len(cell):>11.1%}")
 
     # repro rows with outlet + family flags
-    rows = []
-    for j, x in enumerate(spec, 1):
-        if x["issue"] != "reproductive_rights":
-            continue
-        r = res[j]
-        fams = set() if r.get("rights_negative") else set(r.get("families") or {})
-        rows.append({"pole": x["pole"], "outlet": outlet[x["uuid"]],
-                     "pa": "privacy_autonomy" in fams, "rtl": "right_to_life" in fams})
+    rows = [{"pole": d["pole"], "outlet": d["outlet"],
+             "pa": "privacy_autonomy" in d["families"], "rtl": "right_to_life" in d["families"]}
+            for d in data if d["issue"] == "reproductive_rights"]
 
     def share(rs, key):
         return sum(r[key] for r in rs) / len(rs) if rs else 0.0
@@ -122,20 +120,20 @@ def main(reps: int = 4000, seed: int = 7):
     elig = [r for r in elig_all if r["issue"] in config.ISSUES]
     pop = Counter((r["issue"], r["pole"]) for r in elig)
     tot = sum(pop.values())
+    slice_n = Counter((d["issue"], d["pole"]) for d in data)
     print("\n[cluster] allocation vs population (codeable single-issue pole paragraphs):")
     for issue in config.ISSUES:
         for pole in ("left", "right"):
             n = pop[(issue, pole)]
-            print(f"[cluster]   {issue[:20] + '/' + pole:28} pop {n:>9,} ({n / tot:5.1%})   slice 1,000 (16.7%)")
+            sn = slice_n[(issue, pole)]
+            print(f"[cluster]   {issue[:20] + '/' + pole:28} pop {n:>9,} ({n / tot:5.1%})   "
+                  f"slice {sn:,} ({sn / len(data):5.1%})")
     # pooled rights-negative by pole, both weightings
     cellstats = defaultdict(lambda: {"n": 0, "neg": 0})
-    for j, x in enumerate(spec, 1):
-        r = res[j]
-        if r.get("rights_negative") is None:
-            continue
-        c = cellstats[(x["issue"], x["pole"])]
+    for d in data:
+        c = cellstats[(d["issue"], d["pole"])]
         c["n"] += 1
-        c["neg"] += 1 if (r["rights_negative"] or not r.get("families")) else 0
+        c["neg"] += 1 if d["rights_negative"] else 0
     print("[cluster] pooled rights-negative by pole (equal-weight vs population-weight):")
     for pole in ("left", "right"):
         eq = sum(cellstats[(i, pole)]["neg"] / cellstats[(i, pole)]["n"] for i in config.ISSUES) / 3
@@ -162,16 +160,9 @@ def main(reps: int = 4000, seed: int = 7):
           f"vs left {share(lr,'rtl'):.1%}  (ratio {share(kept,'rtl')/share(lr,'rtl'):.2f}x, direction holds)")
 
     # 7. population-weighted pooled family z (paper §6.5 / findings §2 cross-arm convergence)
-    def famset(r):
-        if r.get("rights_negative") is None:
-            return None
-        return set() if r["rights_negative"] else set((r.get("families") or {}).keys())
-
     def cell_share(issue, pole, fam):
-        xs = [famset(res[j]) for j, x in enumerate(spec, 1)
-              if x["issue"] == issue and x["pole"] == pole]
-        xs = [s for s in xs if s is not None]
-        k = sum(1 for s in xs if fam in s)
+        xs = [d for d in data if d["issue"] == issue and d["pole"] == pole]
+        k = sum(1 for d in xs if fam in d["families"])
         return k / len(xs), (k / len(xs)) * (1 - k / len(xs)) / len(xs)
     print("[cluster] population-weighted pooled family z (immigration over-sampling corrected):")
     for fam in ("equal_protection", "privacy_autonomy", "right_to_life"):

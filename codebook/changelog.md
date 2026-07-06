@@ -23,11 +23,14 @@ status_based example (not a label). Key rules: affected party ≠ actor ≠ spea
 code as their group; identity-vs-status tie-break; fetus is never "children" (§5c — count the claim
 without endorsing it); stage-2 sees stage-1 labels + evidence (error propagation disclosed).
 
-**Also (same date, rights arm):** wave-2 slice supplement drawn for affected-party statistical power —
-9,550 new paragraphs, rate-adjusted per cell (imm 2400L/3400R, repro 850/900, lgbtq 950/1050, seed 46,
-wave-1 + gold articles excluded) targeting ~1,000 rights-positive per issue×pole cell (wave 1 left
-immigration at 313/246 — party-share gaps under ~9–12pp undetectable). Classified with the same pinned
-nano + pv05 so the waves pool; pooled slice analysis + figures to be re-run on ~18.5K.
+**Also (same date, rights arm):** wave-2 slice supplement drawn + classified for affected-party
+statistical power — 9,550 new paragraphs, rate-adjusted per cell (imm 2400L/3400R, repro 850/900, lgbtq
+950/1050, seed 46, wave-1 + gold articles excluded) targeting ~1,000 rights-positive per issue×pole cell
+(wave 1 left immigration at 313/246 — party-share gaps under ~9–12pp undetectable). Same pinned nano +
+pv05 so the waves pool → **pooled slice = 15,549 paragraphs, 6,345 rights-positive (≥1,009/cell), 580
+outlets** (`src/rights_slice_data.py` is now the single loader for all slice consumers). Pooled re-analysis
+same day: every wave-1 finding held, z's tightened (scissors 10.3/10.1; clustered 7.1/4.2); figures,
+word-skew pages, and all three rights docs updated to pooled numbers.
 
 ---
 

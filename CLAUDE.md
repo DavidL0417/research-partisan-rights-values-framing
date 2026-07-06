@@ -195,12 +195,18 @@ ideologically different U.S. news outlets frame the same policy controversies th
   `codebook/affected_party_codebook.md` (locked 6-label core: Individual + 5 HURIDOCS buckets, single-label,
   stage-2 on rights-positive paragraphs only; + 2 provisional symmetry labels `unborn` / `public_state` where
   HURIDOCS orphans the right's protagonists — the right_to_life lesson applied in advance, both collapsible
-  to `other`; parents = status_based example). **Wave-2 rights slice drawn + classifying** for stage-2 power:
-  wave 1 had only 2,722 rights-positive (imm 313/246 — party-share gaps <9–12pp undetectable), so +9,550
-  paragraphs rate-adjusted per cell (seed 46; `--exclude`/`--per-cell` added to the sampler; no article
-  overlap) → target ~1,000 positives per issue×pole cell (~18.5K pooled). Same pinned nano + pv05 so the
-  waves pool. Next: pooled re-analysis + figure regen (rights-doc numbers shift slightly), then the
-  affected-party pilot (sampler → blind coder HTML → `affected_party_llm.py` — the rights playbook verbatim).
+  to `other`; parents = status_based example). **Wave-2 rights slice DONE + POOLED RE-ANALYSIS SHIPPED
+  (same day):** wave 1 had only 2,722 rights-positive (imm 313/246 — party-share gaps <9–12pp undetectable),
+  so +9,550 paragraphs rate-adjusted per cell (seed 46; `--exclude`/`--per-cell` added to the sampler; no
+  article overlap), classified with the same pinned nano + pv05 (~$2.5) → **pooled slice = 15,549 paragraphs
+  / 6,345 rights-positive (≥1,009 per issue×pole cell), 580 outlets**, loaded via `src/rights_slice_data.py`
+  (all slice consumers now read both waves; allocation non-flat → issue numbers pole-balanced, pooled numbers
+  population-weighted). **Every wave-1 finding held, z's tightened:** scissors pa 46.9/30.6 z=10.3, rtl
+  14.9/5.0 z=10.1 (outlet-clustered z 7.1/4.2, Kish ~13 caveat stands); gap 88/81/70; imm any-claim z=4.4;
+  lgbtq ep z=3.3, pa right-lean z=−2.4 (still guard-sensitive). Figures + word-skew pages regenerated;
+  paper draft / prelim findings / plain-language docs updated to pooled numbers. Next: the affected-party
+  pilot (sampler over pooled rights-positives → blind coder HTML → `affected_party_llm.py` — the rights
+  playbook verbatim).
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

@@ -3,10 +3,13 @@ rights_word_skew.py — per-WORD partisan lean of rights-claim language (the
 rights-arm sibling of pvd_word_skew.py).
 
 Unit: the words inside the classifier's EVIDENCE SPANS — the verbatim quotes
-that anchor each family label — from the Stage-1 preview slice (6,000 random
-paragraphs, 1,000 per issue x pole). Evidence spans are the rights analog of
-PVD dictionary hits: the exact language a rights claim rides on. Labels whose
-evidence failed the paragraph-unit guard are EXCLUDED.
+that anchor each family label — from the Stage-1 preview slice (pooled waves
+via rights_slice_data.load_slice(); 15,549 random paragraphs). Evidence spans
+are the rights analog of PVD dictionary hits: the exact language a rights
+claim rides on. Labels whose evidence failed the paragraph-unit guard are
+EXCLUDED. The pooled allocation is not flat across cells, but every statistic
+here is RATE-based per pole (per-million-token rates; Monroe log-odds on pole
+totals), so unequal cell sizes don't bias the lean.
 
 For each (word, family): counts by outlet pole (left={L,LC}, right={R,RC}),
 log2 rate-ratio (+0.5 smoothing) and Monroe et al. (2008) weighted log-odds z
@@ -52,9 +55,8 @@ because until again further once here now new old get got one two three""".split
 
 
 def main():
-    spec = json.loads((SLICE_DIR / "instances.json").read_text())["instances"]
-    meta = {j + 1: x for j, x in enumerate(spec)}
-    results = json.loads((SLICE_DIR / "llm_gpt-5-nano_pv05.json").read_text())["results"]
+    from rights_slice_data import load_slice
+    data = load_slice()  # all pooled waves
 
     scopes = ["all"] + list(config.ISSUES)
     counts = {s: defaultdict(Counter) for s in scopes}   # scope -> (word,family) -> {L,R}
@@ -62,14 +64,11 @@ def main():
     n_labels = {s: 0 for s in scopes}
     n_paras = {s: 0 for s in scopes}
 
-    for r in results:
-        if r.get("rights_negative") is None:
-            continue
-        m = meta[r["n"]]
-        pole, issue = m["pole"], m["issue"]
+    for r in data:
+        pole, issue = r["pole"], r["issue"]
         for s in ("all", issue):
             n_paras[s] += 1
-        for fam, v in (r.get("families") or {}).items():
+        for fam, v in r["families"].items():
             if not isinstance(v, dict) or v.get("evidence_in_para") is False:
                 continue  # unit-guard: evidence not from the paragraph
             words = [w for w in TOKEN_RE.findall((v.get("evidence") or "").lower())

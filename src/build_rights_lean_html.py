@@ -64,17 +64,12 @@ def top_words(issue, fam, k=4):
 
 
 def main():
-    spec = json.loads((SLICE_DIR / "instances.json").read_text())["instances"]
-    meta = {j + 1: x for j, x in enumerate(spec)}
-    res = json.loads((SLICE_DIR / "llm_gpt-5-nano_pv05.json").read_text())["results"]
+    from rights_slice_data import load_slice
     rows = []
-    for r in res:
-        if r.get("rights_negative") is None:
-            continue
-        m = meta[r["n"]]
-        fams = {f for f, v in (r.get("families") or {}).items()
+    for r in load_slice():  # all pooled waves; per-pole rates are allocation-safe
+        fams = {f for f, v in r["families"].items()
                 if not (isinstance(v, dict) and v.get("evidence_in_para") is False)}
-        rows.append({"issue": m["issue"], "pole": m["pole"], "fams": fams})
+        rows.append({"issue": r["issue"], "pole": r["pole"], "fams": fams})
 
     data = []
     for issue in config.ISSUES:
