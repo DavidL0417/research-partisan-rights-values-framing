@@ -1,0 +1,1187 @@
+{
+ "_about": "Affected-party pilot coding set (codebook v0.1). References + stage-1 rights labels/evidence (stance stripped \u2014 retracted). build_affected_pilot.py pulls text via uuid+para_idx. `kind` and `pole` are post-hoc only; never shown to the coder. One paragraph per article.",
+ "seed": 47,
+ "params": {
+  "n_per_cell": 10,
+  "n_per_theme": 2
+ },
+ "instances": [
+  {
+   "uuid": "1b787b70-a244-11ed-8bcb-61b838033bb9",
+   "para_idx": 2,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "empowerment": {
+     "evidence": "\"deny migrants the right to enter the U.S. to claim asylum\"",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "e660e050-9869-11ed-ae2f-e181239df9ce",
+   "para_idx": 8,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:dual_claim",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "universal access to abortions",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "right_to_life": {
+     "evidence": "guarding young college women and their unborn children",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "9c1bcb80-b280-11ef-802c-cdea5067d431",
+   "para_idx": 41,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "the sex-based discrimination claim \u201cis the most straightforward way to think about what\u2019s going on here.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "a6424640-ebf9-11ef-ac83-45e79d1b4bfe",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "You have the right to request removal of your data by calling the EGV program office at (512) 463-0001 during normal operating hours (Mon-Fri 8AM-5PM).",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "equal_protection": {
+     "evidence": "Back in 2016 and 2017, Patrick pushed for a law that would limit transgender people\u2019s ability to use the bathroom that matches their identity.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "dce25790-cd8c-11ed-b7e3-6dac3954fc93",
+   "para_idx": 9,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "They aren't pro-life. They're pro-death, and it's disgusting.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "e4269710-a501-11f0-b73d-65ada6149cd8",
+   "para_idx": 32,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:public_state",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "\u201cMy answer is that each local community decision should be made between parents and educators and teachers in each community,\u201d Spanberger said, pointing to her background in law enforcement and role as a mother.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "d39de7b0-b492-11ee-954c-37bf1111cd76",
+   "para_idx": 13,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "use gender-neutral bathrooms or those matching their sex, not their gender identity",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "9704adf0-ce05-11f0-baca-3d475e881d9e",
+   "para_idx": 6,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "Their lives would be in peril if they were forced to go back or stay in Afghanistan.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "9ce81a30-6205-11ef-a20a-25674a5a9e48",
+   "para_idx": 3,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "The science is clear: a new and distinct human being comes into existence at fertilization.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "7e9910c0-eb7b-11ef-b391-0d346e1dd3b3",
+   "para_idx": 0,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "target demonstrators \u2014 particularly Muslim and Arab students \u2014 for engaging in activity protected by the First Amendment.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "5760bf80-cbdb-11f0-9b92-7919a9ddea75",
+   "para_idx": 8,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "justice": {
+     "evidence": "The refugee program is now under full review, and those found to have been admitted improperly may have their status revoked.",
+     "confidence": "medium",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "4187a250-5432-11ee-adf1-e527e8b9d2b0",
+   "para_idx": 12,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "he would not assist a baby that is born alive in a botched abortion.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "03d7f910-500c-11ef-a152-d917b68b070e",
+   "para_idx": 1,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:dual_claim",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "Many women choose abortion because they do not want to jeopardize their careers or have the challenge of juggling a child and work.",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "right_to_life": {
+     "evidence": "However, this brave mom chose Life, finding out she was pregnant just two months before her world championship race.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "0dde2930-e98c-11ed-8d68-2b99579aa3c4",
+   "para_idx": 14,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:parents_rights",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "\"recommend[ed] health care professionals begin pubertal hormone suppression\u2026 after [transgender children] first exhibit physical changes of puberty (Tanner stage 2).\"",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "d776cc30-9573-11f0-9cfa-4140a8fc726b",
+   "para_idx": 7,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "physical_integrity": {
+     "evidence": "A Clinton-appointed judge issued a preliminary injunction on Wednesday that requires Immigration officials to provide more adequate space and accommodations for detainees.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "321f0f40-51b9-11ee-8ca5-ab6008174bda",
+   "para_idx": 16,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "And parents have nothing to do with it.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "f1b7b670-5a26-11ee-8ca5-ab6008174bda",
+   "para_idx": 7,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:parents_rights",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "\u201cto dictate \u2014 in prescriptive terms that single out one characteristic \u2014 legal standards\u201d for judges to apply",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "privacy_autonomy": {
+     "evidence": "courts could already consider parents\u2019 handling of gender identity",
+     "confidence": "medium",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "2aaa1cc0-8d13-11ed-bc4a-777cd545a96a",
+   "para_idx": 21,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "justice": {
+     "evidence": "But there is a 2 million-case immigration court backlog, so cases often are not heard for years.",
+     "confidence": "medium",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "deac8450-d287-11ee-a174-f73d34222817",
+   "para_idx": 1,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "\"Women should have the ability and right to have a family on their own terms and that includes having access to fertility treatments like IVF,\" Brown said.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "0c601580-5f3e-11f0-ba69-c7e7c73900dd",
+   "para_idx": 2,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:public_state",
+   "stage1": {
+    "other": {
+     "evidence": "I am giving serious consideration to taking away her Citizenship,",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "2df06f00-f5cc-11ef-99a6-e1b7d7fa52db",
+   "para_idx": 18,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "physical_integrity": {
+     "evidence": "they were at \u201cgreater risk of harm\u201d from longer stays.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "740a46b0-1232-11ef-9472-13f827356b25",
+   "para_idx": 17,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "\u201cThe bill also outlines the creation of a database of \u2018pregnancy support centers,\u2019 or crisis centers, which critics say provide women with misleading information in an effort to keep them from having abortions.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "49ed1870-a9c2-11f0-937b-bde44d458a67",
+   "para_idx": 7,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:parents_rights",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "involving parental rights.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "6f9fd750-32ae-11f0-8298-adcef81f873f",
+   "para_idx": 2,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "justice": {
+     "evidence": "The migrants argued who said they had not been given enough of a chance to contest their removal.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "916b8e50-1ebe-11f0-aaa3-598732ebebb9",
+   "para_idx": 17,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:public_state",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "In 2012, the Obama administration discontinued the 287(g) task force model due to concerns that it led to racial profiling and discrimination against Hispanic communities.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "ebfd6a40-0907-11f0-b1c7-ed3623f3fa79",
+   "para_idx": 16,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "justice": {
+     "evidence": "which would ensure legal representation for immigrants",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "4a3967a0-7db6-11ee-9863-8b6030f2c689",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "to outlaw abortions after 15 weeks, with exceptions for rape, incest and the life of the mother.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "2077a920-01b7-11ee-8ca5-ab6008174bda",
+   "para_idx": 3,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "empowerment": {
+     "evidence": "discriminated against their freedom of speech",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "beda90f0-f07c-11ee-9961-a35365b02750",
+   "para_idx": 13,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "Five Month Old Baby Survived Abortion",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "physical_integrity": {
+     "evidence": "delivered alive at an abortion clinic in New Jersey \u2014 then trafficked for fetal organ harvesting.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "fe413360-d571-11ed-af31-4722c3b126d9",
+   "para_idx": 11,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "\u201cWe, way ahead of the curve, won marriage equality in Iowa,\u201d Jennings says.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "dd8ba410-dc86-11f0-a679-9588b1f26521",
+   "para_idx": 9,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "justice": {
+     "evidence": "\u201cShe never acted corruptly in doing her job as a judge in the middle of a stressful, new and confusing situation,\u201d a defense lawyer, Jason Luczak, said in closing arguments.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "cc073270-53af-11ee-adf1-e527e8b9d2b0",
+   "para_idx": 7,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:parents_rights",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "defending their book selection policies as protecting the interests of vulnerable minority groups in the community and fairly representing everyone.",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "empowerment": {
+     "evidence": "\u201cWe, as the people of Front Royal, Virginia, want a say in how the library is run, who runs it and what books enter into it.\u201d",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "privacy_autonomy": {
+     "evidence": "restrict what younger children can check out unless their parents give permission",
+     "confidence": "medium",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "19859610-9a8f-11ee-b666-b9cb17da0cd3",
+   "para_idx": 32,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "empowerment": {
+     "evidence": "HB 68 will cause people to leave Ohio and no one should be forced from their home for any reason, but especially not because of extreme laws undermining their freedom and safety,",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "f1e4fb40-6e50-11f0-9961-ef52170feb9f",
+   "para_idx": 14,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:public_state",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "Trump signed an executive order reinstating the \u201cMexico City Policy,\u201d which prohibits taxpayer funding of groups like International Planned Parenthood that promote and perform abortions in other nations.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "954593e0-5366-11f0-8b52-f9f8cb990e37",
+   "para_idx": 13,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "empowerment": {
+     "evidence": "A government burdens the religious exercise of parents when it requires them to submit their children to instruction that poses \u2018a very real threat of undermining\u2019 the religious beliefs and practices that the parents wish to instill.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "7041bd70-ff39-11ef-a38a-dd892b0e516a",
+   "para_idx": 18,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "pushed the argument that the Protection of Women and Girls in Sports Act would empower sexual predators to give genital examinations to little girls",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "21e3df50-8d0c-11ee-b20e-736eb6583c18",
+   "para_idx": 90,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:rtl_only",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "The Catholic Church and the anti-abortion movement also have a history of celebrating the stories of women who were willing to sacrifice their lives to continue their pregnancies.",
+     "confidence": "medium",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "e8f8c490-fb56-11ed-8d68-2b99579aa3c4",
+   "para_idx": 5,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "Florida is now \u201chostile and dangerous.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "aca583a0-4741-11f0-b0cf-83748c476312",
+   "para_idx": 10,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "empowerment": {
+     "evidence": "The use of tear gas and projectiles against protesters is a First Amendment issue, said Athar Hasseebullah, the executive director of the American Civil Liberties Union of Nevada, in a post on X Wednesday night.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "632e8130-5124-11f0-b740-97237c0ff890",
+   "para_idx": 22,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "justice": {
+     "evidence": "\u201ccandidly and truthfully informed the court, based on the evidentiary record, that Mr. Abrego Garcia\u2019s removal from the United States was a mistake. Later that evening, Mr. Reuveni refused directions from his superiors to file a brief misrepresenting those facts to the court.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "ff52e230-f51e-11ee-ba22-03334703f9a8",
+   "para_idx": 25,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "But Mr. Gulasekaram, whose research focuses on immigrants and constitutional rights, said he can find no basis in the Constitution to say that the Second Amendment wasn\u2019t intended to apply to everyone, including noncitizens here unlawfully.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "f6a62b80-da78-11ee-91fc-c9aabe79f0e9",
+   "para_idx": 10,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "justice": {
+     "evidence": "the ability of migrants to apply for asylum",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "37a88f70-e51d-11ee-aa96-e3a8d6c5350b",
+   "para_idx": 5,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "It is true that young women, who statistically support legal abortion, voted very strongly for the Democrats.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "75cd3170-188a-11ef-b2b2-736ec2476784",
+   "para_idx": 1,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "It also includes an exemption for pregnant women who obtain the abortion drugs for their own consumption.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "18364fe0-d19c-11ee-a64c-37bf1111cd76",
+   "para_idx": 6,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:dual_claim",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "most pro-life president ever",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "privacy_autonomy": {
+     "evidence": "abortion rights",
+     "confidence": "medium",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "c542a160-ea56-11ef-8013-27bc357e77a1",
+   "para_idx": 23,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "died after not getting access to care under the state's abortion ban.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "59d76260-ae6d-11ee-83f9-a542adbad3b0",
+   "para_idx": 9,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:rtl_only",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "They allow for the protection of innocent unborn babies who are growing and developing in their mothers\u2019 womb.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "ef02a3a0-f84a-11ee-b532-edb4ac4dc095",
+   "para_idx": 11,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "\u201cWith the Ohio Constitution now explicitly protecting the right to abortion, discriminatory restrictions that require only abortion patients to delay receiving medical treatment that they have already firmly decided they want, to make additional, unnecessary in-person visits to a clinic to receive that care, and to receive irrelevant and potentially distressing and stigmatizing information can finally be dismantled,\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "equal_protection": {
+     "evidence": "\u201cforbids the state from burdening, prohibiting, penalizing, and interfering with access to abortion, and discriminating against abortion patients and providers,\u201d",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "aa07c6b0-2d08-11f0-8d36-4d74540cea04",
+   "para_idx": 22,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "justice": {
+     "evidence": "Her student visa had been revoked several days earlier, but she was not informed of that, her lawyers said.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "05d8a2e0-1f12-11ee-8d68-2b99579aa3c4",
+   "para_idx": 0,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "\"Female: In the interest of protecting the parity of sports between women and men, racers who were born female may compete in the classification.\"",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "48476b00-ae2f-11ee-89b2-5531af73f449",
+   "para_idx": 5,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "18 months ago the Supreme Court overturned Roe v. Wade.",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "empowerment": {
+     "evidence": "our right to freedom of speech and freedom of religion is a constant struggle.",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "equal_protection": {
+     "evidence": "to protect female athletes in sports who are forced to compete against men",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "180023d0-51dd-11f0-ba69-c7e7c73900dd",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "The Trump administration has found that the California Department of Education and the state\u2019s high school sports federation violated civil rights law by allowing transgender girls to compete on girls sports teams.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "69161520-5ed3-11ef-895e-bb07ce61ec73",
+   "para_idx": 18,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "empowerment": {
+     "evidence": "\u201cWhen some women feel comfortable sharing these stories, it\u2019s going to show other women that it\u2019s okay to do that and encourage them to also share their stories,\u201d she said.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "5df06b20-1bf5-11f0-8d36-4d74540cea04",
+   "para_idx": 24,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "physical_integrity": {
+     "evidence": "she asked for protection from Abrego Garcia \u201cout of caution\u201d after she survived domestic abuse in a \u201cprevious relationship.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "cf72e3f0-c22f-11f0-9e9f-59de6a9866e7",
+   "para_idx": 28,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "made men in women\u2019s or girls\u2019 bathrooms and similar matters a centerpiece of her campaign",
+     "confidence": "medium",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "1c9ce540-6277-11f0-8dec-ff74d9596419",
+   "para_idx": 25,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "performed 30 minutes of protest songs that collided hip-hop, funk and metal",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "bdc795b0-493a-11f0-9b90-afc3f3d57bc3",
+   "para_idx": 1,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "Governors and city officials vowed to protect the right to protest and to show no tolerance for violence.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "4e6fe560-ae8a-11ee-be51-57a372cb165c",
+   "para_idx": 25,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "I talk about abortion as a blessing. People have told me that it saved their lives or was a catalyst for them to make changes.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "127ff760-9fa2-11f0-aabf-472fae616b20",
+   "para_idx": 17,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:dual_claim",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "suspended the FDA\u2019s approval of mifepristone.",
+     "confidence": "medium",
+     "evidence_in_para": true
+    },
+    "right_to_life": {
+     "evidence": "starves the unborn human until death.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "ff7a9990-23f1-11ef-885e-f32116bd7bf7",
+   "para_idx": 51,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "They\u2019d also like it to be open, please, not monogamous, with a \"don\u2019t ask, don\u2019t tell\" policy and weekends free to \u201cplay around.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "equal_protection": {
+     "evidence": "the right to demand acceptance of their neighbors",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "71a2cb70-e029-11ef-8013-27bc357e77a1",
+   "para_idx": 6,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "physical_integrity": {
+     "evidence": "Even after landing, passengers were forced to remain inside the cabin, with the heat of the tropical region and another failure of the ventilation system causing a number of passengers to faint.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "9f888ae0-0043-11f0-87f4-4585691a9ab7",
+   "para_idx": 15,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "physical_integrity": {
+     "evidence": "noncitizens can be arrested and charged with crimes, put in jail or deported.",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "equal_protection": {
+     "evidence": "more than a century of Supreme Court precedent that protects citizenship for most everyone born on U.S. soil, except for the children of foreign diplomats.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "f971e300-fbbb-11ed-a1ef-49d0a36c34c4",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "protecting access to mifepristone \u2013 a drug that is approved for use in medication abortion by the US Food and Drug Administration \u2013",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "94de21f0-bb1f-11ee-af86-1989d3f67752",
+   "para_idx": 21,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "You don\u2019t need consent to kill a child,\u201d Jones said.",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "right_to_life": {
+     "evidence": "Millions of babies have been aborted, and our world would be a better place if they were here,\u201d she said.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "51a32300-38a1-11ee-b998-8b6030f2c689",
+   "para_idx": 4,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "Just in 2022 alone, Biden\u2019s biased DOJ used FACE to indict 22 pro-lifers for their peaceful protests",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "4e4fb9d0-56c1-11f0-8dec-ff74d9596419",
+   "para_idx": 4,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "Under the agreement, Penn agreed to restore all individual Division I swimming records and titles to female athletes who lost out to Thomas, the Education Department said.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "a560c770-dd75-11ef-be4a-0787cb1c07f4",
+   "para_idx": 27,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "\u201cno more funding for transgenderism and wokeness.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "4d38af80-ab62-11ef-b23a-6d20e1bc2f5c",
+   "para_idx": 5,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "\"will not accept or allow transgender individuals to serve in any capacity in the U.S. Military\"",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "7ab99450-32fa-11ef-bd79-6dac3954fc93",
+   "para_idx": 7,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "has a 15-week ban on the procedure that does not make exceptions in cases of rape or incest",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "e859aa70-26b2-11f0-8d36-4d74540cea04",
+   "para_idx": 4,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "justice": {
+     "evidence": "\"the President\u2019s invocation of the AEA through the Proclamation exceeds the scope of the statute and is contrary to the plain, ordinary meaning of the statute\u2019s terms.\"",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "22c479a0-0fee-11f0-8ce4-4fe3270fade0",
+   "para_idx": 8,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:rtl_only",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "ending unborn lives",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "physical_integrity": {
+     "evidence": "conducting procedures that have resulted in mothers\u2019 deaths.",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "empowerment": {
+     "evidence": "opposing free speech,",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "5bc19e10-dc98-11ef-be72-83d4dde09320",
+   "para_idx": 20,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "empowerment": {
+     "evidence": "\u201cThat just says so much to me about the Democratic women of Kentucky that they would elect her. It was one of the most glorious things I\u2019ve ever seen,\u201d Glass said.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "e14e6820-0f14-11f0-b7f6-a1d011601445",
+   "para_idx": 0,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "discrimination against Greek life and other single-sex social groups.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "8ebc1060-9d9d-11ee-9c81-3f5dd889bed9",
+   "para_idx": 30,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "that challenges the state\u2019s enforcement of its abortion bans. In a hearing at the Court on Nov. 28, attorneys for the Center for Reproductive Rights argued that the state's lack of guidance on enforcing Texas' abortion bans have caused and will cause irreparable damage to women who need emergency abortions.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "5abf9e70-1f8a-11ef-b14c-0d2ba13266b5",
+   "para_idx": 9,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "deserves to become a gay wedding-song staple.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "818cdb70-d306-11ed-be7e-c38c64bb3608",
+   "para_idx": 22,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "a bill that required physicians to revive a viable fetus after an abortion",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "16ecc980-1bed-11ee-8d68-2b99579aa3c4",
+   "para_idx": 1,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "random",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "Some states provide residents (or their authorized agents) with the right to opt out of these practices.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "43cb9440-612a-11ee-8ca5-ab6008174bda",
+   "para_idx": 6,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:rtl_only",
+   "stage1": {
+    "right_to_life": {
+     "evidence": "he considers Trump \"very pro-life\" but is merely acknowledging \"a political reality.\"",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  }
+ ]
+}

@@ -44,6 +44,9 @@ outputs/diag/
 # via src/build_stance_pilot.py. The coder's exported labels are committed separately.
 results/stance_*_coder.html
 results/rights_*_coder.html
+results/affected_*_coder.html
+# playwright-cli smoke-test artifacts
+results/.playwright-cli/
 
 # Coder's exported labels land here by default; the curated copy lives in data/pilot/
 /stance_pilot_labels*.json

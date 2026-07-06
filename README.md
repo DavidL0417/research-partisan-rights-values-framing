@@ -75,6 +75,20 @@ harness is built** (below); affected parties is not started.
   LGBTQ, seeded known-hard cases) → `data/pilot/rights_pilot_instances.json` (references only).
 - `build_rights_pilot.py` — blind **multi-label** coding tool (7 families + other/unknown, evidence
   span + confidence + 3-way stance per label) → `results/rights_pilot_coder.html` (gitignored).
+- `rights_slice_data.py` — single wave-aware loader for the Stage-1 preview slice (waves 1+2,
+  15,549 paragraphs); every slice consumer reads through it.
+
+**Affected-party arm — pilot harness (codebook v0.1, the rights playbook verbatim)**
+- `sample_affected_pilot.py` — stage-2 pilot sampler over the pooled slice's **rights-positive**
+  paragraphs (issue × pole core + label-seeded hard cases: dual-claim woman/fetus, rtl-only,
+  parents'-rights, public/state, protest) → `data/pilot/affected_pilot_instances.json`
+  (references + stage-1 labels/evidence, stance stripped).
+- `build_affected_pilot.py` — blind **single-label** coding tool (6 core + 2 provisional party
+  labels + other/unspecified/unknown; shows the stage-1 rights claims per card; evidence +
+  confidence) → `results/affected_pilot_coder.html` (gitignored).
+- `affected_party_llm.py` — the stage-2 classifier (nano, prompt `apv01`): single party label +
+  verbatim evidence + confidence; sees paragraph + article + stage-1 labels, blind to outlet/pole;
+  scores itself against a coder export when one exists.
 
 (`src/tdm_studio/` is a leftover diagnostic from the **dropped** ProQuest TDM approach.)
 

@@ -5,6 +5,26 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## affected-party PILOT HARNESS built + LLM dry-run (apv01) · 2026-07-05
+
+**What:** the rights-pilot playbook applied to stage 2. ① `sample_affected_pilot.py` → 78 instances
+from the pooled slice's rights-positive paragraphs (58 random stratified issue×pole + 20 label-seeded
+hard cases: dual_claim woman/fetus, rtl_only, parents_rights, public_state, protest — 2 per theme per
+pole, all filled; seed 47; instances carry stage-1 families+evidence with the retracted stance field
+STRIPPED). ② `build_affected_pilot.py` → `results/affected_pilot_coder.html` (blind single-label coder:
+11 labels with ⓘ codebook panels, stage-1 claims shown per card, evidence+confidence, autosave/export;
+functionally smoke-tested in a headless browser — single-label toggle, evidence gating for
+unspecified/unknown, info panels, localStorage round-trip all pass; David's coding is CLEAN — no
+prefill). ③ `affected_party_llm.py` (nano pinned, prompt `apv01`, codebook-v0.1 rules: affected≠actor≠
+speaker, exemplar rule, identity-beats-status, fetus-never-children, salience-not-sympathy; input =
+paragraph + article + stage-1 labels; `evidence_in_para` guard) — **dry-run on all 78: 0 errors, all
+11 labels used** (status_based 27, vulnerable_situations 13, cnt 9, unborn 6, individual 5 ⚠ watch the
+exemplar rule in triage, unspecified 5, other 5, affiliation 3, public_state 2, protest 2, unknown 1);
+guard-flag 14/78 (18%, rights-arm ballpark). LLM labels are PROVISIONAL — David's blind pass 1 is the
+benchmark; divergence triage next (the cbv03 pattern).
+
+---
+
 ## affected_party_codebook.md — v0.1 · 2026-07-05 · DRAFT (arm started)
 
 **What changed:** first draft of the affected-party codebook (`affected_party_codebook.md`), the stage-2

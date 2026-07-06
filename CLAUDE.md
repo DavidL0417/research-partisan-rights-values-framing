@@ -204,9 +204,17 @@ ideologically different U.S. news outlets frame the same policy controversies th
   population-weighted). **Every wave-1 finding held, z's tightened:** scissors pa 46.9/30.6 z=10.3, rtl
   14.9/5.0 z=10.1 (outlet-clustered z 7.1/4.2, Kish ~13 caveat stands); gap 88/81/70; imm any-claim z=4.4;
   lgbtq ep z=3.3, pa right-lean z=−2.4 (still guard-sensitive). Figures + word-skew pages regenerated;
-  paper draft / prelim findings / plain-language docs updated to pooled numbers. Next: the affected-party
-  pilot (sampler over pooled rights-positives → blind coder HTML → `affected_party_llm.py` — the rights
-  playbook verbatim).
+  paper draft / prelim findings / plain-language docs updated to pooled numbers.
+- **AFFECTED-PARTY PILOT HARNESS BUILT + LLM DRY-RUN (2026-07-05, codebook approved by David):**
+  ① `sample_affected_pilot.py` → **78 instances** from pooled rights-positives (58 random issue×pole +
+  20 label-seeded: dual_claim/rtl_only/parents_rights/public_state/protest ×2×pole, all filled, seed 47;
+  stage-1 labels carried, stance stripped); ② `build_affected_pilot.py` → `results/affected_pilot_coder.html`
+  (blind single-label coder, 11 labels + ⓘ panels, stage-1 claims shown; headless-browser smoke-tested:
+  single-label toggle / evidence gating / autosave all pass; gitignored); ③ `affected_party_llm.py`
+  (nano `apv01`) dry-run on all 78 — 0 errors, all 11 labels used, unborn 6 / public_state 2 (provisional
+  labels get real hits), guard 18%. **Next: David blind-codes the 78 in the coder → export
+  `affected_pilot_labels_pass1.json` → divergence triage (re-run `affected_party_llm.py --gold …`) →
+  codebook v0.2** — the rights cbv03 pattern. Watch in triage: LLM's `individual`×5 vs the exemplar rule.
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
