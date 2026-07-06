@@ -227,6 +227,19 @@ ideologically different U.S. news outlets frame the same policy controversies th
   issue-tag FPs (#5 gun / #55), stage-1 movement-label + evidence-from-elsewhere over-calls (pv06 list).
   **Next: David reviews the answer key → GOLD LOCK → per-label F1 with power (extend/enrich rare labels:
   affiliation 1, other 1, public_state 0 gold) → stage-2 slice run on the pooled rights-positives.**
+- **AFFECTED-PARTY GOLD LOCKED + apv03 + EXT1 OUT-OF-SAMPLE (2026-07-05, latest):** David approved the
+  full 78 → **pilot gold LOCKED**. **apv03** built from the locked-78 error classes (speaker/actor≠party
+  negatives, individual gate, referent resolution, develops-beats-quotes, 4 routing precedents) — flat on
+  the tuning set (44 vs 45/78, guard: stop pilot iteration) but **wins out-of-sample: ext1 27/54 κ 0.43
+  vs apv02 22/54 κ 0.34 → apv03 = running prompt.** **ext1** (54, `sample_affected_ext.py` seed 48,
+  rare-label enriched, pilot articles excluded) co-coded blind under v0.2 →
+  `data/pilot/affected_ext1_gold.json` **draft PENDING DAVID** (`results/affected_ext1_coder.html` answer
+  key; borderlines #4 #9 #14 #20 #28 #32 #34 #35 #40 #41 #46 #49). Power: public_state 0→13, affiliation
+  1→4, individual 3→6, protest 5→8; other still 2 (genuinely rare). apv04 punch-list (validate on a
+  future ext2): individual over-call, unspecified never predicted, protest→vs misroute, unknown over-use.
+  Upstream: boilerplate leak #2 (#54), issue-tag FPs (#16 Titan / #25 Rahimi / #42 Fauci). **Next: David
+  reviews ext1 → lock → combined per-label F1 table (n=132) → Stage-2 slice run on the pooled
+  rights-positives (~6.3K, apv03) → the ideology × issue × party + rights-family × party tables/figures.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

@@ -1,0 +1,547 @@
+{
+ "_about": "Affected-party gold EXTENSION 1 (54, label-enriched for rare-label power; NOT representative). Co-coded by Claude Fable 5 under codebook v0.2 (blind to pole/kind; article context for referents only) \u2014 PENDING DAVID'S REVIEW. Also the out-of-sample apv02-vs-apv03 test set (both prompts predate this draw).",
+ "prefill_version": 1,
+ "codebook": "v0.2",
+ "items": [
+  {
+   "n": 1,
+   "uuid": "387ec6f0-0334-11ef-b2fb-b1607702597b",
+   "para_idx": 9,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "rules against same-sex marriage and LGBTQ ordination",
+   "confidence": "medium",
+   "why": "The contested recognition/ordination claims belong to LGBTQ members and clergy; the departing conservative churches are actors."
+  },
+  {
+   "n": 2,
+   "uuid": "01183570-b15e-11ee-91ba-9bfe631338d3",
+   "para_idx": 12,
+   "issue": "immigration",
+   "party": "public_state",
+   "evidence": "All access to the property is limited to state authority only",
+   "confidence": "high",
+   "why": "State-as-claim-holder: state authority excluding federal agents (pairs with s1 other:states-rights)."
+  },
+  {
+   "n": 3,
+   "uuid": "1ec213c0-50f1-11ee-b666-b9cb17da0cd3",
+   "para_idx": 13,
+   "issue": "lgbtq",
+   "party": "public_state",
+   "evidence": "Does the public really not have a right to know",
+   "confidence": "high",
+   "why": "The developed claim is the public's right-to-know (open records); victims' privacy is the counter-claim from elsewhere."
+  },
+  {
+   "n": 4,
+   "uuid": "508a1ba0-da4d-11ef-a55a-990ceb90ac47",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "party": "public_state",
+   "evidence": "ILS feeds at the taxpayer\u2019s trough",
+   "confidence": "low",
+   "why": "Taxpayer-funding grievance; the rights claims proper (citizens' speech, minors' treatment) live in other paragraphs \u2014 s1 evidence from elsewhere (upstream flag). unspecified defensible."
+  },
+  {
+   "n": 5,
+   "uuid": "898b1ca0-b7e3-11f0-a761-954818e9cff5",
+   "para_idx": 4,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "demonizing and dehumanizing our immigrant neighbors",
+   "confidence": "medium",
+   "why": "The throughline centers immigrant neighbors (demonized, families separated); the closing 'citizens and non-citizens alike' universalizes rhetorically \u2014 public_state defensible for that clause."
+  },
+  {
+   "n": 6,
+   "uuid": "23a31b60-8cd5-11f0-98f3-07ba5cc67b24",
+   "para_idx": 6,
+   "issue": "immigration",
+   "party": "characteristics_not_tolerated",
+   "evidence": "target people based on illegal presence in the country, not on race or ethnicity",
+   "confidence": "medium",
+   "why": "Contest side of the racial-profiling claim: DHS's denial voices it; its holders are the allegedly profiled (identity frame)."
+  },
+  {
+   "n": 7,
+   "uuid": "1e71e780-f81f-11ee-8fa2-4755aaacf0ef",
+   "para_idx": 4,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "bans nearly all abortions \u2014 including in cases of rape and incest",
+   "confidence": "medium",
+   "why": "The ban's restricted autonomy claim belongs to women; provider prosecution is the secondary clause (affiliation defensible for it)."
+  },
+  {
+   "n": 8,
+   "uuid": "338fa750-8a73-11f0-98f3-07ba5cc67b24",
+   "para_idx": 1,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "She's being held at the Eloy Detention Center",
+   "confidence": "high",
+   "why": "Named detainee as exemplar (LPR revoked, detained); migration/detention situation governs."
+  },
+  {
+   "n": 9,
+   "uuid": "65e1a680-633c-11f0-ba69-c7e7c73900dd",
+   "para_idx": 6,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "use of the data for immigration enforcement purposes",
+   "confidence": "medium",
+   "why": "The privacy claim's holders are the data subjects targeted for enforcement \u2014 immigrants; public_state (data subjects broadly / suing states) defensible, noted."
+  },
+  {
+   "n": 10,
+   "uuid": "2d77e8e0-087e-11f0-b958-6345182b4752",
+   "para_idx": 23,
+   "issue": "immigration",
+   "party": "characteristics_not_tolerated",
+   "evidence": "to support transgender students",
+   "confidence": "high",
+   "why": "EO derecognizing trans identities; trans students hold the claim. (Issue-tag: trans content in an immigration-tagged article \u2014 upstream note.)"
+  },
+  {
+   "n": 11,
+   "uuid": "4ffdeef0-8df1-11ed-8c95-bd020f1d80ac",
+   "para_idx": 9,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "legal protections for \"Dreamers,\" illegal immigrants brought to the United States as minors",
+   "confidence": "high",
+   "why": "Dreamers hold the protection claim."
+  },
+  {
+   "n": 12,
+   "uuid": "d838e700-4840-11f0-9805-2d9a860c7529",
+   "para_idx": 22,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "the steps the administration took to facilitate his return",
+   "confidence": "medium",
+   "why": "Abrego Garcia exemplar; the process claim is his \u2014 lawyers are actors (mirrors pilot #40)."
+  },
+  {
+   "n": 13,
+   "uuid": "f2550d10-1347-11ee-8d47-b1bf253d05da",
+   "para_idx": 85,
+   "issue": "reproductive_rights",
+   "party": "affiliation_based",
+   "evidence": "other justices\u2019 insistence on maintaining their privacy",
+   "confidence": "low",
+   "why": "The justices' own privacy-vs-transparency; professional group. Thin as a rights claim \u2014 arguably s1 over-call on institutional process (noted)."
+  },
+  {
+   "n": 14,
+   "uuid": "b197a790-ee04-11ee-a986-6f1e434fd04c",
+   "para_idx": 19,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "Ms. Mu\u00f1oz\u2019s due process rights had been violated",
+   "confidence": "low",
+   "why": "Citizen spouse whose liberty is restrained through the immigration process (visa denial) \u2014 the migration nexus governs; `other:citizen-spouse` defensible \u2014 FLAG for David."
+  },
+  {
+   "n": 15,
+   "uuid": "3d5a4f70-f13a-11ee-aed9-e948a514ca82",
+   "para_idx": 0,
+   "issue": "immigration",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Campaign-attack horse-race; s1 'other' evidence came from elsewhere (upstream flag)."
+  },
+  {
+   "n": 16,
+   "uuid": "cfb78900-12b0-11ee-86b2-7726dc026e16",
+   "para_idx": 34,
+   "issue": "immigration",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Biographical listing of the Titan dead; the 'rights to the wreck' is a descriptive property aside, not a claim (s1 over-call note; article = migrant-shipwreck contrast piece \u2014 issue-tag note)."
+  },
+  {
+   "n": 17,
+   "uuid": "2ebd53f0-bbe5-11f0-937b-bde44d458a67",
+   "para_idx": 19,
+   "issue": "immigration",
+   "party": "public_state",
+   "evidence": "New York would probably follow the lead of other Democratic states and sue the Trump administration",
+   "confidence": "medium",
+   "why": "State-vs-federal legal fight; the state is the claim-holder."
+  },
+  {
+   "n": 18,
+   "uuid": "4765e8c0-d6ae-11f0-b058-812168f2a5b4",
+   "para_idx": 12,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "illegally using the removal process to punish Abrego Garcia",
+   "confidence": "high",
+   "why": "Exemplar deportee; retaliatory-removal process claim is his."
+  },
+  {
+   "n": 19,
+   "uuid": "60fe8b80-eb8f-11ef-b391-0d346e1dd3b3",
+   "para_idx": 41,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "like you hear a lot of the rhetoric about refugees",
+   "confidence": "high",
+   "why": "Refugees defended against dehumanizing rhetoric; the speaker is an actor."
+  },
+  {
+   "n": 20,
+   "uuid": "078db7f0-16e7-11f0-8ce4-4fe3270fade0",
+   "para_idx": 13,
+   "issue": "immigration",
+   "party": "protest_context",
+   "evidence": "Khalil's participation in \"antisemitic protests and disruptive activities\"",
+   "confidence": "medium",
+   "why": "Removal justified BY his protest activity \u2014 protest-basis (\u00a75j); the Jewish-students hostile-environment claim is the voiced justification (cnt defensible \u2014 tie noted, mirrors pilot #10 structure)."
+  },
+  {
+   "n": 21,
+   "uuid": "52741bd0-1cfd-11f0-8ae2-b93c02f1545c",
+   "para_idx": 21,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "individuals with less-than-perfect histories who, under the American system, are still afforded due process",
+   "confidence": "medium",
+   "why": "Due-process claim for deportable individuals; Abrego Garcia as exemplar."
+  },
+  {
+   "n": 22,
+   "uuid": "39d706c0-07d0-11ef-a5fe-db5fd41cb49d",
+   "para_idx": 10,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "LGBTQ clergy and same-sex marriage are allowed in the United States",
+   "confidence": "high",
+   "why": "The regionalization's stake is LGBTQ clergy/marriage recognition \u2014 LGBTQ members hold it."
+  },
+  {
+   "n": 23,
+   "uuid": "0f7dc7e0-4b6b-11ef-92de-119022b5d139",
+   "para_idx": 13,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "accusing Koubek of being a fraud and deceitful in some way",
+   "confidence": "medium",
+   "why": "Identity-based delegitimization of a gender-transitioned athlete; Koubek as (historical) exemplar of gender-nonconforming athletes."
+  },
+  {
+   "n": 24,
+   "uuid": "052fae50-3370-11f0-b833-8fce844721e7",
+   "para_idx": 11,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "international students and other non-U.S. citizens who are worried that speaking out on hot-button issues could lead to their deportation",
+   "confidence": "medium",
+   "why": "Deportability is what makes them the affected class; the paragraph explicitly extends beyond protesters ('even if they were not front-facing protesters'), so protest_context yields \u2014 noted."
+  },
+  {
+   "n": 25,
+   "uuid": "20f2b8b1-6042-11ee-8b8c-f5c3e97748e2",
+   "para_idx": 8,
+   "issue": "reproductive_rights",
+   "party": "other",
+   "evidence": "individuals subject to domestic violence restraining orders",
+   "confidence": "medium",
+   "why": "Gun-possession claim's holders (Rahimi); fits no label \u2192 other (gun-rights holders). Trap-flags: gun case inside a reproductive-tagged SCOTUS roundup (upstream issue-tag note)."
+  },
+  {
+   "n": 26,
+   "uuid": "b9f8b010-75fe-11ee-8ca5-ab6008174bda",
+   "para_idx": 2,
+   "issue": "immigration",
+   "party": "protest_context",
+   "evidence": "All of the resident aliens who joined in the pro-jihadist protest",
+   "confidence": "high",
+   "why": "Deportation threatened FOR protest participation \u2014 protest-basis (\u00a75j); alien status is the mechanism."
+  },
+  {
+   "n": 27,
+   "uuid": "4778f140-3493-11ef-8b6a-c58ee8cb7707",
+   "para_idx": 17,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "pregnant people experiencing emergency medical conditions",
+   "confidence": "high",
+   "why": "Pregnant patients hold the emergency-care claim; doctors secondary."
+  },
+  {
+   "n": 28,
+   "uuid": "c8279150-002d-11f0-ac9b-8b6030f2c689",
+   "para_idx": 8,
+   "issue": "immigration",
+   "party": "public_state",
+   "evidence": "common sense that somehow you\u2019re not allowed to say",
+   "confidence": "low",
+   "why": "Generalized speech grievance with a universal 'you' \u2014 the public as notional holder; unspecified defensible (commentary; thin)."
+  },
+  {
+   "n": 29,
+   "uuid": "7e08f4f0-60d9-11ee-8512-e527e8b9d2b0",
+   "para_idx": 21,
+   "issue": "lgbtq",
+   "party": "status_based",
+   "evidence": "women were only allowed more marginal roles of observers or experts",
+   "confidence": "high",
+   "why": "Women's participation claim in church governance."
+  },
+  {
+   "n": 30,
+   "uuid": "08e75ca0-3735-11f0-8ce4-4fe3270fade0",
+   "para_idx": 6,
+   "issue": "reproductive_rights",
+   "party": "public_state",
+   "evidence": "forcing taxpayers to prop up a scandal-ridden industry",
+   "confidence": "medium",
+   "why": "The voiced claim is the taxpayers'; the services are the object."
+  },
+  {
+   "n": 31,
+   "uuid": "55f00a10-ff82-11ee-bb10-77210f3db172",
+   "para_idx": 13,
+   "issue": "immigration",
+   "party": "individual",
+   "evidence": "a threat to him, his wife and their property",
+   "confidence": "medium",
+   "why": "A specific rancher's self-defense/property claim; nothing in the paragraph generalizes him to a group (\u00a74.1 both-ways). Note: the s1 evidence span came from elsewhere in the article (upstream flag)."
+  },
+  {
+   "n": 32,
+   "uuid": "13922d80-d030-11f0-9519-d7fc34a8312b",
+   "para_idx": 29,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "thereby helping to ensure timely justice for both parties involved and the public it serves",
+   "confidence": "low",
+   "why": "Agency PR on the backlog; the timely-justice claim's primary holders in context are immigrants awaiting hearings \u2014 unspecified defensible."
+  },
+  {
+   "n": 33,
+   "uuid": "80512180-ffdd-11ee-ba22-03334703f9a8",
+   "para_idx": 5,
+   "issue": "reproductive_rights",
+   "party": "public_state",
+   "evidence": "it\u2019s all about state\u2019s rights.",
+   "confidence": "medium",
+   "why": "States'-rights framing of the abortion ruling; the state is the claim-holder; the underlying abortion claim is not developed here."
+  },
+  {
+   "n": 34,
+   "uuid": "76f59020-50ed-11ee-8ca5-ab6008174bda",
+   "para_idx": 13,
+   "issue": "reproductive_rights",
+   "party": "affiliation_based",
+   "evidence": "reimbursing travel costs for troops to seek abortions",
+   "confidence": "medium",
+   "why": "The policy attaches to servicemembers AS troops (military membership); status_based(women) defensible \u2014 noted."
+  },
+  {
+   "n": 35,
+   "uuid": "2655e470-d3fb-11ef-a479-f1e9f5e6ea0e",
+   "para_idx": 26,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "prohibits schools from mandating that teachers notify families about student gender identity changes",
+   "confidence": "medium",
+   "why": "The law protects trans students' identity privacy (forced-outing prohibition); the parents'-notification counter-claim is the contest side (status_based(parents) defensible \u2014 tie noted)."
+  },
+  {
+   "n": 36,
+   "uuid": "0e3ab2e0-8804-11f0-9bf0-fde7bd1ee795",
+   "para_idx": 14,
+   "issue": "immigration",
+   "party": "public_state",
+   "evidence": "no president can trample a state\u2019s power to protect its people",
+   "confidence": "high",
+   "why": "State-power claim, explicitly."
+  },
+  {
+   "n": 37,
+   "uuid": "12c15b60-ff6b-11ef-ac9b-8b6030f2c689",
+   "para_idx": 3,
+   "issue": "immigration",
+   "party": "protest_context",
+   "evidence": "Mr. Khalil\u2019s arrest violates his rights of free speech",
+   "confidence": "medium",
+   "why": "Arrest-for-protest-speech; Khalil as exemplar of protest-targeted noncitizens (\u00a75j family)."
+  },
+  {
+   "n": 38,
+   "uuid": "b3e63390-f31e-11ed-9fa2-0f9bc7213958",
+   "para_idx": 16,
+   "issue": "reproductive_rights",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Meeting-readout positioning ('extreme Democratic position... paid for by taxpayers'); movement invective, no developed claim-holder (mirrors pilot #45/#78; the born-alive flash is characterization, not a claim)."
+  },
+  {
+   "n": 39,
+   "uuid": "0ba86690-dc1e-11ef-9dcc-a1d079569475",
+   "para_idx": 18,
+   "issue": "immigration",
+   "party": "public_state",
+   "evidence": "countries have an obligation to accept repatriation flights",
+   "confidence": "high",
+   "why": "Government-to-government obligation claim (s1 other:states)."
+  },
+  {
+   "n": 40,
+   "uuid": "db12cf70-3ed3-11f0-b6a1-adcef81f873f",
+   "para_idx": 3,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "the Stonewall Riots proved to be a quintessential moment for the LGBTQ+ community",
+   "confidence": "medium",
+   "why": "Raids targeted the community by identity; the marches are the response \u2014 protest_context defensible (tie noted)."
+  },
+  {
+   "n": 41,
+   "uuid": "e81eeee0-13e3-11ef-9472-13f827356b25",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "party": "individual",
+   "evidence": "doxxing one of its NFL players over religious comments he made",
+   "confidence": "medium",
+   "why": "The named player's own religious-speech claim; the AG's free-exercise generalization lives elsewhere (exemplar-of-believers reading defensible \u2014 noted)."
+  },
+  {
+   "n": 42,
+   "uuid": "6e8df460-d7a4-11ef-be72-83d4dde09320",
+   "para_idx": 414,
+   "issue": "lgbtq",
+   "party": "individual",
+   "evidence": "he has \u201ccommitted no crime\u201d but appreciates the pardon",
+   "confidence": "medium",
+   "why": "Fauci's own legal jeopardy/pardon; nothing generalizes. (Issue-tag FP: lgbtq-tagged roundup \u2014 upstream note.)"
+  },
+  {
+   "n": 43,
+   "uuid": "20057d60-f908-11ef-94be-5f4ace29a9c8",
+   "para_idx": 10,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "doctors will caution women about the risks of conceiving again",
+   "confidence": "medium",
+   "why": "Reproductive-decision discussion attaches to women; thin rights framing (possible s1 over-call \u2014 noted)."
+  },
+  {
+   "n": 44,
+   "uuid": "eec148b0-fb73-11ef-b2db-4f551725dddf",
+   "para_idx": 8,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "we have no indication that Sam\u2019s murder was a hate crime",
+   "confidence": "medium",
+   "why": "The hate-crime question is an identity-targeted-violence claim; officials' denial still invokes it (contest side); the victim as exemplar."
+  },
+  {
+   "n": 45,
+   "uuid": "94464120-1dab-11ef-885e-f32116bd7bf7",
+   "para_idx": 6,
+   "issue": "lgbtq",
+   "party": "affiliation_based",
+   "evidence": "NPS employees are prohibited from, \u2018participating in or attending any demonstration",
+   "confidence": "medium",
+   "why": "The restriction attaches to them AS employees (uniform policy); protest nexus noted."
+  },
+  {
+   "n": 46,
+   "uuid": "42a143e0-30ee-11f0-8d36-4d74540cea04",
+   "para_idx": 17,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "the mother consented to having her U.S.-citizen children removed",
+   "confidence": "medium",
+   "why": "Citizen children removed in the immigration process \u2014 migration nexus governs (pilot #62 precedent); status_based(children) defensible \u2014 noted."
+  },
+  {
+   "n": 47,
+   "uuid": "1b95cca0-4195-11f0-afd0-752321d22184",
+   "para_idx": 3,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "orders to bring Abrego Garcia back to the U.S. following his March deportation",
+   "confidence": "high",
+   "why": "Exemplar deportee; compliance fight over his return."
+  },
+  {
+   "n": 48,
+   "uuid": "9e869c00-145d-11ee-ad7d-ad23ccf29804",
+   "para_idx": 2,
+   "issue": "immigration",
+   "party": "public_state",
+   "evidence": "\u201cfully deputize all state and local governments\u201d to enforce immigration law",
+   "confidence": "medium",
+   "why": "State enforcement-power claim (s1 other:states-rights)."
+  },
+  {
+   "n": 49,
+   "uuid": "299dc680-14b4-11f0-bc7c-23bc2ac544d8",
+   "para_idx": 10,
+   "issue": "immigration",
+   "party": "public_state",
+   "evidence": "making future hearings accessible to the public",
+   "confidence": "medium",
+   "why": "The developed exchange is the public's access to hearings; the respondent's process claim (vs) defensible \u2014 noted."
+  },
+  {
+   "n": 50,
+   "uuid": "ec00c8c0-d6e3-11f0-8132-955b993fbf38",
+   "para_idx": 5,
+   "issue": "immigration",
+   "party": "public_state",
+   "evidence": "The conservative group also requested internal city emails",
+   "confidence": "low",
+   "why": "Public-records access claim; the requesting group asserts the public's right to records \u2014 thin, noted."
+  },
+  {
+   "n": 51,
+   "uuid": "747cdaf0-470a-11f0-9bee-1537800dc89c",
+   "para_idx": 3,
+   "issue": "immigration",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Rhetorical framing questions (analysis lede); no claim developed \u2014 protesters/deportees appear only as speculative stakes."
+  },
+  {
+   "n": 52,
+   "uuid": "b6aefa60-5de5-11f0-8dec-ff74d9596419",
+   "para_idx": 7,
+   "issue": "immigration",
+   "party": "public_state",
+   "evidence": "Such identity fraud undermines the integrity of our identification systems",
+   "confidence": "medium",
+   "why": "Prosecution voiced on behalf of public institutions and 'American identities' \u2014 the public as the wronged class."
+  },
+  {
+   "n": 53,
+   "uuid": "54d87a00-db04-11ef-9234-851e9edd742c",
+   "para_idx": 33,
+   "issue": "immigration",
+   "party": "characteristics_not_tolerated",
+   "evidence": "recognize only two \u201cimmutable\u201d sexes \u2014 male and female",
+   "confidence": "high",
+   "why": "Derecognition claim's holders are trans people (statute content); 'protecting women' is the justification."
+  },
+  {
+   "n": 54,
+   "uuid": "4e66d9a0-e57d-11ee-bd4e-5f94b3a8e82a",
+   "para_idx": 7,
+   "issue": "immigration",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "low",
+   "why": "Cookie-consent boilerplate leak #2 (upstream: segmenter/boilerplate filter). \u00a75k trap."
+  }
+ ]
+}

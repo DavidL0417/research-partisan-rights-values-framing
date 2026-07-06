@@ -5,6 +5,31 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## affected-party GOLD LOCKED + apv03 + ext1 (rare-label enrichment, out-of-sample) · 2026-07-05 (late)
+
+**Pilot gold LOCKED:** David approved the full 78-item answer key (borderlines #28 #31 #34 #47 #52 #59
+#62 #64 #70 #77 reviewed). Provenance stamped in the file.
+
+**Prompt apv03** (tuned on the locked 78 — overfitting guard: no further pilot iteration): speaker/actor
+≠ party hardened with worked negatives; individual gated on which-group-does-this-person-instantiate;
+pronoun/generic-'they' referent resolution; DEVELOPS-beats-QUOTES for multi-claim paragraphs; 4 routing
+precedents (birthright children→vs, membership orgs→affiliation, protest performers→protest_context,
+boilerplate→unspecified). On the pilot-78: 44/78 (κ 0.47) ≈ apv02's 45/78 — flat on the tuning set
+(fixed cnt recall .33→.53, broke unspecified) — decision deferred to out-of-sample.
+
+**ext1 drawn + co-coded (54, `sample_affected_ext.py`, seed 48):** label-enriched for the starved labels
+(affiliation/public_state/other/protest/individual pools via text+s1 seeds; NOT representative; pilot
+articles excluded → doubles as the apv02-vs-apv03 out-of-sample test). Co-coded blind by Claude Fable 5
+under v0.2 → `affected_ext1_gold.json` (draft, PENDING DAVID). Rare-label power gained: public_state
+0→13, affiliation 1→4, individual 3→6, protest 5→8; `other` still 2 (genuinely rare — worker precedent).
+**Out-of-sample verdict: apv03 27/54 (κ 0.43) BEATS apv02 22/54 (κ 0.34) → apv03 is the running
+prompt** (the pilot flatness was tuning-set illusion). Persisting model gaps for a future apv04 (needs
+ext2 to validate): individual over-call (12 pred vs 3 gold), unspecified never predicted, protest recall
+0 (deportation-for-protest routed to vs), unknown over-use. More upstream flags: boilerplate leak #2,
+issue-tag FPs (#16 Titan, #25 gun/Rahimi, #42 Fauci), repeated s1 evidence-from-elsewhere.
+
+---
+
 ## affected_party_codebook.md v0.2 + prompt apv02 + FULL-78 DRAFT GOLD · 2026-07-05 (late)
 
 **Round 1 scored:** David's blind pass 1 (#1–20) vs apv01 = **11/20 exact, κ 0.46**; per-item

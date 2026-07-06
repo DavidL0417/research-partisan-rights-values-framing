@@ -1,0 +1,814 @@
+{
+ "_about": "Affected-party gold EXTENSION 1 \u2014 label-enriched for validation power on the rare labels (affiliation/public_state/other/protest/individual). ENRICHED, not representative \u2014 never use for prevalence. Drawn post-apv03 from non-pilot slice articles => also the out-of-sample apv02-vs-apv03 test. Stage-1 labels carried (stance stripped). `kind`/`pole` post-hoc only; blind to the coder.",
+ "seed": 48,
+ "targets": {
+  "affiliation": 14,
+  "public_state": 12,
+  "other_s1": 10,
+  "protest": 8,
+  "individual": 10
+ },
+ "instances": [
+  {
+   "uuid": "387ec6f0-0334-11ef-b2fb-b1607702597b",
+   "para_idx": 9,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "failure to enforce rules against same-sex marriage and LGBTQ ordination",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "01183570-b15e-11ee-91ba-9bfe631338d3",
+   "para_idx": 12,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "other": {
+     "evidence": "All access to the property is limited to state authority only. Border Patrol will be permitted to enter the property to remove their equipment and supplies\u2014Agents will not have access to the area unless there is a medical emergency.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "1ec213c0-50f1-11ee-b666-b9cb17da0cd3",
+   "para_idx": 13,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:public_state",
+   "stage1": {
+    "empowerment": {
+     "evidence": "\u201cThe public has a right to know basic demographic information about victims of crime.\u201d",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "privacy_autonomy": {
+     "evidence": "\u201cIt\u2019s a way to preserve the dignity and privacy of all victims,\u201d",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "508a1ba0-da4d-11ef-a55a-990ceb90ac47",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:public_state",
+   "stage1": {
+    "empowerment": {
+     "evidence": "In a free society, citizens have the right to make the case for \u2018nonbinary\u2019 drivers licenses and documents, but they are not entitled to receive taxpayer dollars to make that case,",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "privacy_autonomy": {
+     "evidence": "ILS also supports minors getting puberty blockers and permanently damaging surgeries to alter their appearance.",
+     "confidence": "medium",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "898b1ca0-b7e3-11f0-a761-954818e9cff5",
+   "para_idx": 4,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:public_state",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "strip away basic protections from all of us \u2014 citizens and non-citizens alike.",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "justice": {
+     "evidence": "unaccountable and failing institutions that are bending to strip away basic protections from all of us",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "23a31b60-8cd5-11f0-98f3-07ba5cc67b24",
+   "para_idx": 6,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "Attorneys for the Department of Homeland Security argued that immigration officers target people based on illegal presence in the country, not on race or ethnicity.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "1e71e780-f81f-11ee-8fa2-4755aaacf0ef",
+   "para_idx": 4,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "That law bans nearly all abortions \u2014 including in cases of rape and incest \u2014 and threatens providers with two to five years in prison.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "338fa750-8a73-11f0-98f3-07ba5cc67b24",
+   "para_idx": 1,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "physical_integrity": {
+     "evidence": "\"due to deteriorating health conditions and a scrutinized detention facility\"",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "other": {
+     "evidence": "\"a privilege, not a right\"",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "65e1a680-633c-11f0-ba69-c7e7c73900dd",
+   "para_idx": 6,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "illegally sharing personal health data",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "2d77e8e0-087e-11f0-b958-6345182b4752",
+   "para_idx": 23,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:individual",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "In January, when Mr. Trump signed an executive order seeking to prevent schools from recognizing transgender identities, city officials discussed issuing a strong statement to support transgender students",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "4ffdeef0-8df1-11ed-8c95-bd020f1d80ac",
+   "para_idx": 9,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "strengthened legal protections for \\\"Dreamers,\\\" illegal immigrants brought to the United States as minors",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "empowerment": {
+     "evidence": "Biden's memorandum also called on Congress to enact legislation providing permanent status and a path to citizenship for immigrants who came to the U.S. as children",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "d838e700-4840-11f0-9805-2d9a860c7529",
+   "para_idx": 22,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "justice": {
+     "evidence": "Abrego's lawyers are urging Xinis to hold administration officials in contempt and impose fines for stonewalling their requests for information about the steps the administration took to facilitate his return.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "f2550d10-1347-11ee-8d47-b1bf253d05da",
+   "para_idx": 85,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:public_state",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "But when it came to reassuring the public, the court seemed caught between Roberts\u2019 desire for greater transparency and other justices\u2019 insistence on maintaining their privacy.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "b197a790-ee04-11ee-a986-6f1e434fd04c",
+   "para_idx": 19,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:individual",
+   "stage1": {
+    "justice": {
+     "evidence": "The circuit court affirmed the district court\u2019s holding that Ms. Mu\u00f1oz\u2019s due process rights had been violated because as a U.S. citizen, she had both \u201ca fundamental liberty interest in their marriage\u201d and \u201ca liberty interest in residing in their country of citizenship.\u201d The denial harmed her due process rights because its cumulative effect was \u201ca direct restraint on [her] liberty interests.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "privacy_autonomy": {
+     "evidence": "\u201ca fundamental liberty interest in their marriage\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "3d5a4f70-f13a-11ee-aed9-e948a514ca82",
+   "para_idx": 0,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "other": {
+     "evidence": "federal immunity for police so they're allowed to do their job without losing their house and their pension.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "cfb78900-12b0-11ee-86b2-7726dc026e16",
+   "para_idx": 34,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "other": {
+     "evidence": "RMS Titanic, Inc., an American firm that owns the rights to the wreck of the Titanic.",
+     "confidence": "medium",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "2ebd53f0-bbe5-11f0-937b-bde44d458a67",
+   "para_idx": 19,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:individual",
+   "stage1": {
+    "justice": {
+     "evidence": "Ms. Bray said New York would probably follow the lead of other Democratic states and sue the Trump administration if it tried to deploy the National Guard there.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "4765e8c0-d6ae-11f0-b058-812168f2a5b4",
+   "para_idx": 12,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:public_state",
+   "stage1": {
+    "justice": {
+     "evidence": "His federal suit claims the Trump administration is illegally using the removal process to punish Abrego Garcia for the public embarrassment caused by his deportation.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "60fe8b80-eb8f-11ef-b391-0d346e1dd3b3",
+   "para_idx": 41,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:public_state",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "\"They are assets to our community, their children are going to school here. They\u2019re not a drain to our society, like you hear a lot of the rhetoric about refugees.\"",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "078db7f0-16e7-11f0-8ce4-4fe3270fade0",
+   "para_idx": 13,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "antisemitic protests and disruptive activities",
+     "confidence": "high",
+     "evidence_in_para": true
+    },
+    "equal_protection": {
+     "evidence": "hostile environment for Jewish students in the United States",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "52741bd0-1cfd-11f0-8ae2-b93c02f1545c",
+   "para_idx": 21,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:individual",
+   "stage1": {
+    "justice": {
+     "evidence": "Defending the rule of law can be politically complicated because it often involves individuals with less-than-perfect histories who, under the American system, are still afforded due process.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "39d706c0-07d0-11ef-a5fe-db5fd41cb49d",
+   "para_idx": 10,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "could create a scenario where LGBTQ clergy and same-sex marriage are allowed in the United States but not in other regions.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "0f7dc7e0-4b6b-11ef-92de-119022b5d139",
+   "para_idx": 13,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:public_state",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "he had all of these writings about how he wanted to eliminate Jewish athletes, athletes of color from sports in general. So, he just kind of has a tendency because of his belief in eugenics to push out athletes. And he saw Koubek and this possibility of transition as some kind of threat. And you know, something that needs to be weeded out.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "052fae50-3370-11f0-b833-8fce844721e7",
+   "para_idx": 11,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "Much of the concern comes from international students and other non-U.S. citizens who are worried that speaking out on hot-button issues could lead to their deportation.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "20f2b8b1-6042-11ee-8b8c-f5c3e97748e2",
+   "para_idx": 8,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "other": {
+     "evidence": "AT ISSUE: Major gun rights case challenging the constitutionality of a federal ban on gun possession by individuals subject to domestic violence restraining orders (DVROs).",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "b9f8b010-75fe-11ee-8ca5-ab6008174bda",
+   "para_idx": 2,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:individual",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "\u201cAll of the resident aliens who joined in the pro-jihadist protest this month, nobody\u2019s ever seen anything like it,\u201d Mr. Trump said. \u201cCome 2025, We will find you and we will deport you.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "4778f140-3493-11ef-8b6a-c58ee8cb7707",
+   "para_idx": 17,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "\u201cWhile this court dawdles and the country waits, pregnant people experiencing emergency medical conditions remain in a precarious position, as their doctors are kept in the dark about what the law requires.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "c8279150-002d-11f0-ac9b-8b6030f2c689",
+   "para_idx": 8,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "you\u2019re not allowed to say",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "7e08f4f0-60d9-11ee-8512-e527e8b9d2b0",
+   "para_idx": 21,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "At previous synods, women were only allowed more marginal roles of observers or experts, literally seated in the last row of the audience hall while the bishops and cardinals took the front rows and voted. This time around, all participants will be seated together at hierarchically neutral round tables to facilitate discussion.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "08e75ca0-3735-11f0-8ce4-4fe3270fade0",
+   "para_idx": 6,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:public_state",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "prioritizes abortions, gender transitions, and partisan political activism instead of prenatal care",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "55f00a10-ff82-11ee-bb10-77210f3db172",
+   "para_idx": 13,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "other": {
+     "evidence": "He was protecting himself and wife and his property.",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "13922d80-d030-11f0-9519-d7fc34a8312b",
+   "para_idx": 29,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:public_state",
+   "stage1": {
+    "justice": {
+     "evidence": "EOIR is committed to making further advancements to its operational efficiency, thereby helping to ensure timely justice for both parties involved and the public it serves.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "80512180-ffdd-11ee-ba22-03334703f9a8",
+   "para_idx": 5,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "other": {
+     "evidence": "it's all about state\u2019s rights.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "76f59020-50ed-11ee-8ca5-ab6008174bda",
+   "para_idx": 13,
+   "issue": "reproductive_rights",
+   "pole": "left",
+   "kind": "seed:public_state",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "The administration argued the policy is critical for readiness and that it is \u201cin full accordance with the law,\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "2655e470-d3fb-11ef-a479-f1e9f5e6ea0e",
+   "para_idx": 26,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "In July, Gov. Gavin Newsom signed into law Assembly Bill 1955, which prohibits schools from mandating that teachers notify families about student gender identity changes.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "0e3ab2e0-8804-11f0-9bf0-fde7bd1ee795",
+   "para_idx": 14,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "other": {
+     "evidence": "\"No president is a king \u2014 not even Trump \u2014 and no president can trample a state\u2019s power to protect its people,\" he said.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "12c15b60-ff6b-11ef-ac9b-8b6030f2c689",
+   "para_idx": 3,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:individual",
+   "stage1": {
+    "empowerment": {
+     "evidence": "violates his rights of free speech.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "b3e63390-f31e-11ed-9fa2-0f9bc7213958",
+   "para_idx": 16,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:public_state",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "During the meeting, President Trump reiterated his opposition to the extreme Democratic position of abortion on demand, up until the moment of birth, paid for by taxpayers \u2013 and even in some cases after the child is born.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "0ba86690-dc1e-11ef-9dcc-a1d079569475",
+   "para_idx": 18,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "other": {
+     "evidence": "\"countries have an obligation to accept repatriation flights\"",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "db12cf70-3ed3-11f0-b6a1-adcef81f873f",
+   "para_idx": 3,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "The first LGBTQ+ Pride march was held in June 1970",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "e81eeee0-13e3-11ef-9472-13f827356b25",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "empowerment": {
+     "evidence": "daring to express his religious beliefs",
+     "confidence": "high",
+     "evidence_in_para": false
+    },
+    "equal_protection": {
+     "evidence": "not targeted for their free exercise of religion",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "6e8df460-d7a4-11ef-be72-83d4dde09320",
+   "para_idx": 414,
+   "issue": "lgbtq",
+   "pole": "left",
+   "kind": "seed:individual",
+   "stage1": {
+    "justice": {
+     "evidence": "he has \u201ccommitted no crime\u201d but appreciates the pardon.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "20057d60-f908-11ef-94be-5f4ace29a9c8",
+   "para_idx": 10,
+   "issue": "reproductive_rights",
+   "pole": "right",
+   "kind": "seed:individual",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "C-section births, especially to first-time mothers, can de facto become an unintended form of birth control, as doctors will caution women about the risks of conceiving again after several C-sections. Dr. Rafael summed up, \u201cThe best practice is to try and avoid the first C-section.\u201d",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "eec148b0-fb73-11ef-b2db-4f551725dddf",
+   "para_idx": 8,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "equal_protection": {
+     "evidence": "At this time, we have no indication that Sam\u2019s murder was a hate crime.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "94464120-1dab-11ef-885e-f32116bd7bf7",
+   "para_idx": 6,
+   "issue": "lgbtq",
+   "pole": "right",
+   "kind": "seed:protest",
+   "stage1": {
+    "empowerment": {
+     "evidence": "while in uniform, NPS employees are prohibited from, \u2018participating in or attending any demonstration or public event wherein the wearing of the uniform could be construed as agency support for a particular issue, position, or political party.\u2019",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "42a143e0-30ee-11f0-8d36-4d74540cea04",
+   "para_idx": 17,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "stated under oath that the mother consented to having her U.S.-citizen children removed.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "1b95cca0-4195-11f0-afd0-752321d22184",
+   "para_idx": 3,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:protest",
+   "stage1": {
+    "justice": {
+     "evidence": "whether federal officials have complied with orders to bring Abrego Garcia back to the U.S.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "9e869c00-145d-11ee-ad7d-ad23ccf29804",
+   "para_idx": 2,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:other_s1",
+   "stage1": {
+    "other": {
+     "evidence": "\u201cfully deputize all state and local governments\u201d to enforce immigration law if the federal government refuses to.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "299dc680-14b4-11f0-bc7c-23bc2ac544d8",
+   "para_idx": 10,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:public_state",
+   "stage1": {
+    "justice": {
+     "evidence": "\"If this turns out to be what happens Friday, it would be an uncalled for rush to judgement that would completely deprive Mahmoud of any due process, which is a foundation of our legal system.\u201d",
+     "confidence": "high",
+     "evidence_in_para": false
+    }
+   }
+  },
+  {
+   "uuid": "ec00c8c0-d6e3-11f0-8132-955b993fbf38",
+   "para_idx": 5,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "empowerment": {
+     "evidence": "The conservative group also requested internal city emails related to the appearance of a mariachi band at the press conference, along with records documenting the cost of the hiring of that Spanish-language band, per the lawsuit.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "747cdaf0-470a-11f0-9bee-1537800dc89c",
+   "para_idx": 3,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:protest",
+   "stage1": {
+    "justice": {
+     "evidence": "Or is this the start of something bigger \u2014 an unprecedented push by the president to carry out mass deportations with the help of armed troops?",
+     "confidence": "medium",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "b6aefa60-5de5-11f0-8dec-ff74d9596419",
+   "para_idx": 7,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:individual",
+   "stage1": {
+    "justice": {
+     "evidence": "Our office is committed to holding accountable those who steal American identities and manipulate our public institutions for personal gain.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "54d87a00-db04-11ef-9234-851e9edd742c",
+   "para_idx": 33,
+   "issue": "immigration",
+   "pole": "left",
+   "kind": "seed:individual",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "recognize only two \u201cimmutable\u201d sexes \u2014 male and female.",
+     "confidence": "medium",
+     "evidence_in_para": true
+    },
+    "equal_protection": {
+     "evidence": "recognize only two \u201cimmutable\u201d sexes \u2014 male and female.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  },
+  {
+   "uuid": "4e66d9a0-e57d-11ee-bd4e-5f94b3a8e82a",
+   "para_idx": 7,
+   "issue": "immigration",
+   "pole": "right",
+   "kind": "seed:affiliation",
+   "stage1": {
+    "privacy_autonomy": {
+     "evidence": "These cookies enable the website to provide enhanced functionality and personalisation.",
+     "confidence": "high",
+     "evidence_in_para": true
+    }
+   }
+  }
+ ]
+}

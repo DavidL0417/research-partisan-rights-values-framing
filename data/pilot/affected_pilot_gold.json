@@ -1,5 +1,5 @@
 {
- "_about": "Affected-party pilot GOLD (all 78). #1-20 = David pass 1 with the approved round-1 adjudications applied; #21-78 = Claude Fable 5 co-coder pass under codebook v0.2 (blind to pole/kind; article context for referent resolution only) \u2014 PENDING DAVID'S REVIEW. Provenance: LLM-assisted human coding.",
+ "_about": "Affected-party pilot GOLD (all 78) \u2014 LOCKED 2026-07-05 (David approved the full answer key, borderlines #28 #31 #34 #47 #52 #59 #62 #64 #70 #77 reviewed). #1-20 = David pass 1 with approved round-1 adjudications; #21-78 = Claude Fable 5 co-coder pass under codebook v0.2 (blind to pole/kind; article context for referent resolution only). Provenance: LLM-assisted human coding \u2014 David Liu with Claude Fable 5 as adjudicating co-coder.",
  "prefill_version": 1,
  "codebook": "v0.2",
  "items": [
@@ -783,5 +783,6 @@
    "confidence": "medium",
    "why": "Endorsement/electability commentary: 'very pro-life' is a movement label acknowledging 'political reality' \u2014 no claim developed (stage-1 rtl over-call, pv06 pattern; mirrors #45)."
   }
- ]
+ ],
+ "locked": "2026-07-05"
 }
