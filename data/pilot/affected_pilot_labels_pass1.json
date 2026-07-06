@@ -1,0 +1,782 @@
+[
+ {
+  "n": 1,
+  "uuid": "1b787b70-a244-11ed-8bcb-61b838033bb9",
+  "para_idx": 2,
+  "issue": "immigration",
+  "party": "vulnerable_situations",
+  "evidence": "deny migrants the right to enter the U.S. to claim asylum",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 2,
+  "uuid": "e660e050-9869-11ed-ae2f-e181239df9ce",
+  "para_idx": 8,
+  "issue": "reproductive_rights",
+  "party": "status_based",
+  "evidence": "guarding young college women and their unborn children from the predatory abortion industry's radical and reckless push for universal access to abortions",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 3,
+  "uuid": "9c1bcb80-b280-11ef-802c-cdea5067d431",
+  "para_idx": 41,
+  "issue": "lgbtq",
+  "party": "status_based",
+  "evidence": "she thought the sex-based discrimination claim “is the most straightforward way to think about what’s going on here.”",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 4,
+  "uuid": "a6424640-ebf9-11ef-ac83-45e79d1b4bfe",
+  "para_idx": 2,
+  "issue": "lgbtq",
+  "party": "characteristics_not_tolerated",
+  "evidence": "Back in 2016 and 2017, Patrick pushed for a law that would limit transgender people’s ability to use the bathroom that matches their identity",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "uuid": "dce25790-cd8c-11ed-b7e3-6dac3954fc93",
+  "para_idx": 9,
+  "issue": "reproductive_rights",
+  "party": "protest_context",
+  "evidence": "They aren't pro-life. They're pro-death, and it's disgusting",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 6,
+  "uuid": "e4269710-a501-11f0-b73d-65ada6149cd8",
+  "para_idx": 32,
+  "issue": "lgbtq",
+  "party": "affiliation_based",
+  "evidence": "each local community decision should be made between parents and educators and teachers in each community",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "uuid": "d39de7b0-b492-11ee-954c-37bf1111cd76",
+  "para_idx": 13,
+  "issue": "lgbtq",
+  "party": "characteristics_not_tolerated",
+  "evidence": "Lower courts have issued mixed rulings on school policies that affect transgender students",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "uuid": "9704adf0-ce05-11f0-baca-3d475e881d9e",
+  "para_idx": 6,
+  "issue": "immigration",
+  "party": "vulnerable_situations",
+  "evidence": "We can't cut off all asylum forever",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "uuid": "9ce81a30-6205-11ef-a20a-25674a5a9e48",
+  "para_idx": 3,
+  "issue": "reproductive_rights",
+  "party": "unborn",
+  "evidence": "a new and distinct human being comes into existence at fertilization",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 10,
+  "uuid": "7e9910c0-eb7b-11ef-b391-0d346e1dd3b3",
+  "para_idx": 0,
+  "issue": "immigration",
+  "party": "protest_context",
+  "evidence": "advocates expressed immediate concern that the move would target demonstrators — particularly Muslim and Arab students",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 11,
+  "uuid": "5760bf80-cbdb-11f0-9b92-7919a9ddea75",
+  "para_idx": 8,
+  "issue": "immigration",
+  "party": "vulnerable_situations",
+  "evidence": "those found to have been admitted improperly may have their status revoked",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 12,
+  "uuid": "4187a250-5432-11ee-adf1-e527e8b9d2b0",
+  "para_idx": 12,
+  "issue": "reproductive_rights",
+  "party": "unborn",
+  "evidence": "he was allegedly recorded saying he would not assist a baby that is born alive in a botched abortion",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 13,
+  "uuid": "03d7f910-500c-11ef-a152-d917b68b070e",
+  "para_idx": 1,
+  "issue": "reproductive_rights",
+  "party": "unborn",
+  "evidence": "this brave mom chose Life, finding out she was pregnant just two months before her world championship race",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 14,
+  "uuid": "0dde2930-e98c-11ed-8d68-2b99579aa3c4",
+  "para_idx": 14,
+  "issue": "lgbtq",
+  "party": "characteristics_not_tolerated",
+  "evidence": "they \"recommend[ed] health care professionals begin pubertal hormone suppression… after [transgender children] first exhibit physical changes of puberty",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "uuid": "d776cc30-9573-11f0-9cfa-4140a8fc726b",
+  "para_idx": 7,
+  "issue": "immigration",
+  "party": "vulnerable_situations",
+  "evidence": "requires Immigration officials to provide more adequate space and accommodations for detainees",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 16,
+  "uuid": "321f0f40-51b9-11ee-8ca5-ab6008174bda",
+  "para_idx": 16,
+  "issue": "lgbtq",
+  "party": "status_based",
+  "evidence": "So tell me what you want, who gets to decide? And all I’ve heard is the librarians. And parents have nothing to do with it. And if that’s your response, what planet did you just parachute in from？",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "uuid": "f1b7b670-5a26-11ee-8ca5-ab6008174bda",
+  "para_idx": 7,
+  "issue": "lgbtq",
+  "party": "characteristics_not_tolerated",
+  "evidence": "He noted courts could already consider parents’ handling of gender identity",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 18,
+  "uuid": "2aaa1cc0-8d13-11ed-bc4a-777cd545a96a",
+  "para_idx": 21,
+  "issue": "immigration",
+  "party": "vulnerable_situations",
+  "evidence": "That has created a system in which migrants try to cross between ports of entry and are allowed into the U.S. to wait out their cases",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "uuid": "deac8450-d287-11ee-a174-f73d34222817",
+  "para_idx": 1,
+  "issue": "reproductive_rights",
+  "party": "unborn",
+  "evidence": "\"clearly and concisely reject\" any efforts to restrict access to in-vitro fertilization (IVF) treatments days after an Alabama court ruling that frozen embryos are considered children drove the issue into the 2024 campaign",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 20,
+  "uuid": "0c601580-5f3e-11f0-ba69-c7e7c73900dd",
+  "para_idx": 2,
+  "issue": "immigration",
+  "party": "individual",
+  "evidence": "Rosie O’Donnell is not in the best interests of our Great Country, I am giving serious consideration to taking away her Citizenship",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "n": 21,
+  "uuid": "2df06f00-f5cc-11ef-99a6-e1b7d7fa52db",
+  "para_idx": 18,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 22,
+  "uuid": "740a46b0-1232-11ef-9472-13f827356b25",
+  "para_idx": 17,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 23,
+  "uuid": "49ed1870-a9c2-11f0-937b-bde44d458a67",
+  "para_idx": 7,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 24,
+  "uuid": "6f9fd750-32ae-11f0-8298-adcef81f873f",
+  "para_idx": 2,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 25,
+  "uuid": "916b8e50-1ebe-11f0-aaa3-598732ebebb9",
+  "para_idx": 17,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 26,
+  "uuid": "ebfd6a40-0907-11f0-b1c7-ed3623f3fa79",
+  "para_idx": 16,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 27,
+  "uuid": "4a3967a0-7db6-11ee-9863-8b6030f2c689",
+  "para_idx": 2,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 28,
+  "uuid": "2077a920-01b7-11ee-8ca5-ab6008174bda",
+  "para_idx": 3,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 29,
+  "uuid": "beda90f0-f07c-11ee-9961-a35365b02750",
+  "para_idx": 13,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 30,
+  "uuid": "fe413360-d571-11ed-af31-4722c3b126d9",
+  "para_idx": 11,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 31,
+  "uuid": "dd8ba410-dc86-11f0-a679-9588b1f26521",
+  "para_idx": 9,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 32,
+  "uuid": "cc073270-53af-11ee-adf1-e527e8b9d2b0",
+  "para_idx": 7,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 33,
+  "uuid": "19859610-9a8f-11ee-b666-b9cb17da0cd3",
+  "para_idx": 32,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 34,
+  "uuid": "f1e4fb40-6e50-11f0-9961-ef52170feb9f",
+  "para_idx": 14,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 35,
+  "uuid": "954593e0-5366-11f0-8b52-f9f8cb990e37",
+  "para_idx": 13,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 36,
+  "uuid": "7041bd70-ff39-11ef-a38a-dd892b0e516a",
+  "para_idx": 18,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 37,
+  "uuid": "21e3df50-8d0c-11ee-b20e-736eb6583c18",
+  "para_idx": 90,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 38,
+  "uuid": "e8f8c490-fb56-11ed-8d68-2b99579aa3c4",
+  "para_idx": 5,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 39,
+  "uuid": "aca583a0-4741-11f0-b0cf-83748c476312",
+  "para_idx": 10,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 40,
+  "uuid": "632e8130-5124-11f0-b740-97237c0ff890",
+  "para_idx": 22,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 41,
+  "uuid": "ff52e230-f51e-11ee-ba22-03334703f9a8",
+  "para_idx": 25,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 42,
+  "uuid": "f6a62b80-da78-11ee-91fc-c9aabe79f0e9",
+  "para_idx": 10,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 43,
+  "uuid": "37a88f70-e51d-11ee-aa96-e3a8d6c5350b",
+  "para_idx": 5,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 44,
+  "uuid": "75cd3170-188a-11ef-b2b2-736ec2476784",
+  "para_idx": 1,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 45,
+  "uuid": "18364fe0-d19c-11ee-a64c-37bf1111cd76",
+  "para_idx": 6,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 46,
+  "uuid": "c542a160-ea56-11ef-8013-27bc357e77a1",
+  "para_idx": 23,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 47,
+  "uuid": "59d76260-ae6d-11ee-83f9-a542adbad3b0",
+  "para_idx": 9,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 48,
+  "uuid": "ef02a3a0-f84a-11ee-b532-edb4ac4dc095",
+  "para_idx": 11,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 49,
+  "uuid": "aa07c6b0-2d08-11f0-8d36-4d74540cea04",
+  "para_idx": 22,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 50,
+  "uuid": "05d8a2e0-1f12-11ee-8d68-2b99579aa3c4",
+  "para_idx": 0,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 51,
+  "uuid": "48476b00-ae2f-11ee-89b2-5531af73f449",
+  "para_idx": 5,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 52,
+  "uuid": "180023d0-51dd-11f0-ba69-c7e7c73900dd",
+  "para_idx": 2,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 53,
+  "uuid": "69161520-5ed3-11ef-895e-bb07ce61ec73",
+  "para_idx": 18,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 54,
+  "uuid": "5df06b20-1bf5-11f0-8d36-4d74540cea04",
+  "para_idx": 24,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 55,
+  "uuid": "cf72e3f0-c22f-11f0-9e9f-59de6a9866e7",
+  "para_idx": 28,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 56,
+  "uuid": "1c9ce540-6277-11f0-8dec-ff74d9596419",
+  "para_idx": 25,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 57,
+  "uuid": "bdc795b0-493a-11f0-9b90-afc3f3d57bc3",
+  "para_idx": 1,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 58,
+  "uuid": "4e6fe560-ae8a-11ee-be51-57a372cb165c",
+  "para_idx": 25,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 59,
+  "uuid": "127ff760-9fa2-11f0-aabf-472fae616b20",
+  "para_idx": 17,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 60,
+  "uuid": "ff7a9990-23f1-11ef-885e-f32116bd7bf7",
+  "para_idx": 51,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 61,
+  "uuid": "71a2cb70-e029-11ef-8013-27bc357e77a1",
+  "para_idx": 6,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 62,
+  "uuid": "9f888ae0-0043-11f0-87f4-4585691a9ab7",
+  "para_idx": 15,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 63,
+  "uuid": "f971e300-fbbb-11ed-a1ef-49d0a36c34c4",
+  "para_idx": 2,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 64,
+  "uuid": "94de21f0-bb1f-11ee-af86-1989d3f67752",
+  "para_idx": 21,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 65,
+  "uuid": "51a32300-38a1-11ee-b998-8b6030f2c689",
+  "para_idx": 4,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 66,
+  "uuid": "4e4fb9d0-56c1-11f0-8dec-ff74d9596419",
+  "para_idx": 4,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 67,
+  "uuid": "a560c770-dd75-11ef-be4a-0787cb1c07f4",
+  "para_idx": 27,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 68,
+  "uuid": "4d38af80-ab62-11ef-b23a-6d20e1bc2f5c",
+  "para_idx": 5,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 69,
+  "uuid": "7ab99450-32fa-11ef-bd79-6dac3954fc93",
+  "para_idx": 7,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 70,
+  "uuid": "e859aa70-26b2-11f0-8d36-4d74540cea04",
+  "para_idx": 4,
+  "issue": "immigration",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 71,
+  "uuid": "22c479a0-0fee-11f0-8ce4-4fe3270fade0",
+  "para_idx": 8,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 72,
+  "uuid": "5bc19e10-dc98-11ef-be72-83d4dde09320",
+  "para_idx": 20,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 73,
+  "uuid": "e14e6820-0f14-11f0-b7f6-a1d011601445",
+  "para_idx": 0,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 74,
+  "uuid": "8ebc1060-9d9d-11ee-9c81-3f5dd889bed9",
+  "para_idx": 30,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 75,
+  "uuid": "5abf9e70-1f8a-11ef-b14c-0d2ba13266b5",
+  "para_idx": 9,
+  "issue": "lgbtq",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 76,
+  "uuid": "818cdb70-d306-11ed-be7e-c38c64bb3608",
+  "para_idx": 22,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 77,
+  "uuid": "16ecc980-1bed-11ee-8d68-2b99579aa3c4",
+  "para_idx": 1,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ },
+ {
+  "n": 78,
+  "uuid": "43cb9440-612a-11ee-8ca5-ab6008174bda",
+  "para_idx": 6,
+  "issue": "reproductive_rights",
+  "party": null,
+  "evidence": "",
+  "confidence": null,
+  "note": ""
+ }
+]
