@@ -38,7 +38,7 @@ OUT = config.REPO_ROOT / "results" / "affected_pilot_coder.html"
 PREFILL_FILE = config.REPO_ROOT / "data" / "pilot" / "affected_pilot_gold.json"
 
 # Per-label guidance for the (i) icons — condensed from
-# codebook/affected_party_codebook.md §3–§5. Keep in sync when the codebook revs (v0.1).
+# codebook/affected_party_codebook.md §3–§5. Keep in sync when the codebook revs (v0.2).
 PINFO = {
     "individual":
         "<b>individual</b> — a specific, identified person <i>in their own right</i> — the claim is "
@@ -49,7 +49,10 @@ PINFO = {
         "when no group frame is present (a celebrity's own privacy suit). When in doubt → the group, "
         "medium confidence.</span>"
         "<span class='ex'><b>Example:</b> “The court ruled the tabloid violated the actor's privacy.” → "
-        "individual.</span>",
+        "individual.</span>"
+        "<span class='rt'><b>v0.2 — cuts both ways (pilot #20):</b> a named person targeted <i>as that "
+        "person</i>, with nothing generalizing them (Trump threatening Rosie O'Donnell's citizenship), "
+        "IS individual — never <b>other</b>.</span>",
     "affiliation_based":
         "<b>affiliation_based</b> — defined by what they belong to or do: journalists/press · religious "
         "believers &amp; congregations · union members · party members · civic orgs · <b>professional "
@@ -102,16 +105,25 @@ PINFO = {
         "“protesters demanding abortion access were kettled” centers the <b>protesters</b> (their "
         "assembly claim), not women.</span>"
         "<span class='ex'><b>Example:</b> “Police arrested forty demonstrators outside the capitol.” "
-        "(with a stage-1 assembly/justice label) → protest_context.</span>",
+        "(with a stage-1 assembly/justice label) → protest_context.</span>"
+        "<span class='rt'><b>v0.2 — protest-basis beats identity (pilot #10):</b> students deported "
+        "<i>for</i> pro-Palestine protesting, “particularly Muslim and Arab students” → protest_context "
+        "— the identity is an aggravator, not the basis. Identity-targeting with protest as mere "
+        "setting → characteristics_not_tolerated.</span>",
     "unborn":
-        "<b>unborn</b> <i>(v0.1 provisional)</i> — the fetus/embryo/“the unborn” framed as the party "
+        "<b>unborn</b> <i>(provisional)</i> — the fetus/embryo/“the unborn” framed as the party "
         "whose right (to life / personhood / protection) is at stake — the claim-holder of the "
-        "right_to_life family."
+        "right_to_life family. <b>v0.2 born-alive ruling (pilot #12):</b> an rtl claim's holder is "
+        "unborn <i>including</i> born-alive abortion survivors (“a baby born alive in a botched "
+        "abortion”)."
         "<span class='rt'><b>NOT “children” (§5c):</b> coding the unborn as status_based(children) "
         "would resolve the personhood dispute by coder fiat. This label counts the claim without "
-        "endorsing it (the Dobbs-rule mirror). Born children → <b>status_based</b>.</span>"
-        "<span class='rt'><b>Woman + fetus in one paragraph</b> is the canonical tie (§3.3b): code the "
-        "one THIS paragraph most directly describes as experiencing the issue; note hard ties.</span>"
+        "endorsing it (the Dobbs-rule mirror). Born children <i>outside the rtl claim context</i> → "
+        "<b>status_based</b>.</span>"
+        "<span class='rt'><b>v0.2 (pilots #2, #13):</b> compound woman+fetus phrases (“guarding young "
+        "college women and their unborn children”) → <b>status_based</b>; “chose life” narratives → "
+        "<b>status_based</b> (the chooser) — unborn only when the fetus's claim is voiced in its own "
+        "right (“her baby deserved to live”).</span>"
         "<span class='ex'><b>Examples:</b> “The law recognizes that unborn children have a right to "
         "life.” → unborn · “the most vulnerable — those without a voice” (stage-1 right_to_life) → "
         "unborn, implicit referent, medium.</span>",
@@ -135,7 +147,14 @@ PINFO = {
         "doctrine (“the Constitution protects privacy”), institutional process, a right discussed in "
         "the abstract."
         "<span class='rt'>Expected to be common and correct — don't force a party onto an abstract "
-        "claim. Evidence field can stay empty.</span>",
+        "claim. Evidence field can stay empty.</span>"
+        "<span class='rt'><b>v0.2 — resolve referents first (pilot #3):</b> when the paragraph names "
+        "the <i>claim</i> but not its holder (“the sex-based discrimination claim”), use the ARTICLE "
+        "to resolve who it belongs to before falling back here. unspecified is not an escape hatch."
+        "</span>"
+        "<span class='rt'><b>v0.2 — trap items (pilot #5):</b> if the stage-1 label or issue tag is "
+        "visibly wrong, code the paragraph as it reads (unspecified/unknown are fine) and note the "
+        "upstream error.</span>",
     "unknown":
         "<b>unknown</b> — a party may be centered but you can't confidently identify who. Use "
         "sparingly; prefer a low-confidence label when you CAN name the party.</span>",
@@ -147,7 +166,10 @@ GUARD = ("<b>Whose right — not who acts, not who speaks (§5a):</b> governors,
          "experiencing the rights issue — resolve against the stage-1 claim(s) shown above (§5f). "
          "&middot; <b>Exemplar individuals code as their group</b> (§4.1). &middot; <b>Salience, not "
          "sympathy:</b> “so-called women's rights are a smokescreen” still centers women. &middot; "
-         "Genuinely ambiguous → keep the label, mark <b>low</b>.")
+         "<b>v0.2:</b> code the claim the paragraph <i>develops</i>, not the movement frame it evokes "
+         "(§5i) &middot; evidence must <b>name the party</b> — if label and evidence point at different "
+         "parties, re-check the label (§3.5). &middot; Genuinely ambiguous → keep the label, mark "
+         "<b>low</b>.")
 
 
 def build(instances_path=None, out_path=None, key="affected_pilot_v0_1", prefill_path=PREFILL_FILE):

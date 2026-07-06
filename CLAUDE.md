@@ -212,9 +212,21 @@ ideologically different U.S. news outlets frame the same policy controversies th
   (blind single-label coder, 11 labels + ⓘ panels, stage-1 claims shown; headless-browser smoke-tested:
   single-label toggle / evidence gating / autosave all pass; gitignored); ③ `affected_party_llm.py`
   (nano `apv01`) dry-run on all 78 — 0 errors, all 11 labels used, unborn 6 / public_state 2 (provisional
-  labels get real hits), guard 18%. **Next: David blind-codes the 78 in the coder → export
-  `affected_pilot_labels_pass1.json` → divergence triage (re-run `affected_party_llm.py --gold …`) →
-  codebook v0.2** — the rights cbv03 pattern. Watch in triage: LLM's `individual`×5 vs the exemplar rule.
+  labels get real hits), guard 18%.
+- **AFFECTED-PARTY ROUND 1 + CODEBOOK v0.2 + FULL-78 DRAFT GOLD (2026-07-05, late):** David coded #1–20
+  (11/20 vs apv01, κ 0.46); per-item triage in
+  **[7.5 - Affected-Party Pilot — Divergence Triage (first 20).md](<7.5 - Affected-Party Pilot — Divergence Triage (first 20).md>)**
+  — **adjudications + 8 rules APPROVED → codebook v0.2 shipped** (born-alive→unborn ruling; compound
+  woman+fetus→status_based; chose-life→chooser; protest-basis>identity; context referent-resolution before
+  unspecified; other≠named person; trap rule; evidence names the party), synced to prompt `apv02` + coder
+  panels. **#21–78 co-coded by Claude Fable 5 under v0.2** (blind, context for referents only, evidence
+  verbatim-verified, per-item why) → `data/pilot/affected_pilot_gold.json` (draft, prefill v1) + coder
+  rebuilt as browsable answer key → **PENDING DAVID'S FULL REVIEW** (borderlines flagged in chat: #28 #31
+  #34 #47 #52 #59 #62 #64 #70 #77). apv02 vs draft gold 45/78 (58%), κ 0.49 — model over-calls individual
+  (codes speakers), under-recalls cnt; apv03 after gold locks. More upstream flags: boilerplate leak (#77),
+  issue-tag FPs (#5 gun / #55), stage-1 movement-label + evidence-from-elsewhere over-calls (pv06 list).
+  **Next: David reviews the answer key → GOLD LOCK → per-label F1 with power (extend/enrich rare labels:
+  affiliation 1, other 1, public_state 0 gold) → stage-2 slice run on the pooled rights-positives.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

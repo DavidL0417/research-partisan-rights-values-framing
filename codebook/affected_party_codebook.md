@@ -1,11 +1,20 @@
-# Affected-Party Codebook — v0.1 (DRAFT)
+# Affected-Party Codebook — v0.2 (DRAFT)
 
-> **Status:** v0.1 DRAFT, 2026-07-05. **Living + iterative** — developed against test coding and revised
+> **Status:** v0.2 DRAFT, 2026-07-05 (late). **Living + iterative** — developed against test coding and revised
 > codebook-first, exactly like the rights codebook. Every change is logged in [changelog.md](changelog.md).
 > The **6-label core** (Individual + 5 HURIDOCS group buckets) was locked in the methodology on 2026-06-18;
-> the **two pressure-test labels** (§4.7 `unborn`, §4.8 `public_state`) are v0.1 **provisional additions**,
+> the **two pressure-test labels** (§4.7 `unborn`, §4.8 `public_state`) are **provisional additions**,
 > made for the same instrument-symmetry reason `right_to_life` became a coded rights family — both are
 > mechanically collapsible into `other`, so nothing downstream is locked in by piloting with them.
+
+> **What changed in v0.2 (summary):** eight rules from the pilot round-1 divergence triage
+> ([7.5 - Affected-Party Pilot — Divergence Triage (first 20).md](<../7.5 - Affected-Party Pilot — Divergence Triage (first 20).md>),
+> all adjudications approved by David): the **born-alive ruling** (§4.7 — `unborn` = the rtl claim-holder,
+> *including* born-alive abortion survivors; resolves the §4.7↔§5c conflict), **compound woman+fetus
+> holders → status_based** (§5h), **"chose life" narratives → the chooser** (§5i), the
+> **protest-vs-identity tie-break** (§5j), **context referent-resolution required before `unspecified`**
+> (§3.2), **`other` is never a fallback for a named person** (§4.1/§2 residuals), the **trap-item rule**
+> (§5k), and **evidence must name the party** (§3.5). Labels unchanged.
 
 > **Anchored in:** the HURIDOCS Micro-thesauri (Micro-thesaurus 23 — types of affected persons/groups),
 > collapsed to 5 group buckets + Individual per the 2026-06-18 methodology decision (the ~20 specific
@@ -90,7 +99,12 @@ their evidence spans** (they define *which claim* we are finding the holder of).
    - the **actor** (who is doing/deciding: governor, court, agency, advocacy group) — never coded as such;
    - the **speaker** (who is quoted) — never coded as such, though a speaker can *also* be the affected
      party ("they're taking away our right to raise our kids" — the speaking parents are the party).
-2. **No discernible party** → `unspecified`. Stop.
+2. **No discernible party** → `unspecified` — but ONLY after attempting referent resolution (v0.2,
+   pilot #3): when the paragraph names the *claim* but not its holder ("the sex-based discrimination
+   claim"), use the **article context to resolve who the claim belongs to** before falling back to
+   `unspecified`. The article is context for resolving referents — that is exactly what it is for.
+   `unspecified` is for claims that are genuinely abstract (doctrine, process), not for pronouns and
+   definite descriptions the article resolves. If resolution fails, then `unspecified`. Stop.
 3. Identify every candidate party, then pick **one** by the tie-breakers, in order:
    a. **The claim's holder wins over bystanders.** Code the party the *right* attaches to, not whoever
       is most vividly described. In "doctors say the ban leaves women without care," the autonomy claim
@@ -102,8 +116,10 @@ their evidence spans** (they define *which claim* we are finding the holder of).
    c. **If one party is an instance of the other** (a named person exemplifying a group claim) →
       apply the individual-vs-group rule (§4.1): the group wins unless the claim is person-specific.
 4. Map the chosen party to a label via §4 scope rules (+ §5 boundary rules).
-5. Record: the label, a short **verbatim evidence span** from the paragraph naming/identifying the party,
-   and a **confidence** (§6).
+5. Record: the label, a short **verbatim evidence span** from the paragraph, and a **confidence** (§6).
+   **The evidence span must NAME OR IDENTIFY THE PARTY** (v0.2, pilot #19) — not merely quote the claim.
+   If your label and your evidence point at different parties, the evidence is usually right: re-check
+   the label. (This is the human-coder mirror of the classifier's `evidence_in_para` guard.)
 
 ---
 
@@ -128,7 +144,10 @@ e.g., a celebrity's own privacy suit; one prisoner's specific innocence claim fr
 
 **Boundary notes.** When in doubt between individual and the group they belong to, prefer the **group** at
 medium confidence — the exemplar pattern is the news norm, and over-using `individual` would fragment the
-distribution into noise.
+distribution into noise. **The rule cuts both ways (v0.2, pilot #20):** when a named person is targeted
+*as that specific person* and nothing in the paragraph generalizes them to a group (Trump threatening
+Rosie O'Donnell's citizenship), that IS `individual` — never `other`. `other` is for a party *type* that
+fits no label, not a fallback for named people.
 
 ---
 
@@ -251,25 +270,37 @@ reported finding (like worker-rights rarity), not a codebook failure.
 
 ---
 
-### 4.7 unborn — the fetal claim-holder *(v0.1 provisional)*
+### 4.7 unborn — the fetal claim-holder *(provisional)*
 
 **Definition.** The paragraph frames the fetus/embryo/"the unborn" as the party whose right — to life,
-to legal personhood, to protection — is at stake. The claim-holder of the `right_to_life` rights family.
+to legal personhood, to protection — is at stake. **The claim-holder of the `right_to_life` rights
+family** — and that stage-1 alignment is the operative test (v0.2 born-alive ruling, pilot #12,
+David-approved): a rights claim coded `right_to_life` at stage 1 has `unborn` as its holder, **including
+born-alive abortion survivors** ("a baby born alive in a botched abortion"). This keeps stage 2 aligned
+with stage 1 and keeps the pro-life protagonist in one label; the general born-children rule below
+governs everything *outside* the rtl claim context.
 
 **Includes** (cues): "the unborn" · "unborn children" · fetal personhood framing · "babies" *in the
-right_to_life claim context* ("protecting babies from abortion").
+right_to_life claim context* ("protecting babies from abortion") · born-alive abortion survivors
+(v0.2).
 
 **Excludes (boundaries):**
-- Born children → **status_based**. "Every child deserves protection" at a March for Life (stage-1
-  right_to_life, low confidence) → **unborn**, low confidence — follow the stage-1 referent resolution.
+- Born children outside the rtl claim context → **status_based**. "Every child deserves protection" at
+  a March for Life (stage-1 right_to_life, low confidence) → **unborn**, low confidence — follow the
+  stage-1 referent resolution.
 - A pregnant woman's own health/life framed as at stake → **status_based** (women); paragraphs framing
   *both* the woman's and the fetus's claims are the canonical §3.3b tie — code the one this paragraph
   most directly describes, and surface ties in triage.
+- **Compound woman+fetus phrases and "chose life" narratives → status_based** (§5h–i, v0.2).
 
 **Worked examples:**
 - "The law recognizes that unborn children have a right to life." → **unborn**.
 - "Advocates said the ban protects the most vulnerable — those without a voice." (stage-1
   right_to_life) → **unborn** (implicit referent), medium confidence.
+- *Negative (v0.2, pilot #13):* "Many women choose abortion because… However, this brave mom chose
+  Life" → **status_based** (women) — both sentences' rights subject is the woman choosing; "Life" is
+  the valorized outcome of *her* choice, and the fetus's own claim is never voiced. Code **unborn**
+  only when the fetus's claim is separately asserted ("her baby deserved to live").
 
 **Near-determinism note (disclosed, by design).** `right_to_life` paragraphs will code `unborn` almost by
 construction, just as most `privacy_autonomy` reproductive paragraphs will code `women`. The label still
@@ -341,9 +372,32 @@ of the two-stage design (methodology, 2026-06-14), audited via the gold set.
 
 **(g) other vs unspecified vs unknown.**
 - **other** = a party is clearly centered, no label fits (note who — free-text now, enum later, same
-  policy as rights `other`).
-- **unspecified** = the claim attaches to no discernible party (abstract doctrine, institutional process).
+  policy as rights `other`). Never a fallback for a named person (§4.1) or for a hard call.
+- **unspecified** = the claim attaches to no discernible party (abstract doctrine, institutional
+  process) — after attempting context referent-resolution (§3.2).
 - **unknown** = can't confidently tell who is centered. Sparingly; prefer a low-confidence label.
+
+**(h) Compound woman+fetus holders (v0.2, pilot #2).** Phrases that jointly protect the woman and the
+fetus ("guarding young college women *and their unborn children*") → **status_based** (women) — code
+the named human group — unless a separate personhood assertion gives the fetus its own claim (then the
+§3.3b tie procedure applies).
+
+**(i) "Chose life" narratives (v0.2, pilot #13).** Human-interest framing where a woman *chooses* to
+carry a pregnancy → **status_based** (the chooser): the developed claim is hers. `unborn` only when
+the fetus's claim is voiced in its own right. Code the claim the paragraph develops, not the movement
+frame it evokes — the party mirror of the rights arm's claim-not-topic gate.
+
+**(j) Protest-basis beats identity (v0.2, pilot #10).** When the protected *activity* is the basis of
+the state action (students deported *for* pro-Palestine protesting, "particularly Muslim and Arab
+students"), code **protest_context** — the identity of the protesters is an aggravator, not the basis.
+If the paragraph instead frames targeting *because of* identity with protest as mere setting, then
+characteristics_not_tolerated.
+
+**(k) Trap items — visibly wrong upstream labels (v0.2, pilot #5).** When the stage-1 family or even
+the corpus issue-tag is visibly wrong (a gun-politics article issue-tagged reproductive via "pro-life";
+rtl coded on movement-label invective), **code the paragraph as it actually reads** — `unspecified` /
+`unknown` are legitimate — and note the upstream error. Don't rescue the item by inventing a party for
+a claim that isn't there; the note feeds the upstream punch-lists (issue-confirm, rights pv06).
 
 ---
 
@@ -359,7 +413,12 @@ Low-confidence cases feed the revision loop, same as rights (master plan §7).
 
 ---
 
-## 7. Provisional decisions (2026-07-05) + open questions
+## 7. Provisional decisions (2026-07-05; §0 updated post-round-1) + open questions
+
+0. **Round-1 triage adjudications + all 8 v0.2 rules → APPROVED BY DAVID (2026-07-05, late).** The
+   born-alive ruling (§4.7) resolves the v0.1 §4.7↔§5c conflict in favor of stage-1 alignment.
+   Gold provenance protocol confirmed: LLM-assisted human coding — David codes/reviews, Claude Fable 5
+   co-codes/adjudicates, David approves every final label.
 
 1. **`unborn` + `public_state` → PROVISIONAL LABELS, reversible.** Rationale in §2 (instrument symmetry —
    the right_to_life precedent, rights codebook §7.2). Collapse path: `other:unborn`,

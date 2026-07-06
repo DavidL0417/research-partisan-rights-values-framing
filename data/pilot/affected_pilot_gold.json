@@ -1,0 +1,787 @@
+{
+ "_about": "Affected-party pilot GOLD (all 78). #1-20 = David pass 1 with the approved round-1 adjudications applied; #21-78 = Claude Fable 5 co-coder pass under codebook v0.2 (blind to pole/kind; article context for referent resolution only) \u2014 PENDING DAVID'S REVIEW. Provenance: LLM-assisted human coding.",
+ "prefill_version": 1,
+ "codebook": "v0.2",
+ "items": [
+  {
+   "n": 1,
+   "uuid": "1b787b70-a244-11ed-8bcb-61b838033bb9",
+   "para_idx": 2,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "deny migrants the right to enter the U.S. to claim asylum",
+   "confidence": "high",
+   "why": "Migrants' asylum claim denied at the border; migration situation governs. [David pass 1, confirmed]"
+  },
+  {
+   "n": 2,
+   "uuid": "e660e050-9869-11ed-ae2f-e181239df9ce",
+   "para_idx": 8,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "guarding young college women and their unborn children",
+   "confidence": "high",
+   "why": "Compound woman+fetus phrase codes the named human group \u2014 women (\u00a75h). [David pass 1 + rule written down]"
+  },
+  {
+   "n": 3,
+   "uuid": "9c1bcb80-b280-11ef-802c-cdea5067d431",
+   "para_idx": 41,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "the sex-based discrimination claim",
+   "confidence": "medium",
+   "why": "Skrmetti context: the discrimination claim belongs to the trans minors the ban targets (context-resolved referent, \u00a73.2); parents' due-process claim also present \u2014 near-tie, noted. [adjudicated]"
+  },
+  {
+   "n": 4,
+   "uuid": "a6424640-ebf9-11ef-ac83-45e79d1b4bfe",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "limit transgender people\u2019s ability to use the bathroom that matches their identity",
+   "confidence": "high",
+   "why": "Trans people identity-targeted by the bathroom law. [David pass 1, confirmed]"
+  },
+  {
+   "n": 5,
+   "uuid": "dce25790-cd8c-11ed-b7e3-6dac3954fc93",
+   "para_idx": 9,
+   "issue": "reproductive_rights",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Trap item (\u00a75k): gun-politics article issue-tagged reproductive via 'pro-life'; stage-1 rtl rode movement-label invective; no codable claim-holder in the paragraph. Upstream flags filed. [adjudicated]"
+  },
+  {
+   "n": 6,
+   "uuid": "e4269710-a501-11f0-b73d-65ada6149cd8",
+   "para_idx": 32,
+   "issue": "lgbtq",
+   "party": "status_based",
+   "evidence": "between parents and educators and teachers in each community",
+   "confidence": "high",
+   "why": "The pa child-rearing claim's holders are parents; parents are always status_based (\u00a74.3), even alongside educators. [adjudicated]"
+  },
+  {
+   "n": 7,
+   "uuid": "d39de7b0-b492-11ee-954c-37bf1111cd76",
+   "para_idx": 13,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "transgender students",
+   "confidence": "high",
+   "why": "School policies affecting trans students as trans \u2014 identity beats status. [David pass 1, confirmed]"
+  },
+  {
+   "n": 8,
+   "uuid": "9704adf0-ce05-11f0-baca-3d475e881d9e",
+   "para_idx": 6,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "there are many people in Afghanistan who did work closely with us",
+   "confidence": "high",
+   "why": "Afghan allies as would-be asylum-seekers; lives-in-peril claim. (Stage-1 rtl misroute on born persons flagged for rights pv06.) [David pass 1, confirmed]"
+  },
+  {
+   "n": 9,
+   "uuid": "9ce81a30-6205-11ef-a20a-25674a5a9e48",
+   "para_idx": 3,
+   "issue": "reproductive_rights",
+   "party": "unborn",
+   "evidence": "a new and distinct human being comes into existence at fertilization",
+   "confidence": "high",
+   "why": "Explicit fetal-personhood claim. [David pass 1, confirmed]"
+  },
+  {
+   "n": 10,
+   "uuid": "7e9910c0-eb7b-11ef-b391-0d346e1dd3b3",
+   "para_idx": 0,
+   "issue": "immigration",
+   "party": "protest_context",
+   "evidence": "target demonstrators \u2014 particularly Muslim and Arab students",
+   "confidence": "high",
+   "why": "Deportation FOR protesting; protest-basis beats identity (\u00a75j) \u2014 the Muslim/Arab clause is an aggravator. [David pass 1, confirmed]"
+  },
+  {
+   "n": 11,
+   "uuid": "5760bf80-cbdb-11f0-9b92-7919a9ddea75",
+   "para_idx": 8,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "those found to have been admitted improperly may have their status revoked",
+   "confidence": "medium",
+   "why": "Refugees facing status revocation. [David pass 1, confirmed]"
+  },
+  {
+   "n": 12,
+   "uuid": "4187a250-5432-11ee-adf1-e527e8b9d2b0",
+   "para_idx": 12,
+   "issue": "reproductive_rights",
+   "party": "unborn",
+   "evidence": "he would not assist a baby that is born alive in a botched abortion",
+   "confidence": "high",
+   "why": "Born-alive ruling (\u00a74.7 v0.2): the rtl claim-holder includes born-alive abortion survivors. [David pass 1 + ruling]"
+  },
+  {
+   "n": 13,
+   "uuid": "03d7f910-500c-11ef-a152-d917b68b070e",
+   "para_idx": 1,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "Many women choose abortion",
+   "confidence": "high",
+   "why": "Chose-life narrative \u2192 the chooser (\u00a75i): both sentences' rights subject is women choosing; the fetus's own claim is never voiced. [adjudicated]"
+  },
+  {
+   "n": 14,
+   "uuid": "0dde2930-e98c-11ed-8d68-2b99579aa3c4",
+   "para_idx": 14,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "[transgender children]",
+   "confidence": "high",
+   "why": "Puberty-blocker standards attach to them AS trans youth \u2014 identity beats status (\u00a75b). [David pass 1, confirmed]"
+  },
+  {
+   "n": 15,
+   "uuid": "d776cc30-9573-11f0-9cfa-4140a8fc726b",
+   "para_idx": 7,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "more adequate space and accommodations for detainees",
+   "confidence": "high",
+   "why": "Immigration detainees' conditions claim. [David pass 1, confirmed]"
+  },
+  {
+   "n": 16,
+   "uuid": "321f0f40-51b9-11ee-8ca5-ab6008174bda",
+   "para_idx": 16,
+   "issue": "lgbtq",
+   "party": "status_based",
+   "evidence": "And parents have nothing to do with it.",
+   "confidence": "high",
+   "why": "Parents'-rights claim over library books \u2014 parents (\u00a74.3). [David pass 1, confirmed]"
+  },
+  {
+   "n": 17,
+   "uuid": "f1b7b670-5a26-11ee-8ca5-ab6008174bda",
+   "para_idx": 7,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "single out one characteristic",
+   "confidence": "medium",
+   "why": "The ep claim's beneficiaries are the characteristic-defined group (trans youth); the parents' pa claim is also present \u2014 genuine tie, cnt edges it. [David pass 1, confirmed as tie]"
+  },
+  {
+   "n": 18,
+   "uuid": "2aaa1cc0-8d13-11ed-bc4a-777cd545a96a",
+   "para_idx": 21,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "migrants try to cross between ports of entry",
+   "confidence": "medium",
+   "why": "Migrants stuck in the court backlog. [David pass 1, confirmed]"
+  },
+  {
+   "n": 19,
+   "uuid": "deac8450-d287-11ee-a174-f73d34222817",
+   "para_idx": 1,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "restrict access to in-vitro fertilization (IVF) treatments",
+   "confidence": "medium",
+   "why": "The developed claim is IVF ACCESS, whose holders are women/families seeking it (context-resolved); the embryo ruling is background. [adjudicated]"
+  },
+  {
+   "n": 20,
+   "uuid": "0c601580-5f3e-11f0-ba69-c7e7c73900dd",
+   "para_idx": 2,
+   "issue": "immigration",
+   "party": "individual",
+   "evidence": "Rosie O\u2019Donnell",
+   "confidence": "high",
+   "why": "Targeted as this specific person; nothing in the paragraph generalizes her \u2014 individual, never `other` (\u00a74.1 both-ways). [David pass 1, confirmed]"
+  },
+  {
+   "n": 21,
+   "uuid": "2df06f00-f5cc-11ef-99a6-e1b7d7fa52db",
+   "para_idx": 18,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "the impact on children",
+   "confidence": "high",
+   "why": "Migrant children in CBP custody \u2014 the migration/detention situation is the operative frame (\u00a74.3 excl.), and they hold the pi harm claim."
+  },
+  {
+   "n": 22,
+   "uuid": "740a46b0-1232-11ef-9472-13f827356b25",
+   "para_idx": 17,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "provide women with misleading information in an effort to keep them from having abortions",
+   "confidence": "high",
+   "why": "The embedded autonomy claim centers women receiving misleading information; the snark is commentary around it."
+  },
+  {
+   "n": 23,
+   "uuid": "49ed1870-a9c2-11f0-937b-bde44d458a67",
+   "para_idx": 7,
+   "issue": "lgbtq",
+   "party": "status_based",
+   "evidence": "two Colorado families whose sixth-grade daughters were encouraged",
+   "confidence": "high",
+   "why": "Explicitly framed as a parental-rights case; parents/families hold the pa claim (\u00a74.3). Daughters affected but the named claim is parental."
+  },
+  {
+   "n": 24,
+   "uuid": "6f9fd750-32ae-11f0-8298-adcef81f873f",
+   "para_idx": 2,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "a group of Venezuelan migrants",
+   "confidence": "high",
+   "why": "The due-process claim (chance to contest removal) belongs to the migrants."
+  },
+  {
+   "n": 25,
+   "uuid": "916b8e50-1ebe-11f0-aaa3-598732ebebb9",
+   "para_idx": 17,
+   "issue": "immigration",
+   "party": "characteristics_not_tolerated",
+   "evidence": "racial profiling and discrimination against Hispanic communities",
+   "confidence": "high",
+   "why": "Ethnicity-targeted profiling \u2014 identity-defined group (\u00a74.4 keeps profiled Latino communities here)."
+  },
+  {
+   "n": 26,
+   "uuid": "ebfd6a40-0907-11f0-b1c7-ed3623f3fa79",
+   "para_idx": 16,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "ensure legal representation for immigrants",
+   "confidence": "high",
+   "why": "The representation claim's holders are immigrants."
+  },
+  {
+   "n": 27,
+   "uuid": "4a3967a0-7db6-11ee-9863-8b6030f2c689",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "exceptions for rape, incest and the life of the mother",
+   "confidence": "medium",
+   "why": "Statute content: the ban's restricted autonomy claim belongs to women; 'the mother' is the only in-para naming."
+  },
+  {
+   "n": 28,
+   "uuid": "2077a920-01b7-11ee-8ca5-ab6008174bda",
+   "para_idx": 3,
+   "issue": "lgbtq",
+   "party": "other",
+   "evidence": "the legal and political battles that sprung up after Disney opposed a controversial 2022 law",
+   "confidence": "low",
+   "why": "Context resolves the referenced battles to Disney's speech-retaliation claim \u2014 a CORPORATION as claim-holder fits no label \u2192 other (note: corporation). Thin in-para; stage-1 evidence came from elsewhere (upstream flag)."
+  },
+  {
+   "n": 29,
+   "uuid": "beda90f0-f07c-11ee-9961-a35365b02750",
+   "para_idx": 13,
+   "issue": "reproductive_rights",
+   "party": "unborn",
+   "evidence": "Five Month Old Baby Survived Abortion",
+   "confidence": "high",
+   "why": "Born-alive abortion survivor \u2014 rtl claim-holder per the v0.2 \u00a74.7 ruling; the pi trafficking claim attaches to the same infant."
+  },
+  {
+   "n": 30,
+   "uuid": "fe413360-d571-11ed-af31-4722c3b126d9",
+   "para_idx": 11,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "won marriage equality in Iowa",
+   "confidence": "medium",
+   "why": "Marriage-equality claim's holders are same-sex couples; 'we' resolves to the movement (context referent)."
+  },
+  {
+   "n": 31,
+   "uuid": "dd8ba410-dc86-11f0-a679-9588b1f26521",
+   "para_idx": 9,
+   "issue": "immigration",
+   "party": "individual",
+   "evidence": "She never acted corruptly in doing her job as a judge",
+   "confidence": "medium",
+   "why": "A specific judge's criminal defense; no group claim developed in this paragraph (exemplar rule cuts both ways). The judicial-independence frame lives elsewhere in the article."
+  },
+  {
+   "n": 32,
+   "uuid": "cc073270-53af-11ee-adf1-e527e8b9d2b0",
+   "para_idx": 7,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "objections to LGBTQ+ or sexually explicit content in public libraries",
+   "confidence": "medium",
+   "why": "Context: removal requests overwhelmingly cite LGBTQ content and trustees defend 'vulnerable minorities' \u2014 the burdened party is LGBTQ readers; public-access framing secondary (tie noted)."
+  },
+  {
+   "n": 33,
+   "uuid": "19859610-9a8f-11ee-b666-b9cb17da0cd3",
+   "para_idx": 32,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "HB 68 will cause people to leave Ohio",
+   "confidence": "medium",
+   "why": "HB 68 targets trans youth/families; 'people forced from their home' resolves to them (context referent, \u00a73.2)."
+  },
+  {
+   "n": 34,
+   "uuid": "f1e4fb40-6e50-11f0-9961-ef52170feb9f",
+   "para_idx": 14,
+   "issue": "reproductive_rights",
+   "party": "unborn",
+   "evidence": "prohibits taxpayer funding of groups like International Planned Parenthood that promote and perform abortions",
+   "confidence": "low",
+   "why": "Following stage-1 rtl: the policy's pro-life claim-holder is the unborn (abroad); only via the policy frame \u2014 low. public_state(taxpayers) considered and rejected: the funding line is the mechanism, not the claim."
+  },
+  {
+   "n": 35,
+   "uuid": "954593e0-5366-11f0-8b52-f9f8cb990e37",
+   "para_idx": 13,
+   "issue": "lgbtq",
+   "party": "status_based",
+   "evidence": "the Board\u2019s stated reasons for inserting these books into the curriculum",
+   "confidence": "low",
+   "why": "Mahmoud context: the case is the PARENTS' religious-exercise/opt-out claim (context-resolved); this paragraph develops the books'-message dispute, so the party is never named in-para \u2014 low, evidence names the actor side (\u00a73.5 note)."
+  },
+  {
+   "n": 36,
+   "uuid": "7041bd70-ff39-11ef-a38a-dd892b0e516a",
+   "para_idx": 18,
+   "issue": "lgbtq",
+   "party": "status_based",
+   "evidence": "give genital examinations to little girls",
+   "confidence": "medium",
+   "why": "The voiced pa claim is girls' bodily privacy (the Democrats' argument); girls are not identity-targeted here."
+  },
+  {
+   "n": 37,
+   "uuid": "21e3df50-8d0c-11ee-b20e-736eb6583c18",
+   "para_idx": 90,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "the stories of women who were willing to sacrifice their lives to continue their pregnancies",
+   "confidence": "high",
+   "why": "Chose-life narrative (\u00a75i): the celebrated choosers are women; the fetus's own claim is not voiced."
+  },
+  {
+   "n": 38,
+   "uuid": "e8f8c490-fb56-11ed-8d68-2b99579aa3c4",
+   "para_idx": 5,
+   "issue": "immigration",
+   "party": "characteristics_not_tolerated",
+   "evidence": "the League of United Latin American Citizens (LULAC) issued a travel advisory",
+   "confidence": "medium",
+   "why": "Ethnicity-based hostility claim; LULAC speaks for Latinos as a group (citizens and migrants alike) \u2014 identity frame over migration status."
+  },
+  {
+   "n": 39,
+   "uuid": "aca583a0-4741-11f0-b0cf-83748c476312",
+   "para_idx": 10,
+   "issue": "immigration",
+   "party": "protest_context",
+   "evidence": "tear gas and projectiles against protesters",
+   "confidence": "high",
+   "why": "First Amendment claim arising from protest \u2014 protesters hold it."
+  },
+  {
+   "n": 40,
+   "uuid": "632e8130-5124-11f0-b740-97237c0ff890",
+   "para_idx": 22,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "Mr. Abrego Garcia\u2019s removal from the United States was a mistake",
+   "confidence": "medium",
+   "why": "Named deportee as exemplar of the wrongful-removal/due-process claim (\u00a74.1); removal situation governs. Reuveni's own troubles are employment, not a coded rights claim."
+  },
+  {
+   "n": 41,
+   "uuid": "ff52e230-f51e-11ee-ba22-03334703f9a8",
+   "para_idx": 25,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "including noncitizens here unlawfully",
+   "confidence": "high",
+   "why": "The equal-application-of-2A claim's holders are undocumented noncitizens."
+  },
+  {
+   "n": 42,
+   "uuid": "f6a62b80-da78-11ee-91fc-c9aabe79f0e9",
+   "para_idx": 10,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "the ability of migrants to apply for asylum",
+   "confidence": "medium",
+   "why": "The person-rights half of the ruling (asylum access) belongs to migrants; the federal-powers half is a government-powers matter, not a person-rights claim."
+  },
+  {
+   "n": 43,
+   "uuid": "37a88f70-e51d-11ee-aa96-e3a8d6c5350b",
+   "para_idx": 5,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "young women, who statistically support legal abortion",
+   "confidence": "medium",
+   "why": "The referenced autonomy claim belongs to young women; thin electoral-analysis context."
+  },
+  {
+   "n": 44,
+   "uuid": "75cd3170-188a-11ef-b2b2-736ec2476784",
+   "para_idx": 1,
+   "issue": "reproductive_rights",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Pure legislative procedure (vote counts, concurrence, governor's desk); stage-1 pa evidence came from elsewhere in the article (upstream flag). \u00a75k."
+  },
+  {
+   "n": 45,
+   "uuid": "18364fe0-d19c-11ee-a64c-37bf1111cd76",
+   "para_idx": 6,
+   "issue": "reproductive_rights",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Electoral-strategy paragraph: 'most pro-life president ever' is a movement label and 'abortion rights' an electoral stake \u2014 no claim-holder developed (stage-1 over-calls flagged for pv06; mirrors #78)."
+  },
+  {
+   "n": 46,
+   "uuid": "c542a160-ea56-11ef-8013-27bc357e77a1",
+   "para_idx": 23,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "two Georgia women, Amber Thurman, 28, and Candi Miller, 41, who died after not getting access to care",
+   "confidence": "high",
+   "why": "Named women as exemplars of the access claim's holders (\u00a74.1)."
+  },
+  {
+   "n": 47,
+   "uuid": "59d76260-ae6d-11ee-83f9-a542adbad3b0",
+   "para_idx": 9,
+   "issue": "reproductive_rights",
+   "party": "unborn",
+   "evidence": "the protection of innocent unborn babies",
+   "confidence": "medium",
+   "why": "The rtl claim is separately asserted in its own right (not a mere compound), so \u00a75h's escape clause applies; the women-support sentences are benefits framing. Tie noted."
+  },
+  {
+   "n": 48,
+   "uuid": "ef02a3a0-f84a-11ee-b532-edb4ac4dc095",
+   "para_idx": 11,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "require only abortion patients to delay receiving medical treatment",
+   "confidence": "high",
+   "why": "The autonomy/equal-treatment claims' holders are abortion patients."
+  },
+  {
+   "n": 49,
+   "uuid": "aa07c6b0-2d08-11f0-8d36-4d74540cea04",
+   "para_idx": 22,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "Immigration officials surrounded Ozturk",
+   "confidence": "medium",
+   "why": "Named detainee as exemplar; this paragraph develops the detention/no-notice process claim, not the speech basis (which would be protest_context) \u2014 noted."
+  },
+  {
+   "n": 50,
+   "uuid": "05d8a2e0-1f12-11ee-8d68-2b99579aa3c4",
+   "para_idx": 0,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "transgender competitor Austin Killips\u2019 win",
+   "confidence": "medium",
+   "why": "The category-policy change restricts trans competitors; Killips is the exemplar (\u00a74.1). The women's-parity justification is the contest side of the same claim."
+  },
+  {
+   "n": 51,
+   "uuid": "48476b00-ae2f-11ee-89b2-5531af73f449",
+   "para_idx": 5,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "the Supreme Court overturned Roe v. Wade",
+   "confidence": "low",
+   "why": "Contest-side celebration of removing the autonomy claim; the referenced right's holders are women. Thin, rally-speech context; stage-1 empowerment/ep evidence came from elsewhere (upstream flag)."
+  },
+  {
+   "n": 52,
+   "uuid": "180023d0-51dd-11f0-ba69-c7e7c73900dd",
+   "para_idx": 2,
+   "issue": "lgbtq",
+   "party": "status_based",
+   "evidence": "allowing transgender girls to compete on girls sports teams",
+   "confidence": "medium",
+   "why": "The voiced claim is the administration's civil-rights finding on behalf of (cis) girls' teams; trans girls are the restriction's subject \u2014 two-party structure noted."
+  },
+  {
+   "n": 53,
+   "uuid": "69161520-5ed3-11ef-895e-bb07ce61ec73",
+   "para_idx": 18,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "some women feel comfortable sharing these stories",
+   "confidence": "medium",
+   "why": "The sharing/voice claim belongs to women telling their stories."
+  },
+  {
+   "n": 54,
+   "uuid": "5df06b20-1bf5-11f0-8d36-4d74540cea04",
+   "para_idx": 24,
+   "issue": "immigration",
+   "party": "individual",
+   "evidence": "His wife, Jennifer Vasquez Sura",
+   "confidence": "medium",
+   "why": "Her own protective-order claim, person-specific; no group frame in this paragraph (exemplar rule cuts both ways)."
+  },
+  {
+   "n": 55,
+   "uuid": "cf72e3f0-c22f-11f0-9e9f-59de6a9866e7",
+   "para_idx": 28,
+   "issue": "immigration",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Campaign horse-race analysis; the bathroom-policy claim appears only as an electoral issue \u2014 no claim-holder developed. (Trans-politics content inside an immigration-tagged article \u2014 sampler frame note.)"
+  },
+  {
+   "n": 56,
+   "uuid": "1c9ce540-6277-11f0-8dec-ff74d9596419",
+   "para_idx": 25,
+   "issue": "immigration",
+   "party": "protest_context",
+   "evidence": "performed 30 minutes of protest songs",
+   "confidence": "medium",
+   "why": "The claim is the band's protest expression (context: viral anti-ICE-raid anthem); the hunted migrants are the song's subject, not this paragraph's claim-holder."
+  },
+  {
+   "n": 57,
+   "uuid": "bdc795b0-493a-11f0-9b90-afc3f3d57bc3",
+   "para_idx": 1,
+   "issue": "immigration",
+   "party": "protest_context",
+   "evidence": "Demonstrators began gathering in cities and towns across the U.S.",
+   "confidence": "high",
+   "why": "Nationwide rallies; the protest/assembly claim belongs to the demonstrators."
+  },
+  {
+   "n": 58,
+   "uuid": "4e6fe560-ae8a-11ee-be51-57a372cb165c",
+   "para_idx": 25,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "People have told me that it saved their lives",
+   "confidence": "medium",
+   "why": "The autonomy claim's holders are women who had abortions (speaker included); 'people' resolves to them."
+  },
+  {
+   "n": 59,
+   "uuid": "127ff760-9fa2-11f0-aabf-472fae616b20",
+   "para_idx": 17,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "suspended the FDA\u2019s approval of mifepristone",
+   "confidence": "medium",
+   "why": "The suspension burdens medication-abortion patients (context-resolved holders); providers appear only as the judge's epithet target \u2014 tie with affiliation_based(providers) noted (\u00a73.5 note: party unnamed in-para)."
+  },
+  {
+   "n": 60,
+   "uuid": "ff7a9990-23f1-11ef-885e-f32116bd7bf7",
+   "para_idx": 51,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "the right to demand acceptance of their neighbors",
+   "confidence": "medium",
+   "why": "Hostile commentary still centers same-sex couples' recognition/acceptance claims (salience, not sympathy); 'they' resolves to them."
+  },
+  {
+   "n": 61,
+   "uuid": "71a2cb70-e029-11ef-8013-27bc357e77a1",
+   "para_idx": 6,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "the handcuffed immigrants",
+   "confidence": "high",
+   "why": "Deportees mistreated in custody on the removal flight."
+  },
+  {
+   "n": 62,
+   "uuid": "9f888ae0-0043-11f0-87f4-4585691a9ab7",
+   "para_idx": 15,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "protects citizenship for most everyone born on U.S. soil",
+   "confidence": "medium",
+   "why": "Birthright-citizenship claim: holders are U.S.-born children of (non-diplomat) immigrants \u2014 migration-nexus frame; status_based(children)/cnt defensible, tie noted."
+  },
+  {
+   "n": 63,
+   "uuid": "f971e300-fbbb-11ed-a1ef-49d0a36c34c4",
+   "para_idx": 2,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "protecting access to mifepristone",
+   "confidence": "medium",
+   "why": "Access claim's holders are medication-abortion patients (context-resolved; unnamed in-para \u2014 \u00a73.5 note)."
+  },
+  {
+   "n": 64,
+   "uuid": "94de21f0-bb1f-11ee-af86-1989d3f67752",
+   "para_idx": 21,
+   "issue": "reproductive_rights",
+   "party": "unborn",
+   "evidence": "none of it will bring my children back",
+   "confidence": "medium",
+   "why": "Implicit personhood framing: the aborted are mourned AS her children \u2014 the rtl claim-holder. Not a \u00a75i chooser-celebration (the choice is grieved, the children's loss is the claim)."
+  },
+  {
+   "n": 65,
+   "uuid": "51a32300-38a1-11ee-b998-8b6030f2c689",
+   "para_idx": 4,
+   "issue": "reproductive_rights",
+   "party": "protest_context",
+   "evidence": "used FACE to indict 22 pro-lifers for their peaceful protests",
+   "confidence": "high",
+   "why": "Prosecuted for protest activity (\u00a74.6) \u2014 works symmetrically for the right's protesters (instrument-symmetry data point)."
+  },
+  {
+   "n": 66,
+   "uuid": "4e4fb9d0-56c1-11f0-8dec-ff74d9596419",
+   "para_idx": 4,
+   "issue": "lgbtq",
+   "party": "status_based",
+   "evidence": "restore all individual Division I swimming records and titles to female athletes",
+   "confidence": "high",
+   "why": "The agreement's voiced claim is the (cis) female athletes' records/titles restoration; the trans athlete is the counter-party."
+  },
+  {
+   "n": 67,
+   "uuid": "a560c770-dd75-11ef-be4a-0787cb1c07f4",
+   "para_idx": 27,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "no more funding for transgenderism and wokeness",
+   "confidence": "medium",
+   "why": "The defunding targets trans people/programs by identity; 'good stewards' is the justification, not the claim."
+  },
+  {
+   "n": 68,
+   "uuid": "4d38af80-ab62-11ef-b23a-6d20e1bc2f5c",
+   "para_idx": 5,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "will not accept or allow transgender individuals to serve in any capacity",
+   "confidence": "high",
+   "why": "Service ban targeting trans people as trans."
+  },
+  {
+   "n": 69,
+   "uuid": "7ab99450-32fa-11ef-bd79-6dac3954fc93",
+   "para_idx": 7,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "does not make exceptions in cases of rape or incest",
+   "confidence": "medium",
+   "why": "The ban's restricted autonomy claim belongs to women (rape/incest victims are its sharpest holders); implicit in-para naming."
+  },
+  {
+   "n": 70,
+   "uuid": "e859aa70-26b2-11f0-8d36-4d74540cea04",
+   "para_idx": 4,
+   "issue": "immigration",
+   "party": "vulnerable_situations",
+   "evidence": "the President\u2019s invocation of the AEA through the Proclamation",
+   "confidence": "low",
+   "why": "Statutory-scope ruling; the AEA proclamation's subjects (Venezuelan deportees) are the context-resolved holders \u2014 unspecified defensible, low."
+  },
+  {
+   "n": 71,
+   "uuid": "22c479a0-0fee-11f0-8ce4-4fe3270fade0",
+   "para_idx": 8,
+   "issue": "reproductive_rights",
+   "party": "unborn",
+   "evidence": "ending unborn lives",
+   "confidence": "medium",
+   "why": "The litany's lead and most-repeated holder is the unborn ('unborn lives', 'baby body parts'); minors and mothers appear as secondary victims."
+  },
+  {
+   "n": 72,
+   "uuid": "5bc19e10-dc98-11ef-be72-83d4dde09320",
+   "para_idx": 20,
+   "issue": "lgbtq",
+   "party": "characteristics_not_tolerated",
+   "evidence": "that they would elect her",
+   "confidence": "medium",
+   "why": "Context: 'her' = Joanne Wheeler Bland, celebrated as a transgender leader elected against the presumption a trans person couldn't win \u2014 identity is the barrier being overcome."
+  },
+  {
+   "n": 73,
+   "uuid": "e14e6820-0f14-11f0-b7f6-a1d011601445",
+   "para_idx": 0,
+   "issue": "lgbtq",
+   "party": "affiliation_based",
+   "evidence": "discrimination against Greek life and other single-sex social groups",
+   "confidence": "high",
+   "why": "Membership-defined organizations (fraternities/sororities) claiming anti-discrimination \u2014 affiliation, not status."
+  },
+  {
+   "n": 74,
+   "uuid": "8ebc1060-9d9d-11ee-9c81-3f5dd889bed9",
+   "para_idx": 30,
+   "issue": "reproductive_rights",
+   "party": "status_based",
+   "evidence": "irreparable damage to women who need emergency abortions",
+   "confidence": "high",
+   "why": "Named plaintiff as exemplar (\u00a74.1) of the emergency-abortion access claim's holders \u2014 women."
+  },
+  {
+   "n": 75,
+   "uuid": "5abf9e70-1f8a-11ef-b14c-0d2ba13266b5",
+   "para_idx": 9,
+   "issue": "lgbtq",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Music-review representation commentary \u2014 no rights claim in this paragraph (stage-1 ep evidence came from elsewhere; over-call flagged, \u00a75k)."
+  },
+  {
+   "n": 76,
+   "uuid": "818cdb70-d306-11ed-be7e-c38c64bb3608",
+   "para_idx": 22,
+   "issue": "reproductive_rights",
+   "party": "unborn",
+   "evidence": "required physicians to revive a viable fetus after an abortion",
+   "confidence": "medium",
+   "why": "Viable-fetus revival requirement \u2014 born-alive-adjacent rtl claim-holder per the v0.2 ruling. (Stage-1 routed pa; arguably rtl content \u2014 upstream note.)"
+  },
+  {
+   "n": 77,
+   "uuid": "16ecc980-1bed-11ee-8d68-2b99579aa3c4",
+   "para_idx": 1,
+   "issue": "reproductive_rights",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "low",
+   "why": "Cookie-consent boilerplate leaked through the segmenter's filter (upstream flag); the data-privacy opt-out text is site boilerplate, not article content. \u00a75k."
+  },
+  {
+   "n": 78,
+   "uuid": "43cb9440-612a-11ee-8ca5-ab6008174bda",
+   "para_idx": 6,
+   "issue": "reproductive_rights",
+   "party": "unspecified",
+   "evidence": "",
+   "confidence": "medium",
+   "why": "Endorsement/electability commentary: 'very pro-life' is a movement label acknowledging 'political reality' \u2014 no claim developed (stage-1 rtl over-call, pv06 pattern; mirrors #45)."
+  }
+ ]
+}

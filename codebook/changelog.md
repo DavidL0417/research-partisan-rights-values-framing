@@ -5,6 +5,32 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## affected_party_codebook.md v0.2 + prompt apv02 + FULL-78 DRAFT GOLD · 2026-07-05 (late)
+
+**Round 1 scored:** David's blind pass 1 (#1–20) vs apv01 = **11/20 exact, κ 0.46**; per-item
+adjudication in the triage doc — **all adjudications + 8 rule changes APPROVED by David**.
+
+**Codebook v0.2 (labels unchanged):** born-alive ruling (§4.7 — `unborn` = the rtl claim-holder incl.
+born-alive abortion survivors; resolves the v0.1 §4.7↔§5c conflict in favor of stage-1 alignment);
+compound woman+fetus → status_based (§5h); "chose life" → the chooser (§5i); protest-basis beats
+identity (§5j); context referent-resolution required before `unspecified` (§3.2); `other` never a
+fallback for named persons (§4.1); trap-item rule (§5k); evidence must name the party (§3.5).
+**Prompt apv02** synced (+ anti-status_based-default check order — apv01's dominant error: status_based
+over-called at 0.25 precision on the 20); coder ⓘ panels synced.
+
+**Full-78 draft gold** (`affected_pilot_gold.json`, prefill v1): #1–20 = pass 1 with approved
+adjudications; **#21–78 co-coded by Claude Fable 5 under v0.2** (blind to pole/kind; article context
+for referent resolution only; every evidence span machine-verified verbatim; per-item why-rationales)
+— **PENDING DAVID'S REVIEW** via the rebuilt coder answer key. Distribution: status 23 / vs 15 / cnt 15
+/ unborn 8 / unspecified 7 / protest 5 / individual 3 / other 1 (a corporation — Disney) / affiliation 1.
+More upstream flags from the co-coder pass: cookie-consent boilerplate leaked into the corpus (#77,
+segmenter filter), 2 more issue/frame mismatches (#55), repeated stage-1 evidence-from-elsewhere and
+movement-label over-calls (#44 #45 #51 #75 #78 — pv06 list). **apv02 vs draft gold: 45/78 (58%),
+κ 0.49** — model still over-calls `individual` (P .25; codes SPEAKERS as parties: #58 #78), under-recalls
+cnt (.33), misuses unspecified both directions; apv03 material once the gold locks.
+
+---
+
 ## affected-party PILOT HARNESS built + LLM dry-run (apv01) · 2026-07-05
 
 **What:** the rights-pilot playbook applied to stage 2. ① `sample_affected_pilot.py` → 78 instances
