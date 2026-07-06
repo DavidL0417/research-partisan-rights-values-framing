@@ -61,6 +61,44 @@ def rows():
     return out
 
 
+def family_pole_lean():
+    """Per stage-1 family: which OUTLET POLE invokes it more (the rights-arm measure —
+    population-weighted rate among all codeable paragraphs, so it matches the committed
+    rights numbers). Returns {family: (z, 'left'|'right'|'even')}; |z|>=2 -> a pole."""
+    import pyarrow.parquet as pq
+    from collections import Counter
+    from rights_slice_data import load_slice
+    data = load_slice()
+    cells = {}
+    for r in data:
+        cells.setdefault((r["issue"], r["pole"]), []).append(r)
+    tbl = pq.read_table(config.REPO_ROOT / "data" / "processed" / "paragraphs.parquet",
+                        columns=["issue", "pole", "n_words", "boilerplate"]).to_pylist()
+    pop = Counter((r["issue"], r["pole"]) for r in tbl
+                  if 25 <= r["n_words"] <= 90 and not r["boilerplate"]
+                  and r["pole"] in ("left", "right") and r["issue"] in config.ISSUES)
+
+    def cell_rate(issue, pole, fam):
+        c = cells[(issue, pole)]
+        k = sum(1 for r in c if fam in r["families"])
+        p = k / len(c)
+        return p, p * (1 - p) / len(c)
+
+    out = {}
+    for fam in ("privacy_autonomy", "equal_protection", "right_to_life", "justice",
+                "empowerment", "physical_integrity", "worker", "other"):
+        m, v = {}, {}
+        for pole in ("left", "right"):
+            w = [pop[(i, pole)] for i in config.ISSUES]
+            W = sum(w)
+            ps, vs = zip(*(cell_rate(i, pole, fam) for i in config.ISSUES))
+            m[pole] = sum(wi * p for wi, p in zip(w, ps)) / W
+            v[pole] = sum((wi / W) ** 2 * vi for wi, vi in zip(w, vs))
+        z = (m["left"] - m["right"]) / math.sqrt(v["left"] + v["right"])
+        out[fam] = (z, "left" if z >= 2 else ("right" if z <= -2 else "even"))
+    return out
+
+
 def wilson(k, n, z=1.96):
     if n == 0:
         return 0.0, 0.0
@@ -134,7 +172,10 @@ def fig_matrix():
               "vulnerable_situations": "#2f6f4f", "unborn": "#a04545",
               "public_state": "#6b5b8f", "affiliation_based": "#b08a2e",
               "individual": "#7a7a72", "protest_context": "#3f8f8a"}
-    X0, XW, BW = 250, 420, 20
+    BLUE, RED = PAL["blue"], PAL["red"]
+    lean = family_pole_lean()
+    CX, CY = 24, 12  # pole chip: far-left gutter
+    X0, XW, BW = 250, 400, 20
     inner, y = [], 6
     for fam, label in FAMS:
         sub = [r for r in data if fam in r["stage1"]]
@@ -142,6 +183,19 @@ def fig_matrix():
             continue
         from collections import Counter
         c = Counter(r["party"] for r in sub)
+        # pole-lean chip (which OUTLET side invokes this right more) + signed z
+        z, side = lean[fam]
+        cyc = y + BW / 2 - CY / 2
+        if side == "left":
+            inner.append(f'<rect x="{CX}" y="{cyc}" width="{CY}" height="{CY}" rx="2" fill="{BLUE}"/>')
+        elif side == "right":
+            inner.append(f'<rect x="{CX}" y="{cyc}" width="{CY}" height="{CY}" rx="2" fill="{RED}"/>')
+        else:  # even -> split square
+            inner.append(f'<rect x="{CX}" y="{cyc}" width="{CY/2}" height="{CY}" fill="{BLUE}"/>')
+            inner.append(f'<rect x="{CX+CY/2}" y="{cyc}" width="{CY/2}" height="{CY}" fill="{RED}"/>')
+            inner.append(f'<rect x="{CX}" y="{cyc}" width="{CY}" height="{CY}" rx="2" fill="none" '
+                         f'stroke="{PAL["bdcard"]}" stroke-width="0.5"/>')
+        inner.append(_t(CX + CY + 6, y + BW / 2 + 4, f"{z:+.1f}", 10, PAL["tx3"]))
         inner.append(_t(X0 - 10, y + BW / 2 + 4, label, 12.5, PAL["tx"], anchor="end", weight="600"))
         x = X0
         shown = 0.0
@@ -161,18 +215,21 @@ def fig_matrix():
                      f'fill="{PAL["bdcard"]}"/>')
         inner.append(_t(X0 + XW + 10, y + BW / 2 + 4, f"n={len(sub):,}", 10.5, PAL["tx3"]))
         y += BW + 10
-    legend = [(COLORS["status_based"], "status groups"), (COLORS["characteristics_not_tolerated"], "LGBTQ/minorities"),
-              (COLORS["vulnerable_situations"], "migrants/detainees"), (COLORS["unborn"], "the unborn"),
+    legend = [(COLORS["status_based"], "status groups"), (COLORS["characteristics_not_tolerated"], "LGBTQ/min."),
+              (COLORS["vulnerable_situations"], "migrants"), (COLORS["unborn"], "unborn"),
               (COLORS["public_state"], "public/state"), (COLORS["affiliation_based"], "professions"),
-              (COLORS["individual"], "individuals"), (COLORS["protest_context"], "protesters")]
+              (COLORS["individual"], "individuals")]
     write_static_svg(
         "affected_matrix.svg",
-        "Which right belongs to whom",
-        "Party composition of each stage-1 rights family (pooled slice; segments >= 6% shown, gray = "
-        "the rest). Each family has a distinct protagonist: autonomy claims belong to women, equality "
-        "claims to LGBTQ people, due-process claims to migrants, right-to-life claims to the unborn "
-        "(79% - near-definitional, as the codebook predicted), and the sovereignty residual to the "
-        "state. This cross-tab exists only because both stages ran on the same paragraphs.",
+        "Which right belongs to whom — and which side claims it",
+        "The bars show the affected PARTY each stage-1 rights family centers (pooled slice; segments "
+        ">= 6% shown, gray = the rest). The left-margin chip shows which OUTLET POLE invokes that family "
+        "more (blue = left, red = right, split = neither side clearly, with the population-weighted "
+        "lean z). So: the left claims the autonomy right and gives it to women; the right claims the "
+        "right-to-life and gives it to the unborn; equality is the left's and belongs to LGBTQ people; "
+        "the immigration families (justice, empowerment, physical integrity) are invoked evenly by both "
+        "sides and belong to migrants. This double cross-tab exists only because both stages ran on the "
+        "same paragraphs.",
         legend,
         [{"type": "plot", "inner": "".join(inner), "h": y + 4}],
         "gpt-5-mini apv03 on nano-pv05 stage-1 labels; error compounds across stages (both instruments' "
