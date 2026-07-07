@@ -315,7 +315,20 @@ ideologically different U.S. news outlets frame the same policy controversies th
   (2026-07-07, David found the paper draft too dense to follow):**
   [7.7 - Cross-Arm Synthesis — How It Works (plain-language).md](<paper/7.7 - Cross-Arm Synthesis — How It Works (plain-language).md>)
   — zero-jargon, ~1,090 words, layperson-readable (mirrors the rights arm's plain-language doc); the
-  paper draft stays as the rigorous/technical version. **⚠️ salience/endorsement per-arm:
+  paper draft stays as the rigorous/technical version.
+- **CROSS-ARM SYNTHESIS — READABLE FULL PAPER DRAFT (2026-07-07):** David found BOTH the dense paper draft
+  AND the abstractness unreadable ("what do you mean 'assembled'... 'woman DRAW benevolence'?"). Wrote a
+  complete ground-up paper,
+  [7.7 - Cross-Arm Synthesis — Readable Paper Draft.md](<paper/7.7 - Cross-Arm Synthesis — Readable Paper Draft.md>)
+  (~4,525 words), now the PRIMARY paper version. Rules that fixed it: **no opaque metaphors** — every value
+  is grounded in ACTUAL dictionary words (migrants↔security = *afraid/shield/enemies/control*; unborn↔
+  tradition = *congregation/ceremony/generations*; LGBTQ↔universalism = *rights/equality/discrimination*;
+  freedom convergence = left *choice* / right *free*; security-flip = right *secure/border* / left
+  *health/safe*); methodology spelled out plainly (what data, what left/right means, how each of the 3
+  measures works + its limits); results narrated with a clear line of reasoning; no z-scores/CIs (those stay
+  in the dense draft, now positioned as the stats/citations companion). No prose em dashes. **David wants to
+  discuss the IMPLICATIONS next (§7 deliberately stops at "what this means" and opens that conversation).**
+  **⚠️ salience/endorsement per-arm:
   values HAS a validated endorsement instrument (stance audit κ=0.76) — do NOT say "everything is
   salience"; only rights stance was retracted, affected never had one (see memory).**
 - **SYNTHESIS HARDENED — outlet-robustness + immigration explanation + security decomposition (2026-07-07):**
