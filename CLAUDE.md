@@ -301,8 +301,21 @@ ideologically different U.S. news outlets frame the same policy controversies th
   left+right reach for the same value while opposing on position; **③ immigration drifted care→control
   2023→2025** — within-issue power↑ (L z=9.5/R z=5.8) + benevolence↓ (L z=−7.1/R z=−4.2); the naive
   corpus-wide "security surge" is a composition artifact (imm share 35%→74%; within-imm security flat).
-  memory `synthesis-doc-deferred` superseded → `cross-arm-synthesis-written`. **Next: per-outlet
-  concentration check on flip/drift/architecture; apv04+ext2, David slice spot-check, then full-corpus.**
+  memory `synthesis-doc-deferred` superseded → `cross-arm-synthesis-written`.
+- **CROSS-ARM SYNTHESIS PAPER DRAFT (2026-07-07):** full publication-style draft in the register of the
+  three arm "Paper Draft"s (David's request) —
+  **[7.7 - Cross-Arm Synthesis — Paper Draft.md](<paper/7.7 - Cross-Arm Synthesis — Paper Draft.md>)**
+  (the 7.6 framing-architectures doc is now its internal-findings companion). Thesis spine: three arms
+  aren't three findings but ONE frame at three altitudes → §3 convergent validity (coherence table),
+  §4 the two-architectures mechanism (left focuses / right distributes, entropy) subsuming the
+  mirror+swap+null, §5 the four join-only results (tradition = protagonist-local puzzle-resolution,
+  security issue-contingent, autonomy convergence, temporal drift). Figures reuse affected_values +
+  affected_who + the 3 cross_arm SVGs. No new measurement — reuses committed arm outputs. Passed the
+  humanizer (no prose em dashes; filename em dashes are real paths). **⚠️ salience/endorsement per-arm:
+  values HAS a validated endorsement instrument (stance audit κ=0.76) — do NOT say "everything is
+  salience"; only rights stance was retracted, affected never had one (see memory).**
+  **Next: per-outlet concentration check on flip/drift/architecture; apv04+ext2, David slice spot-check,
+  then full-corpus.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
