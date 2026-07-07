@@ -311,7 +311,11 @@ ideologically different U.S. news outlets frame the same policy controversies th
   mirror+swap+null, §5 the four join-only results (tradition = protagonist-local puzzle-resolution,
   security issue-contingent, autonomy convergence, temporal drift). Figures reuse affected_values +
   affected_who + the 3 cross_arm SVGs. No new measurement — reuses committed arm outputs. Passed the
-  humanizer (no prose em dashes; filename em dashes are real paths). **⚠️ salience/endorsement per-arm:
+  humanizer (no prose em dashes; filename em dashes are real paths). **Plain-language companion added
+  (2026-07-07, David found the paper draft too dense to follow):**
+  [7.7 - Cross-Arm Synthesis — How It Works (plain-language).md](<paper/7.7 - Cross-Arm Synthesis — How It Works (plain-language).md>)
+  — zero-jargon, ~1,090 words, layperson-readable (mirrors the rights arm's plain-language doc); the
+  paper draft stays as the rigorous/technical version. **⚠️ salience/endorsement per-arm:
   values HAS a validated endorsement instrument (stance audit κ=0.76) — do NOT say "everything is
   salience"; only rights stance was retracted, affected never had one (see memory).**
 - **SYNTHESIS HARDENED — outlet-robustness + immigration explanation + security decomposition (2026-07-07):**
