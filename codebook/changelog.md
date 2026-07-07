@@ -5,6 +5,33 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## affected-party arm AUDIT — reproducibility scaffolding + doc fixes · 2026-07-06
+
+Independent audit of the affected-party arm (numbers re-derived from scratch + a 5-dimension verified
+sweep). **Verdict: every headline number reproduces exactly** — all party-share gaps (women 66.7/48.5,
+unborn 6.3/24.5, LGBTQ 71.0/44.4 & 13.1/36.2, imm 51.6/48.7 & 10.8/14.2), the outlet-clustered z's, the
+6/7/10/27 unborn bin-cliff, all 8 matrix cells, and validation (mini exact .70 / κ .655 / macro-F1 .656;
+nano κ .469 / macro .507; per-label F1s; `unspecified` P1.00/R.17). A flagged "matrix raw-pooling inflates
+shares 20–42pp / top-parties flip" was **refuted** — inverse-probability weighting moves every share ≤4pp
+and flips no top party (families are issue-concentrated). Fixes shipped:
+- **New reproducers** (closing the gap that no committed script built the Stage-2 input or computed the
+  §5–6 inference): `src/build_affected_slice.py` (regenerates `affected_slice/instances.json` from the
+  rights slice; verified 0 drift) and `src/affected_slice_stats.py` (party-share gaps, two-proportion +
+  outlet-clustered z's/CIs matching `rights_slice_cluster_check.py`'s method, the bin-cliff, and the
+  matrix raw-vs-population-weighted robustness). §9 reproducibility table updated to list both.
+- **macro-F1 basis stated** (0.66/0.51 are macro over the 8 labels with ≥5 gold positives — the per-label
+  panel's basis; naive all-label averaging gives 0.57–0.62). Fixed in findings/paper/figure caption.
+- **§5.2 evidence counts relabeled** as stems (`child*`=72, `parent*`=56, `girl*`=46; `women`=77 plural).
+- **`fig_matrix` raw-pooling disclosed** in caption + code comment (robust ≤4pp, per `affected_slice_stats.py`).
+- **Stale "v0.1" labels → v0.2** in the classifier docstring + coder UI. The `apv03` SYSTEM prompt keeps
+  its historical "v0.1" token by design (with a code note) so the locked apv03 tag→prompt correspondence
+  is preserved — the rules it encodes are v0.2.
+- **Synthesis DEFERRED, not lost:** the cross-arm synthesis doc was deleted on purpose (write it after the
+  affected-party paper, so all three arms sit on equal footing). Findings §4b reframed as deferred internal
+  findings; the §4b/synthesis clustered z's remain one-off (to be recomputed when the synthesis is written).
+
+---
+
 ## CROSS-ARM SYNTHESIS + value↔party figure · 2026-07-06
 
 Joined the three arms at article/paragraph level (`affected_slice` ⋈ `pvd_scores`); all new claims

@@ -259,8 +259,22 @@ ideologically different U.S. news outlets frame the same policy controversies th
   `affected_{who,matrix,validation}.svg` (`src/build_fig_affected.py`), `results/affected_prelim_figures.html`.
   **Next: apv04+ext2 before any full-corpus run; David blind spot-check of slice output; per-outlet
   concentration check on the unborn cliff; paper-draft integration (the three-arm synthesis).**
-- **CROSS-ARM SYNTHESIS WRITTEN (2026-07-06):** joined all three arms at article/paragraph level (slice ⋈
-  PVD), every new claim outlet-clustered (B=3,000). **① instruments cohere** (value emphasis tracks
+- **AFFECTED-PARTY ARM AUDITED + REPRODUCIBILITY SCAFFOLDING SHIPPED (2026-07-06):** independent
+  re-derivation of every number + a 5-dimension verified sweep. **Verdict: all headline numbers reproduce
+  exactly** (party-share gaps, outlet-clustered z's, 6/7/10/27 cliff, all 8 matrix cells, validation
+  mini κ .655/macro-F1 .656 & nano κ .469/macro .507). A flagged "matrix raw-pooling inflates shares
+  20–42pp / tops flip" was **refuted** — population-weighting moves every share ≤4pp, no top flips
+  (families are issue-concentrated; the one near-tie is empowerment, already called "plural"). Gaps were
+  infrastructural, now fixed: **`src/build_affected_slice.py`** (regenerates the Stage-2 input
+  `affected_slice/instances.json` from the rights slice — verified 0 drift; there was no committed
+  builder) + **`src/affected_slice_stats.py`** (the §5–6 headline inference — party-share gaps,
+  two-proportion + outlet-clustered z's/CIs, bin-cliff, matrix raw-vs-pop-weighted; previously one-off).
+  macro-F1 basis now stated (≥5-gold labels), §5.2 evidence counts relabeled as stems, matrix raw-pooling
+  disclosed, stale "v0.1" labels → v0.2 (apv03 SYSTEM keeps its historical token by design). Changelog
+  has the full entry.
+- **CROSS-ARM SYNTHESIS DRAFTED THEN DEFERRED BY DESIGN (2026-07-06):** joined all three arms at
+  article/paragraph level (slice ⋈ PVD), every new claim outlet-clustered (B=3,000). **① instruments
+  cohere** (value emphasis tracks
   protagonist: security↔migrants z=11.5, tradition↔unborn/religious-orgs z=3.1/4.8, benevolence↔women
   z=8.4, universalism↔LGBTQ z=4.4); **② the values-arm tradition puzzle is RESOLVED** — tradition failed
   the pole-level test because it's protagonist-LOCAL (unborn + religious orgs), not pole-wide; **③ two
@@ -268,11 +282,14 @@ ideologically different U.S. news outlets frame the same policy controversies th
   z=−3.5; imm null), right distributed (adds counter-protagonists, doesn't substitute); **④ portable
   right protagonist** — women/girls/children ~19% in BOTH repro & lgbtq (import into lgbtq z=−8.7) vs
   left issue-locked; shared `affiliation` splits left=doctors/right=religious. New figure
-  `affected_values.svg` (value×party heatmap) + pole-lean chip on `affected_matrix.svg`. Write-up:
-  **[7.6 - Cross-Arm Synthesis — Framing Architectures.md](<paper/7.6 - Cross-Arm Synthesis — Framing Architectures.md>)**
-  (embeds all 3 affected figures). Thesis sharpened from "different values/rights/protagonists" to
-  "different framing ARCHITECTURES" (left focuses, right distributes). Descriptive/outlet-driven caveat
-  stated. **Next unchanged: apv04+ext2, David slice spot-check, then full-corpus.**
+  `affected_values.svg` (value×party heatmap) + pole-lean chip on `affected_matrix.svg`. Thesis sharpened
+  from "different values/rights/protagonists" to "different framing ARCHITECTURES" (left focuses, right
+  distributes). Descriptive/outlet-driven caveat stated. **⚠️ The write-up doc
+  `paper/7.6 - Cross-Arm Synthesis — Framing Architectures.md` was DELETED ON PURPOSE (David, 7/6):
+  write the synthesis AFTER the affected-party paper exists so all three arms sit on equal footing —
+  don't restore it (memory `synthesis-doc-deferred`).** The §4b/synthesis clustered z's (security↔migrants
+  z=11.5, etc.) were one-off computations with no committed script; recompute them when the synthesis is
+  actually written. **Next unchanged: apv04+ext2, David slice spot-check, then full-corpus.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

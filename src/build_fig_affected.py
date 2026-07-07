@@ -154,7 +154,8 @@ def fig_who():
         [(PAL["blue"], "left-pole outlets"), (PAL["red"], "right-pole outlets"),
          (None, "whiskers = 95% Wilson CI (unclustered)")],
         [{"type": "plot", "inner": "".join(inner), "h": y + 4}],
-        "gpt-5-mini + prompt apv03 (codebook v0.2), validated κ 0.66 / macro-F1 0.66 vs the 132-item "
+        "gpt-5-mini + prompt apv03 (codebook v0.2), validated κ 0.66 / macro-F1 0.66 (macro over the 8 "
+        "labels with >= 5 gold positives) vs the 132-item "
         "locked gold; blind to outlet. All four headline gaps hold under outlet-clustered bootstrap "
         "(|z| 4.1-9.9); the immigration contrasts do NOT reach significance (that null is the finding). "
         "Salience of the affected party, not sympathy. `unspecified` under-recall (R .17) means party "
@@ -199,6 +200,10 @@ def fig_matrix():
         inner.append(_t(X0 - 10, y + BW / 2 + 4, label, 12.5, PAL["tx"], anchor="end", weight="600"))
         x = X0
         shown = 0.0
+        # Composition is pooled RAW across issue x pole cells (the slice allocation is non-flat).
+        # This is robust here because each family is issue-concentrated: population-weighting by
+        # inverse sampling probability shifts every top-party share <= 4pp and flips no top party
+        # (verify: python src/affected_slice_stats.py). Reported as raw to match the committed numbers.
         for p, n in c.most_common():
             sh = n / len(sub)
             if sh < 0.06:
@@ -233,7 +238,8 @@ def fig_matrix():
         legend,
         [{"type": "plot", "inner": "".join(inner), "h": y + 4}],
         "gpt-5-mini apv03 on nano-pv05 stage-1 labels; error compounds across stages (both instruments' "
-        "validation tables apply). Salience, not sympathy.")
+        "validation tables apply). Party composition is pooled raw across cells; population-weighting "
+        "moves each share <= 4pp and flips no top party (src/affected_slice_stats.py). Salience, not sympathy.")
 
 
 # --------------------------------------------------------------------------- #

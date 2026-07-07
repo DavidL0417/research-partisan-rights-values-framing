@@ -1,7 +1,7 @@
 """
 build_affected_pilot.py — render the AFFECTED-PARTY pilot blind coding tool.
 
-Adapts build_rights_pilot.py to the affected-party codebook (v0.1): per
+Adapts build_rights_pilot.py to the affected-party codebook (v0.2): per
 rights-positive paragraph the coder assigns EXACTLY ONE party label (single-
 label, codebook §1.3) — whose right does the paragraph frame as at stake —
 plus an evidence span (short quote naming/identifying the party), a
@@ -67,7 +67,7 @@ PINFO = {
     "status_based":
         "<b>status_based</b> — defined by social status / life stage: <b>women</b> (the reproductive-"
         "autonomy claim-holder) · <b>children / minors / students</b> · <b>parents</b> (the parents'-"
-        "rights claim-holder — routed HERE, v0.1) · workers · elderly · disabled · indigenous people."
+        "rights claim-holder — routed HERE, v0.2) · workers · elderly · disabled · indigenous people."
         "<span class='rt'><b>NOT here →</b> children/students targeted for a not-tolerated "
         "characteristic (trans student barred from sports) → <b>characteristics_not_tolerated</b> (the "
         "targeting characteristic wins, §5b) · the fetus/unborn → <b>unborn</b>, never “children” (§5c) "
@@ -303,11 +303,11 @@ textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border:0.5
 .note-wrap{margin-top:8px}
 </style></head><body><div class="wrap">
 <h1>Affected-Party Pilot — code these paragraphs</h1>
-<p class="sub">Each paragraph already carries <b>stage-1 rights labels</b> (shown per card). Your question: <b>whose right does this paragraph frame as at stake?</b> Assign <b>exactly one</b> party label + an evidence span + confidence. Codebook: <code>codebook/affected_party_codebook.md</code> (v0.1). Autosaves locally — export when done.</p>
+<p class="sub">Each paragraph already carries <b>stage-1 rights labels</b> (shown per card). Your question: <b>whose right does this paragraph frame as at stake?</b> Assign <b>exactly one</b> party label + an evidence span + confidence. Codebook: <code>codebook/affected_party_codebook.md</code> (v0.2). Autosaves locally — export when done.</p>
 <div class="legend">
 <b>Pick the ONE party most directly described as experiencing the rights issue.</b>
 <div class="fam">🔵 <b>Core</b> — <b>individual:</b> a specific person <i>as</i> a person (rare — see exemplar rule) &nbsp;·&nbsp; <b>affiliation_based:</b> press · believers · unions · professions (doctors!) &nbsp;·&nbsp; <b>status_based:</b> women · children/students · <b>parents</b> · workers · elderly · disabled &nbsp;·&nbsp; <b>characteristics_not_tolerated:</b> LGBTQ/trans · racial/ethnic/religious minorities &nbsp;·&nbsp; <b>vulnerable_situations:</b> migrants · refugees · asylum-seekers · detainees &nbsp;·&nbsp; <b>protest_context:</b> demonstrators</div>
-<div class="fam">🟠 <b>Provisional (v0.1)</b> — <b>unborn:</b> the fetal claim-holder (never “children”) &nbsp;·&nbsp; <b>public_state:</b> citizens · taxpayers · communities · crime victims as a class · the state itself</div>
+<div class="fam">🟠 <b>Provisional (v0.2)</b> — <b>unborn:</b> the fetal claim-holder (never “children”) &nbsp;·&nbsp; <b>public_state:</b> citizens · taxpayers · communities · crime victims as a class · the state itself</div>
 <div class="fam">⚪ <b>Residual</b> — <b>other:</b> a party is centered, no label fits (say who) &nbsp;·&nbsp; <b>unspecified:</b> abstract claim, no discernible party (common + correct!) &nbsp;·&nbsp; <b>unknown:</b> can't tell (sparingly)</div>
 🔑 <b>Affected party ≠ actor ≠ speaker.</b> Exemplar individuals → their group. Identity beats status when the issue targets the identity (trans kids → characteristics_not_tolerated). 🙈 You're blind to the outlet — judge the text.
 </div>

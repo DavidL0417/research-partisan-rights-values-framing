@@ -1,7 +1,7 @@
 """
 affected_party_llm.py — the LLM affected-party classifier (pilot dry-run).
 
-Applies codebook/affected_party_codebook.md (v0.1) to each pilot paragraph:
+Applies codebook/affected_party_codebook.md (v0.2) to each pilot paragraph:
 SINGLE-LABEL over 6 core + 2 provisional party labels + 3 residuals, with an
 evidence span (short quote naming/identifying the party), a confidence, and a
 one-line rationale. Stage 2 of the two-stage design: the model receives the
@@ -61,6 +61,10 @@ PROMPT_TAG = "apv03"  # affected-party prompt rev. Lineage: apv01 (codebook v0.1
                       # boilerplate -> unspecified). TUNED ON THE LOCKED 78 — ext1 is the out-of-sample
                       # test (overfitting guard: no further pilot-78 iteration). Bump on SYSTEM change.
 
+# NOTE: the SYSTEM string below says "codebook v0.1" — that inert label is LOCKED as-is because the
+# committed apv03 outputs (pilot / ext1 / the 6,345-para slice) were generated with this exact prompt;
+# editing it would break the apv03 tag->prompt correspondence. The RULES encoded below are codebook
+# v0.2 (see PROMPT_TAG lineage + codebook/changelog.md); the version token in the prompt simply lagged.
 SYSTEM = """You are a meticulous content-analysis coder applying a fixed codebook (affected-party \
 codebook v0.1). You are given ONE news paragraph, its full article as context, and the paragraph's \
 STAGE-1 RIGHTS LABELS (which rights families the paragraph invokes, each with a verbatim evidence span). \
