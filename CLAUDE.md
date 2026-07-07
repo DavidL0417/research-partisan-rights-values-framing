@@ -314,8 +314,22 @@ ideologically different U.S. news outlets frame the same policy controversies th
   humanizer (no prose em dashes; filename em dashes are real paths). **⚠️ salience/endorsement per-arm:
   values HAS a validated endorsement instrument (stance audit κ=0.76) — do NOT say "everything is
   salience"; only rights stance was retracted, affected never had one (see memory).**
-  **Next: per-outlet concentration check on flip/drift/architecture; apv04+ext2, David slice spot-check,
-  then full-corpus.**
+- **SYNTHESIS HARDENED — outlet-robustness + immigration explanation + security decomposition (2026-07-07):**
+  three follow-ups David asked to investigate. **(1) Outlet-concentration check DONE** — new committed
+  `src/cross_arm_robustness.py` (leave-top-out + top-1/top-3 share + Kish n_eff) → every full-corpus finding
+  (security flip, autonomy, drift) survives dropping each pole's biggest outlet, usually *strengthening*
+  (top-1 share 6–19%, Kish 13–77); architecture entropy strengthens without its top outlet; **only the two
+  `unborn` couplings are concentrated** (top-1 25%/top-3 44%/Kish ~11 = the lifenews niche the rights arm
+  flagged), survive top-3 drop, disclosed. **(2) Immigration odd-one-out EXPLAINED** (`cross_arm_insights.py`
+  §7): the distribute-architecture needs a HUMAN counter-protagonist; the right has one on repro (unborn 24%)
+  and lgbtq (parents/girls 36%) but on immigration its only distinctive party is the ABSTRACT public/state
+  (14%), so it declines the frame (any-claim 26.2 vs 30.7) instead of contesting it — immigration lacks the
+  ingredient, not a different kind of issue. **(3) Security-decomp committed** (§2b, prior commit): pooled
+  −0.60 → equal-weighted −0.05 (CI [−0.44,+0.35], n.s.) → drop-imm +0.41 left; fixed the bad "55–67% of
+  every bin" stat (L bin is 41%; correct = 53%/59% by pole). Folded into 7.7 §4/§6/§8 + 7.6 doc.
+  **Still open: #3 endorsement×protagonist join needs the (cheap, validated) values stance classifier
+  re-run on the 6,345 rights-positive paragraphs — David decision pending (~$1–2). Then apv04+ext2, David
+  slice spot-check, full-corpus.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

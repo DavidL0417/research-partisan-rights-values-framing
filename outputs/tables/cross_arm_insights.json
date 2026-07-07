@@ -446,5 +446,37 @@
     41
    ]
   ]
- }
+ },
+ "counter_protagonist": [
+  {
+   "issue": "immigration",
+   "shared": "vulnerable_situations",
+   "shared_share_right": 0.48740225890529976,
+   "counter_party": "public_state",
+   "counter_share_right": 0.1416159860990443,
+   "counter_is_human": false,
+   "human_share_left": 0.8716475095785441,
+   "human_share_right": 0.8253692441355344
+  },
+  {
+   "issue": "reproductive_rights",
+   "shared": "status_based",
+   "shared_share_right": 0.4846382556987116,
+   "counter_party": "unborn",
+   "counter_share_right": 0.244796828543112,
+   "counter_is_human": true,
+   "human_share_left": 0.8757009345794392,
+   "human_share_right": 0.9157581764122894
+  },
+  {
+   "issue": "lgbtq",
+   "shared": "characteristics_not_tolerated",
+   "shared_share_right": 0.44401913875598087,
+   "counter_party": "status_based",
+   "counter_share_right": 0.3617224880382775,
+   "counter_is_human": true,
+   "human_share_left": 0.9629629629629629,
+   "human_share_right": 0.9511961722488038
+  }
+ ]
 }

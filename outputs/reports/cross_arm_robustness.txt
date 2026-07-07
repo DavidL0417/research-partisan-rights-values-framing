@@ -1,0 +1,45 @@
+CROSS-ARM ROBUSTNESS — is any finding carried by a few high-volume outlets?
+Leave-top-out = recompute the headline stat after dropping the largest outlet in each pole/cell. Concentration: top1/top3 outlet share + Kish effective #clusters.
+
+================================================================================================
+A. FULL-CORPUS FINDINGS (values corpus; hundreds of outlets per cell)
+================================================================================================
+
+[A1] SECURITY FLIP — L-R security by issue (x1000); leave-top-out per pole
+  issue           L-R full  L-R -top   concentration (top1 | Kish n_eff), L / R
+  immigration        -1.02     -1.26   L 9%|33  R 11%|24
+  reproductive       +0.99     +0.77   L 9%|38  R 19%|13
+  LGBTQ              -0.11     -0.17   L 10%|34  R 10%|23
+
+[A2] AUTONOMY — self_direction poles-minus-center by issue (x1000); leave-top-out
+  issue           diff full  diff -top   concentration (top1|Kish), poles / center
+  immigration         +0.08      +0.12   poles 6%|54  center 8%|72
+  reproductive        +1.29      +1.48   poles 9%|43  center 23%|17
+  LGBTQ               +0.52      +0.50   poles 5%|55  center 9%|77
+
+[A3] IMMIGRATION DRIFT — 2025 minus 2023 (x1000); leave-top-out per year-cell
+  value/pole         Δ full   Δ -top   concentration (top1|Kish), 2023 / 2025
+  power/L             +1.51    +1.56   '23 10%|28  '25 10%|34
+  power/R             +1.38    +1.53   '23 14%|15  '25 9%|32
+  benevolence/L       -1.54    -1.58   '23 10%|28  '25 10%|34
+  benevolence/R       -1.04    -1.15   '23 14%|15  '25 9%|32
+
+================================================================================================
+B. SLICE FINDINGS (6,345 rights-positive paragraphs; the rights arm already saw lifenews dominate the pro-life cell)
+================================================================================================
+
+[B1] COHERENCE couplings — in-group value mean (x1000); leave-top-3-out
+  coupling                                  in full  in -top3   in-group concentration (top1|top3|Kish)
+  migrants ↔ security                         +2.63     +2.58   5%|14%|56
+  women/status ↔ benevolence                  +3.23     +3.29   5%|13%|56
+  LGBTQ people ↔ universalism                 +4.86     +4.81   6%|14%|53
+  the unborn ↔ tradition                      -2.09     -2.26   25%|44%|11
+  professions/religious orgs ↔ tradition      -0.78     -1.20   6%|12%|59
+  migrants ↔ power                            +1.02     +1.06   5%|14%|56
+  the unborn ↔ benevolence                    +3.45     +2.96   25%|44%|11
+
+[B2] ARCHITECTURE — protagonist entropy ΔH=H(L)-H(R) by issue (bits); leave-top-out per pole
+  issue           ΔH full  ΔH -top   concentration (top1|Kish), L / R
+  immigration      -0.077   -0.089   L 9%|33  R 9%|29
+  reproductive     -0.352   -0.443   L 9%|32  R 20%|12
+  LGBTQ            -0.447   -0.407   L 8%|31  R 12%|22

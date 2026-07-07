@@ -53,3 +53,12 @@ All value numbers are mean RES x1000 (salience relative to the corpus mean). Clu
   rights-positive paragraphs: 6,345; single-family share: 89%
   families/paragraph: {'1': 5621, '2': 670, '3': 49, '4': 5}
   top in-paragraph pairs: equal_protection + privacy_autonomy (254); empowerment + equal_protection (123); privacy_autonomy + right_to_life (89); empowerment + privacy_autonomy (53); equal_protection + justice (53); equal_protection + physical_integrity (45)
+
+== 7. IMMIGRATION ODD-ONE-OUT: does the right have a HUMAN counter-protagonist? ==
+  the 'distribute' architecture needs a human to elevate; immigration supplies only an abstraction
+  issue                   shared (right %)       right counter-protagonist      kind
+  immigration    vulnerable_situations 49%                public_state 14%  ABSTRACT
+  reproductive            status_based 48%                      unborn 24%     HUMAN
+  LGBTQ         characteristics_not_tolerated 44%                status_based 36%     HUMAN
+  => repro/lgbtq: right's counter is HUMAN (unborn; parents/girls) -> contests the frame (how).
+     immigration: right's counter is ABSTRACT (public/state) -> declines the frame (whether; any-claim 26.2% vs left 30.7%, rights arm).

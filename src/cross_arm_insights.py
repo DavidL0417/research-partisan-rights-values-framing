@@ -344,6 +344,35 @@ def block_architecture(aff, pvd, rng, reps):
     return rows
 
 
+def block_counter_protagonist(aff):
+    """Why is immigration the constant null? The 'distribute' architecture needs a
+    HUMAN counter-protagonist for the right to elevate. On repro/lgbtq the right has
+    one (the unborn; parents/girls); on immigration its only distinctive party is an
+    ABSTRACTION (the public/state), so it cannot distribute and instead declines the
+    rights frame. Pure counting (no bootstrap)."""
+    HUMAN = {"individual", "affiliation_based", "status_based", "characteristics_not_tolerated",
+             "vulnerable_situations", "protest_context", "unborn"}
+    SHARED = {"immigration": "vulnerable_situations", "reproductive_rights": "status_based",
+              "lgbtq": "characteristics_not_tolerated"}
+    rows = []
+    for issue in ISSUES:
+        cellR = [a for a in aff if a["issue"] == issue and a["pole"] == "right"]
+        n = len(cellR)
+        c = Counter(a["party"] for a in cellR)
+        shared = SHARED[issue]
+        alt = [(k, v) for k, v in c.most_common() if k != shared]
+        top_party, top_n = alt[0]
+        # human/abstract split of each pole
+        def human_share(pole):
+            cell = [a for a in aff if a["issue"] == issue and a["pole"] == pole]
+            return sum(1 for a in cell if a["party"] in HUMAN) / len(cell) if cell else float("nan")
+        rows.append({"issue": issue, "shared": shared, "shared_share_right": c[shared] / n,
+                     "counter_party": top_party, "counter_share_right": top_n / n,
+                     "counter_is_human": top_party in HUMAN,
+                     "human_share_left": human_share("left"), "human_share_right": human_share("right")})
+    return rows
+
+
 def block_cooccur():
     rows = [r for r in load_slice() if not r["rights_negative"]]
     nfam = Counter()
@@ -390,6 +419,7 @@ def main(reps=2000, seed=42):
     arch = block_architecture(aff, pvd, rng, reps)
     sd_ = block_security_decomp(pvd, rng, reps)
     co = block_cooccur()
+    cp = block_counter_protagonist(aff)
 
     # --- print ---
     P.append("== 1. COHERENCE: value emphasis by protagonist (in-group vs rest, clustered) ==")
@@ -450,11 +480,23 @@ def main(reps=2000, seed=42):
     P.append(f"  families/paragraph: {co['families_per_para']}")
     P.append("  top in-paragraph pairs: " + "; ".join(f"{k} ({v})" for k, v in co["top_pairs"][:6]))
 
+    P.append("\n== 7. IMMIGRATION ODD-ONE-OUT: does the right have a HUMAN counter-protagonist? ==")
+    P.append("  the 'distribute' architecture needs a human to elevate; immigration supplies only an abstraction")
+    P.append(f"  {'issue':14}{'shared (right %)':>26}{'right counter-protagonist':>32}{'kind':>10}")
+    for r in cp:
+        shared = f"{r['shared']} {r['shared_share_right']:.0%}"
+        counter = f"{r['counter_party']} {r['counter_share_right']:.0%}"
+        kind = "HUMAN" if r["counter_is_human"] else "ABSTRACT"
+        P.append(f"  {ISSUE_SHORT[r['issue']]:14}{shared:>26}{counter:>32}{kind:>10}")
+    P.append("  => repro/lgbtq: right's counter is HUMAN (unborn; parents/girls) -> contests the frame (how).")
+    P.append("     immigration: right's counter is ABSTRACT (public/state) -> declines the frame (whether; "
+             "any-claim 26.2% vs left 30.7%, rights arm).")
+
     OUT_TXT.parent.mkdir(parents=True, exist_ok=True)
     OUT_TXT.write_text("\n".join(P) + "\n")
     data = {"meta": {"n_articles": len(pvd), "n_affected": len(aff), "reps": reps, "seed": seed},
             "coherence": coh, "security_flip": sf, "security_decomp": sd_, "autonomy": au, "drift": dr,
-            "architecture": arch, "cooccur": co}
+            "architecture": arch, "cooccur": co, "counter_protagonist": cp}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(data, indent=1))
     print("\n".join(P))
