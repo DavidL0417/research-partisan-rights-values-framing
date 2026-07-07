@@ -284,12 +284,25 @@ ideologically different U.S. news outlets frame the same policy controversies th
   left issue-locked; shared `affiliation` splits left=doctors/right=religious. New figure
   `affected_values.svg` (value×party heatmap) + pole-lean chip on `affected_matrix.svg`. Thesis sharpened
   from "different values/rights/protagonists" to "different framing ARCHITECTURES" (left focuses, right
-  distributes). Descriptive/outlet-driven caveat stated. **⚠️ The write-up doc
-  `paper/7.6 - Cross-Arm Synthesis — Framing Architectures.md` was DELETED ON PURPOSE (David, 7/6):
-  write the synthesis AFTER the affected-party paper exists so all three arms sit on equal footing —
-  don't restore it (memory `synthesis-doc-deferred`).** The §4b/synthesis clustered z's (security↔migrants
-  z=11.5, etc.) were one-off computations with no committed script; recompute them when the synthesis is
-  actually written. **Next unchanged: apv04+ext2, David slice spot-check, then full-corpus.**
+  distributes). Descriptive/outlet-driven caveat stated.
+- **CROSS-ARM SYNTHESIS WRITTEN + COMMITTED REPRODUCER (2026-07-06):** with the affected-party paper
+  now drafted (the deferral precondition), the synthesis was written and its numbers put on a committed,
+  seeded, outlet-clustered script — **`src/cross_arm_insights.py`** (→ `outputs/reports/cross_arm_insights.txt`
+  + `outputs/tables/cross_arm_insights.json`) + **`src/build_fig_cross_arm.py`**
+  (→ `outputs/figures/cross_arm_{flip,autonomy,drift}.svg` + `results/cross_arm_figures.html`) →
+  **[7.6 - Cross-Arm Synthesis — Framing Architectures.md](<paper/7.6 - Cross-Arm Synthesis — Framing Architectures.md>)**.
+  Recomputed coherence z's reproduce the earlier off-script numbers near-exactly (migrants↔security 11.8,
+  women↔benevolence 8.5, LGBTQ↔universalism 4.4, unborn↔tradition 3.0, religious-orgs↔tradition 4.7);
+  architecture entropy holds (repro ΔH z=−2.7, lgbtq z=−4.7, imm null). **THREE NEW join-only findings,
+  all full-corpus PVD + outlet-clustered:** **① security is issue-contingent, not conservative** — L−R
+  security flips sign by issue (imm right z=−3.7, **repro LEFT z=+3.4**, lgbtq null); the pooled
+  "security=right" gate is an immigration-weighting artifact; **② poles converge on autonomy** —
+  self_direction poles>center(LB) on the body/identity issues (repro z=+2.6, lgbtq z=+3.5, imm null):
+  left+right reach for the same value while opposing on position; **③ immigration drifted care→control
+  2023→2025** — within-issue power↑ (L z=9.5/R z=5.8) + benevolence↓ (L z=−7.1/R z=−4.2); the naive
+  corpus-wide "security surge" is a composition artifact (imm share 35%→74%; within-imm security flat).
+  memory `synthesis-doc-deferred` superseded → `cross-arm-synthesis-written`. **Next: per-outlet
+  concentration check on flip/drift/architecture; apv04+ext2, David slice spot-check, then full-corpus.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

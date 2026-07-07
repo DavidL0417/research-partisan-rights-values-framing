@@ -1,0 +1,48 @@
+CROSS-ARM INSIGHTS — three instruments, joined
+PVD: 222,805 articles | affected slice: 6,345 rights-positive paragraphs | cluster bootstrap B=2000, seed 42
+All value numbers are mean RES x1000 (salience relative to the corpus mean). Clustered = resample whole outlets within group.
+
+== 1. COHERENCE: value emphasis by protagonist (in-group vs rest, clustered) ==
+  coupling                                       n      in    rest    diff      z   95% CI
+  migrants ↔ security                         1111    2.63    0.07   +2.56  +11.8   [+2.12, +2.97]
+  women/status ↔ benevolence                  1910    3.23    0.93   +2.30   +8.5   [+1.76, +2.84]
+  LGBTQ people ↔ universalism                 1395    4.86    3.39   +1.47   +4.4   [+0.82, +2.14]
+  the unborn ↔ tradition                       319   -2.09   -3.70   +1.61   +3.0   [+0.55, +2.66]
+  professions/religious orgs ↔ tradition       599   -0.78   -3.91   +3.14   +4.7   [+1.89, +4.46]
+  migrants ↔ power                            1111    1.02   -1.65   +2.68  +15.8   [+2.35, +3.00]
+  the unborn ↔ benevolence                     319    3.45    1.53   +1.93   +3.5   [+0.73, +2.85]
+
+== 2. SECURITY-FLIP: security lean (LEFT - RIGHT) by issue ==
+  issue                  L       R     L-R      z   95% CI      lean
+  immigration         1.99    3.02   -1.02   -3.7   [-1.57, -0.49]  right
+  reproductive        0.73   -0.26   +0.99   +3.4   [+0.43, +1.56]  left
+  LGBTQ              -1.26   -1.15   -0.11   -0.6   [-0.52, +0.24]  right
+
+== 3. AUTONOMY: self_direction, POLES (L+R) - CENTER (LB) by issue ==
+  issue              poles  center    diff      z   95% CI
+  immigration         1.51    1.43   +0.08   +0.6   [-0.16, +0.33]
+  reproductive        3.90    2.61   +1.29   +2.6   [+0.55, +2.43]
+  LGBTQ               2.34    1.82   +0.52   +3.5   [+0.20, +0.78]
+
+== 4. DRIFT: immigration register, 2025 - 2023 (issue held fixed), by pole ==
+  -- power --
+     L: 2025=+1.84 2023=+0.32 Δ=+1.51 z=+9.5 CI[+1.19,+1.82] (n25=27521, n23=7495)
+     R: 2025=+2.35 2023=+0.97 Δ=+1.38 z=+5.8 CI[+0.94,+1.85] (n25=28313, n23=10345)
+  -- benevolence --
+     L: 2025=+0.52 2023=+2.06 Δ=-1.54 z=-7.1 CI[-1.98,-1.14] (n25=27521, n23=7495)
+     R: 2025=-0.50 2023=+0.54 Δ=-1.04 z=-4.2 CI[-1.52,-0.56] (n25=28313, n23=10345)
+  issue mix by year (the confound): 2023: imm 35% | 2024: imm 50% | 2025: imm 74%
+  security NAIVE pooled (poles):  2023:+0.49  2024:+0.69  2025:+1.91   <- rises, but mostly composition
+  security WITHIN immigration:    2023:+3.00  2024:+2.35  2025:+2.51   <- flat: the surge was an artifact
+
+== 5. ARCHITECTURE: protagonist-distribution entropy, LEFT vs RIGHT (bits) ==
+  negative ΔH = LEFT more concentrated on one protagonist; RIGHT distributes
+  issue             H(left)  H(right)      ΔH      z   95% CI
+  immigration         2.296     2.374  -0.077   -1.2   [-0.205, +0.040]
+  reproductive        1.740     2.092  -0.352   -2.7   [-0.611, -0.095]
+  LGBTQ               1.496     1.942  -0.447   -4.7   [-0.634, -0.250]
+
+== 6. CO-OCCURRENCE: rights-family multi-label structure ==
+  rights-positive paragraphs: 6,345; single-family share: 89%
+  families/paragraph: {'1': 5621, '2': 670, '3': 49, '4': 5}
+  top in-paragraph pairs: equal_protection + privacy_autonomy (254); empowerment + equal_protection (123); privacy_autonomy + right_to_life (89); empowerment + privacy_autonomy (53); equal_protection + justice (53); equal_protection + physical_integrity (45)
