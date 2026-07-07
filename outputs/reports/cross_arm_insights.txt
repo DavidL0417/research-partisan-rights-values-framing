@@ -18,6 +18,13 @@ All value numbers are mean RES x1000 (salience relative to the corpus mean). Clu
   reproductive        0.73   -0.26   +0.99   +3.4   [+0.43, +1.56]  left
   LGBTQ              -1.26   -1.15   -0.11   -0.6   [-0.52, +0.24]  right
 
+== 2b. SECURITY DECOMPOSITION: is the pooled right-lean an immigration-weighting artifact? ==
+  pooled (population-weighted) L-R = -0.60  (right-leaning; matches known-groups)
+  equal-issue-weighted L-R        = -0.05  z=-0.2  CI[-0.44, +0.35]  -> collapses to ~0 when issues are balanced
+  drop immigration entirely  L-R  = +0.41  -> flips LEFT without immigration
+  immigration share by bin: L 41%  LC 58%  LB 66%  RC 67%  R 55%
+  immigration share by pole: left 53%, right 59%
+
 == 3. AUTONOMY: self_direction, POLES (L+R) - CENTER (LB) by issue ==
   issue              poles  center    diff      z   95% CI
   immigration         1.51    1.43   +0.08   +0.6   [-0.16, +0.33]

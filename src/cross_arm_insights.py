@@ -229,6 +229,75 @@ def block_drift(pvd, rng, reps):
             "security_naive_pooled": naive, "security_within_immigration": within}
 
 
+def block_security_decomp(pvd, rng, reps):
+    """Back the claim 'pooled security=right is an immigration-weighting artifact'.
+    Decompose the pooled security L-R lean: population-weighted (pooled) vs
+    equal-issue-weighted vs immigration-dropped. If equal-weighting collapses the
+    lean toward 0 and dropping immigration flips it, the pooled right-lean is
+    composition, not a stable value trait. Also emits immigration's share by bin
+    and by pole (the supporting statistic, stated correctly)."""
+    arts = [p for p in pvd.values() if p["pole"] in ("L", "R") and p["issue"] in ISSUES]
+
+    # immigration share by bin and by pole
+    binN, binI = Counter(), Counter()
+    for p in pvd.values():
+        binN[p["bin"]] += 1
+        if p["issue"] == "immigration":
+            binI[p["bin"]] += 1
+    share_bin = {b: binI[b] / binN[b] for b in config.IDEOLOGY_BINS if binN[b]}
+    poleN, poleI = Counter(), Counter()
+    for p in arts:
+        poleN[p["pole"]] += 1
+        if p["issue"] == "immigration":
+            poleI[p["pole"]] += 1
+    share_pole = {pole: poleI[pole] / poleN[pole] for pole in ("L", "R")}
+
+    def pole_issue_mean(pole, issue):
+        v = [p["vals"]["security"] for p in arts if p["pole"] == pole and p["issue"] == issue]
+        return 1000 * sum(v) / len(v) if v else float("nan")
+
+    def pooled(pole, issues):
+        v = [p["vals"]["security"] for p in arts if p["pole"] == pole and p["issue"] in issues]
+        return 1000 * sum(v) / len(v) if v else float("nan")
+
+    pooled_lr = pooled("L", ISSUES) - pooled("R", ISSUES)
+    eq_lr = (sum(pole_issue_mean("L", i) for i in ISSUES) / 3
+             - sum(pole_issue_mean("R", i) for i in ISSUES) / 3)
+    noimm = ["reproductive_rights", "lgbtq"]
+    drop_lr = pooled("L", noimm) - pooled("R", noimm)
+
+    # clustered CI on the equal-issue-weighted L-R (resample outlets within pole)
+    byo = {"L": defaultdict(lambda: defaultdict(lambda: [0.0, 0])),
+           "R": defaultdict(lambda: defaultdict(lambda: [0.0, 0]))}
+    for p in arts:
+        cell = byo[p["pole"]][p["outlet"]][p["issue"]]
+        cell[0] += p["vals"]["security"]
+        cell[1] += 1
+
+    def eq_weighted(pole, outs):
+        tot = {}
+        for o in outs:
+            for i, (s, n) in byo[pole][o].items():
+                a = tot.setdefault(i, [0.0, 0])
+                a[0] += s
+                a[1] += n
+        means = [1000 * tot[i][0] / tot[i][1] for i in ISSUES if i in tot and tot[i][1]]
+        return sum(means) / len(means) if means else 0.0
+
+    oL, oR = list(byo["L"]), list(byo["R"])
+    diffs = np.empty(reps)
+    for k in range(reps):
+        li = rng.integers(0, len(oL), len(oL))
+        ri = rng.integers(0, len(oR), len(oR))
+        diffs[k] = eq_weighted("L", [oL[i] for i in li]) - eq_weighted("R", [oR[i] for i in ri])
+    lo, hi = np.percentile(diffs, [2.5, 97.5])
+    sd = diffs.std()
+    return {"pooled_lr": pooled_lr, "equal_weighted_lr": eq_lr,
+            "equal_weighted_ci": [lo, hi], "equal_weighted_z": eq_lr / sd if sd else float("nan"),
+            "drop_immigration_lr": drop_lr,
+            "immigration_share_by_bin": share_bin, "immigration_share_by_pole": share_pole}
+
+
 def block_architecture(aff, pvd, rng, reps):
     """Two framing architectures: is the RIGHT's protagonist distribution more SPREAD
     than the LEFT's? Per issue, Shannon entropy H (bits) of the affected-party
@@ -312,28 +381,46 @@ def main(reps=2000, seed=42):
     P.append("All value numbers are mean RES x1000 (salience relative to the corpus mean). "
              "Clustered = resample whole outlets within group.\n")
 
+    # --- compute (order fixed so the seeded bootstrap stream is stable; the later
+    #     block_security_decomp is appended LAST so it cannot perturb the blocks above) ---
     coh = block_coherence(aff, pvd, rng, reps)
+    sf = block_security_flip(pvd, rng, reps)
+    au = block_autonomy(pvd, rng, reps)
+    dr = block_drift(pvd, rng, reps)
+    arch = block_architecture(aff, pvd, rng, reps)
+    sd_ = block_security_decomp(pvd, rng, reps)
+    co = block_cooccur()
+
+    # --- print ---
     P.append("== 1. COHERENCE: value emphasis by protagonist (in-group vs rest, clustered) ==")
     P.append(f"  {'coupling':42}{'n':>6}{'in':>8}{'rest':>8}{'diff':>8}{'z':>7}   95% CI")
     for r in coh:
         P.append(f"  {r['label']:42}{r['n_in']:>6}{r['mean_in']:>8.2f}{r['mean_out']:>8.2f}"
                  f"{r['diff']:>+8.2f}{fmt_z(r['z']):>7}   [{r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}]")
 
-    sf = block_security_flip(pvd, rng, reps)
     P.append("\n== 2. SECURITY-FLIP: security lean (LEFT - RIGHT) by issue ==")
     P.append(f"  {'issue':16}{'L':>8}{'R':>8}{'L-R':>8}{'z':>7}   95% CI      lean")
     for r in sf:
         P.append(f"  {ISSUE_SHORT[r['issue']]:16}{r['meanL']:>8.2f}{r['meanR']:>8.2f}"
                  f"{r['diff']:>+8.2f}{fmt_z(r['z']):>7}   [{r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}]  {r['lean']}")
 
-    au = block_autonomy(pvd, rng, reps)
+    P.append("\n== 2b. SECURITY DECOMPOSITION: is the pooled right-lean an immigration-weighting artifact? ==")
+    P.append(f"  pooled (population-weighted) L-R = {sd_['pooled_lr']:+.2f}  (right-leaning; matches known-groups)")
+    P.append(f"  equal-issue-weighted L-R        = {sd_['equal_weighted_lr']:+.2f}  "
+             f"z={fmt_z(sd_['equal_weighted_z'])}  CI[{sd_['equal_weighted_ci'][0]:+.2f}, {sd_['equal_weighted_ci'][1]:+.2f}]  "
+             f"-> collapses to ~0 when issues are balanced")
+    P.append(f"  drop immigration entirely  L-R  = {sd_['drop_immigration_lr']:+.2f}  -> flips LEFT without immigration")
+    P.append("  immigration share by bin: " + "  ".join(
+        f"{b} {sd_['immigration_share_by_bin'][b]:.0%}" for b in config.IDEOLOGY_BINS if b in sd_['immigration_share_by_bin']))
+    P.append(f"  immigration share by pole: left {sd_['immigration_share_by_pole']['L']:.0%}, "
+             f"right {sd_['immigration_share_by_pole']['R']:.0%}")
+
     P.append("\n== 3. AUTONOMY: self_direction, POLES (L+R) - CENTER (LB) by issue ==")
     P.append(f"  {'issue':16}{'poles':>8}{'center':>8}{'diff':>8}{'z':>7}   95% CI")
     for r in au:
         P.append(f"  {ISSUE_SHORT[r['issue']]:16}{r['mean_poles']:>8.2f}{r['mean_center']:>8.2f}"
                  f"{r['diff']:>+8.2f}{fmt_z(r['z']):>7}   [{r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}]")
 
-    dr = block_drift(pvd, rng, reps)
     P.append("\n== 4. DRIFT: immigration register, 2025 - 2023 (issue held fixed), by pole ==")
     for value in ("power", "benevolence"):
         P.append(f"  -- {value} --")
@@ -350,7 +437,6 @@ def main(reps=2000, seed=42):
         f"{y}:{dr['security_within_immigration'][y]:+.2f}" for y in ("2023", "2024", "2025"))
         + "   <- flat: the surge was an artifact")
 
-    arch = block_architecture(aff, pvd, rng, reps)
     P.append("\n== 5. ARCHITECTURE: protagonist-distribution entropy, LEFT vs RIGHT (bits) ==")
     P.append("  negative ΔH = LEFT more concentrated on one protagonist; RIGHT distributes")
     P.append(f"  {'issue':16}{'H(left)':>9}{'H(right)':>10}{'ΔH':>8}{'z':>7}   95% CI")
@@ -358,7 +444,6 @@ def main(reps=2000, seed=42):
         P.append(f"  {ISSUE_SHORT[r['issue']]:16}{r['H_left']:>9.3f}{r['H_right']:>10.3f}"
                  f"{r['dH']:>+8.3f}{fmt_z(r['z']):>7}   [{r['ci'][0]:+.3f}, {r['ci'][1]:+.3f}]")
 
-    co = block_cooccur()
     P.append("\n== 6. CO-OCCURRENCE: rights-family multi-label structure ==")
     P.append(f"  rights-positive paragraphs: {co['n_rights_positive']:,}; "
              f"single-family share: {co['single_family_share']:.0%}")
@@ -368,7 +453,7 @@ def main(reps=2000, seed=42):
     OUT_TXT.parent.mkdir(parents=True, exist_ok=True)
     OUT_TXT.write_text("\n".join(P) + "\n")
     data = {"meta": {"n_articles": len(pvd), "n_affected": len(aff), "reps": reps, "seed": seed},
-            "coherence": coh, "security_flip": sf, "autonomy": au, "drift": dr,
+            "coherence": coh, "security_flip": sf, "security_decomp": sd_, "autonomy": au, "drift": dr,
             "architecture": arch, "cooccur": co}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(data, indent=1))

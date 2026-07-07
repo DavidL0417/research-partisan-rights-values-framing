@@ -90,9 +90,10 @@ def fig_flip():
         "Difference in security-value emphasis (Schwartz RES ×1000) between LEFT (L/LC) and RIGHT (R/RC) "
         "outlets, computed WITHIN each issue. Whiskers = 95% CI, outlet-clustered bootstrap. The values-arm "
         "known-groups gate reported security as a right-leaning value overall — but that is an "
-        "immigration-weighting effect: immigration (a high-security issue) is 55–67% of every ideology bin. "
-        "Held to one issue, the lean reverses — the left foregrounds security in reproductive coverage "
-        "(clinic safety, maternal health, danger).",
+        "immigration-weighting effect: immigration (a high-security issue, 53% of left-pole and 59% of "
+        "right-pole coverage) dominates the pooled average, and equal-weighting the three issues collapses "
+        "the pooled lean from −0.60 to −0.05 (n.s.). Held to one issue, the lean reverses — the left "
+        "foregrounds security in reproductive coverage (clinic safety, maternal health, danger).",
         [(PAL["blue"], "leans left"), (PAL["red"], "leans right"),
          (None, "faded = CI crosses 0 (n.s.)")],
         [{"type": "plot", "inner": "".join(inner), "h": y + 30}],
