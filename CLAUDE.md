@@ -259,6 +259,20 @@ ideologically different U.S. news outlets frame the same policy controversies th
   `affected_{who,matrix,validation}.svg` (`src/build_fig_affected.py`), `results/affected_prelim_figures.html`.
   **Next: apv04+ext2 before any full-corpus run; David blind spot-check of slice output; per-outlet
   concentration check on the unborn cliff; paper-draft integration (the three-arm synthesis).**
+- **CROSS-ARM SYNTHESIS WRITTEN (2026-07-06):** joined all three arms at article/paragraph level (slice ⋈
+  PVD), every new claim outlet-clustered (B=3,000). **① instruments cohere** (value emphasis tracks
+  protagonist: security↔migrants z=11.5, tradition↔unborn/religious-orgs z=3.1/4.8, benevolence↔women
+  z=8.4, universalism↔LGBTQ z=4.4); **② the values-arm tradition puzzle is RESOLVED** — tradition failed
+  the pole-level test because it's protagonist-LOCAL (unborn + religious orgs), not pole-wide; **③ two
+  framing architectures** — left focused/single-protagonist (entropy ΔH repro −0.106 z=−2.6, lgbtq −0.111
+  z=−3.5; imm null), right distributed (adds counter-protagonists, doesn't substitute); **④ portable
+  right protagonist** — women/girls/children ~19% in BOTH repro & lgbtq (import into lgbtq z=−8.7) vs
+  left issue-locked; shared `affiliation` splits left=doctors/right=religious. New figure
+  `affected_values.svg` (value×party heatmap) + pole-lean chip on `affected_matrix.svg`. Write-up:
+  **[7.6 - Cross-Arm Synthesis — Framing Architectures.md](<paper/7.6 - Cross-Arm Synthesis — Framing Architectures.md>)**
+  (embeds all 3 affected figures). Thesis sharpened from "different values/rights/protagonists" to
+  "different framing ARCHITECTURES" (left focuses, right distributes). Descriptive/outlet-driven caveat
+  stated. **Next unchanged: apv04+ext2, David slice spot-check, then full-corpus.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

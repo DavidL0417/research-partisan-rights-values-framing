@@ -5,6 +5,22 @@ Newest first. (Required by the methodology: codebook + prompts are versioned —
 
 ---
 
+## CROSS-ARM SYNTHESIS + value↔party figure · 2026-07-06
+
+Joined the three arms at article/paragraph level (`affected_slice` ⋈ `pvd_scores`); all new claims
+outlet-clustered (B=3,000). **Findings:** ① the 3 instruments cohere — value emphasis tracks protagonist
+(security↔migrants z=11.5, tradition↔unborn z=3.1 / religious-orgs z=4.8, benevolence↔women z=8.4,
+universalism↔LGBTQ z=4.4); ② **tradition puzzle resolved** — it failed the values-arm pole test because
+it's protagonist-LOCAL (unborn, religious orgs), not pole-wide; ③ **two architectures** — left more
+single-protagonist-concentrated (entropy ΔH repro −0.106 z=−2.6 / lgbtq −0.111 z=−3.5; imm null), right
+distributes (adds counter-protagonists); ④ **portable right protagonist** — women/girls/children ~19% in
+BOTH repro & lgbtq (import z=−8.7), left's is issue-locked; even shared `affiliation` splits (left=doctors
+30%, right=religious 8%); ⑤ immigration null is deep — identical rights-family mix among migrant-centered
+paragraphs both poles. New figure `src/build_fig_affected.py::fig_values` → `affected_values.svg`; matrix
+figure gained a pole-lean chip. Synthesis: `paper/7.6 - Cross-Arm Synthesis — Framing Architectures.md`.
+
+---
+
 ## affected-party STAGE-2 SLICE COMPLETE + analysis + figures · 2026-07-06
 
 **Run:** gpt-5-mini + apv03 on all 6,345 pooled rights-positive paragraphs — 6,345/6,345, 0 errors,

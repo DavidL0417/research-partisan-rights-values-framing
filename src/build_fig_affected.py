@@ -302,6 +302,85 @@ def fig_validation():
 
 
 # --------------------------------------------------------------------------- #
+def fig_values():
+    """Cross-arm heatmap: article-level value emphasis (RES, z-scored) by the
+    protagonist each paragraph centers. Ties the deterministic value dictionary
+    to the LLM affected-party layer — the two instruments share no machinery."""
+    import csv
+    import statistics
+    pvd = {}
+    with open(config.REPO_ROOT / "data" / "processed" / "pvd_scores.csv") as f:
+        for row in csv.DictReader(f):
+            pvd[row["uuid"]] = {k: float(row[k]) for k in row if k.startswith("res_")}
+    data = [(r["party"], pvd[r["uuid"]])
+            for r in json.loads((SLICE_DIR / "llm_gpt-5-mini_apv03.json").read_text())["results"]
+            if r["uuid"] in pvd and r["party"]]
+    VALS = ["res_universalism", "res_benevolence", "res_security", "res_tradition",
+            "res_conformity", "res_self_direction"]
+    VLAB = ["universalism", "benevolence", "security", "tradition", "conformity", "self-dir."]
+    ROWS = [("characteristics_not_tolerated", "LGBTQ people / minorities"),
+            ("status_based", "status groups (women)"),
+            ("vulnerable_situations", "migrants / detainees"),
+            ("unborn", "the unborn"),
+            ("affiliation_based", "professions / religious orgs"),
+            ("public_state", "the public / the state")]
+    mean = {v: statistics.mean(p[v] for _, p in data) for v in VALS}
+    sd = {v: statistics.pstdev(p[v] for _, p in data) for v in VALS}
+    by = {}
+    for party, p in data:
+        by.setdefault(party, []).append(p)
+    # z per (party, value); clustered-significant headline cells get a ring
+    STAR = {("vulnerable_situations", "res_security"), ("unborn", "res_tradition"),
+            ("affiliation_based", "res_tradition"), ("status_based", "res_benevolence"),
+            ("characteristics_not_tolerated", "res_universalism")}
+    AMBER, TEAL = "#c9832e", "#2f8f86"
+
+    def cell_color(z):
+        a = min(abs(z) / 0.45, 1) * 0.85
+        return (AMBER if z >= 0 else TEAL), round(0.08 + a * 0.62, 3)
+
+    CW, CH, X0, Y0 = 78, 34, 260, 24
+    inner = []
+    for j, (v, vl) in enumerate(zip(VALS, VLAB)):
+        inner.append(_t(X0 + j * CW + CW / 2, Y0 - 8, vl, 10.5, PAL["tx2"], anchor="middle"))
+    for i, (party, plab) in enumerate(ROWS):
+        yy = Y0 + i * CH
+        inner.append(_t(X0 - 10, yy + CH / 2 + 4, plab, 11.5, PAL["tx"], anchor="end", weight="600"))
+        ps = by[party]
+        for j, v in enumerate(VALS):
+            z = (statistics.mean(p[v] for p in ps) - mean[v]) / sd[v]
+            col, op = cell_color(z)
+            xx = X0 + j * CW
+            inner.append(f'<rect x="{xx}" y="{yy}" width="{CW-2}" height="{CH-2}" rx="3" '
+                         f'fill="{col}" fill-opacity="{op}"/>')
+            if (party, v) in STAR:
+                inner.append(f'<rect x="{xx+1}" y="{yy+1}" width="{CW-4}" height="{CH-4}" rx="3" '
+                             f'fill="none" stroke="{PAL["tx"]}" stroke-width="1.4"/>')
+            tc = PAL["tx"] if op < 0.5 else "#fff"
+            inner.append(_t(xx + (CW - 2) / 2, yy + CH / 2 + 4, f"{z:+.2f}", 10.5, tc,
+                            anchor="middle", weight="600" if (party, v) in STAR else "400"))
+    h = Y0 + len(ROWS) * CH + 6
+    write_static_svg(
+        "affected_values.svg",
+        "The third instrument agrees: values line up with protagonists",
+        "Article-level value emphasis (Schwartz RES, z-scored across the slice) by the protagonist each "
+        "paragraph centers. The deterministic value DICTIONARY and the LLM affected-party CLASSIFIER "
+        "share no machinery, yet they cohere: migrant-centered coverage is built from security language, "
+        "the unborn and religious orgs from tradition, women from benevolence, LGBTQ people from "
+        "universalism. Amber = that value is emphasized above average when this party is centered; teal "
+        "= below. Ringed cells are the five couplings confirmed under outlet-clustered inference "
+        "(|z| 3.1-11.5).",
+        [(AMBER, "value emphasized (RES above avg)"), (TEAL, "de-emphasized"),
+         (None, "ringed = outlet-clustered significant")],
+        [{"type": "plot", "inner": "".join(inner), "h": h}],
+        "Cell = (mean RES of articles centering this party - slice mean) / SD, article-level. This "
+        "resolves the values-arm puzzle: 'tradition' failed the pole-level known-groups test because it "
+        "is protagonist-LOCAL (the unborn, religious orgs), not pole-wide - it washes out when averaged "
+        "over the right's migrant- and woman-centered coverage. Descriptive association (articles that "
+        "center X tend to emphasize Y); outlet-driven, same concentration caveat as the values arm.")
+
+
+# --------------------------------------------------------------------------- #
 HTML = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Affected-party arm — preliminary figures</title>
@@ -319,7 +398,7 @@ __FIGS__
 
 def write_html():
     figs = []
-    for name in ("affected_who", "affected_matrix", "affected_validation"):
+    for name in ("affected_who", "affected_matrix", "affected_values", "affected_validation"):
         p = FIGURES / f"{name}.svg"
         if p.exists():
             figs.append(f'<div class="fig">{p.read_text()}</div>')
@@ -329,12 +408,14 @@ def write_html():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fig", choices=["who", "matrix", "validation", "all"], default="all")
+    ap.add_argument("--fig", choices=["who", "matrix", "values", "validation", "all"], default="all")
     a = ap.parse_args()
     if a.fig in ("who", "all"):
         fig_who()
     if a.fig in ("matrix", "all"):
         fig_matrix()
+    if a.fig in ("values", "all"):
+        fig_values()
     if a.fig in ("validation", "all"):
         fig_validation()
     write_html()
