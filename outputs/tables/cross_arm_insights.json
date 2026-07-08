@@ -456,7 +456,32 @@
    "counter_share_right": 0.1416159860990443,
    "counter_is_human": false,
    "human_share_left": 0.8716475095785441,
-   "human_share_right": 0.8253692441355344
+   "human_share_right": 0.8253692441355344,
+   "composition": {
+    "left": {
+     "vulnerable_situations": 0.5162835249042146,
+     "public_state": 0.1082375478927203,
+     "status_based": 0.09003831417624521,
+     "affiliation_based": 0.08908045977011494,
+     "characteristics_not_tolerated": 0.08045977011494253,
+     "individual": 0.06800766283524905,
+     "protest_context": 0.027777777777777776,
+     "unspecified": 0.01053639846743295,
+     "other": 0.009578544061302681
+    },
+    "right": {
+     "vulnerable_situations": 0.48740225890529976,
+     "public_state": 0.1416159860990443,
+     "status_based": 0.08774978279756733,
+     "individual": 0.08514335360556038,
+     "affiliation_based": 0.08253692441355343,
+     "characteristics_not_tolerated": 0.06516072980017376,
+     "other": 0.019113814074717638,
+     "protest_context": 0.015638575152041704,
+     "unspecified": 0.013900955690703735,
+     "unborn": 0.0017376194613379669
+    }
+   }
   },
   {
    "issue": "reproductive_rights",
@@ -466,7 +491,33 @@
    "counter_share_right": 0.244796828543112,
    "counter_is_human": true,
    "human_share_left": 0.8757009345794392,
-   "human_share_right": 0.9157581764122894
+   "human_share_right": 0.9157581764122894,
+   "composition": {
+    "left": {
+     "status_based": 0.6672897196261682,
+     "affiliation_based": 0.102803738317757,
+     "public_state": 0.09252336448598131,
+     "unborn": 0.06261682242990654,
+     "characteristics_not_tolerated": 0.026168224299065422,
+     "other": 0.017757009345794394,
+     "unspecified": 0.014018691588785047,
+     "individual": 0.012149532710280374,
+     "vulnerable_situations": 0.002803738317757009,
+     "protest_context": 0.001869158878504673
+    },
+    "right": {
+     "status_based": 0.4846382556987116,
+     "unborn": 0.244796828543112,
+     "affiliation_based": 0.13676907829534193,
+     "public_state": 0.06045589692765114,
+     "individual": 0.02180376610505451,
+     "characteristics_not_tolerated": 0.015857284440039643,
+     "unspecified": 0.01288404360753221,
+     "other": 0.010901883052527254,
+     "protest_context": 0.009910802775024777,
+     "vulnerable_situations": 0.0019821605550049554
+    }
+   }
   },
   {
    "issue": "lgbtq",
@@ -476,7 +527,34 @@
    "counter_share_right": 0.3617224880382775,
    "counter_is_human": true,
    "human_share_left": 0.9629629629629629,
-   "human_share_right": 0.9511961722488038
+   "human_share_right": 0.9511961722488038,
+   "composition": {
+    "left": {
+     "characteristics_not_tolerated": 0.7095516569200779,
+     "status_based": 0.13060428849902533,
+     "affiliation_based": 0.07602339181286549,
+     "individual": 0.037037037037037035,
+     "public_state": 0.021442495126705652,
+     "other": 0.008771929824561403,
+     "protest_context": 0.007797270955165692,
+     "unspecified": 0.00682261208576998,
+     "unborn": 0.0009746588693957114,
+     "vulnerable_situations": 0.0009746588693957114
+    },
+    "right": {
+     "characteristics_not_tolerated": 0.44401913875598087,
+     "status_based": 0.3617224880382775,
+     "affiliation_based": 0.08133971291866028,
+     "individual": 0.05263157894736842,
+     "public_state": 0.02966507177033493,
+     "other": 0.011483253588516746,
+     "unspecified": 0.0066985645933014355,
+     "protest_context": 0.004784688995215311,
+     "vulnerable_situations": 0.004784688995215311,
+     "unborn": 0.0019138755980861245,
+     "unknown": 0.0009569377990430622
+    }
+   }
   }
  ]
 }

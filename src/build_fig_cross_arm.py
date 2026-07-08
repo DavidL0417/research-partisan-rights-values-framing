@@ -214,6 +214,87 @@ def fig_drift():
 
 
 # --------------------------------------------------------------------------- #
+def fig_spread():
+    """The readable draft's §5.2/§5.7 figure: for each issue, two stacked bars
+    (left / right outlets) of WHO the rights coverage centers. Shows the left's
+    one-big-block focus vs the right's spread — and that on immigration the only
+    thing the right adds is the abstract public/state (drawn faded + dashed)."""
+    cp = {r["issue"]: r["composition"] for r in load()["counter_protagonist"]}
+    ORDER = ["reproductive_rights", "lgbtq", "immigration"]
+    TITLE = {"reproductive_rights": "Abortion", "lgbtq": "LGBTQ rights", "immigration": "Immigration"}
+    COLORS = {"status_based": "#8a5a2f", "characteristics_not_tolerated": "#33608f",
+              "vulnerable_situations": "#2f6f4f", "unborn": "#a04545",
+              "public_state": "#6b5b8f", "affiliation_based": "#b08a2e"}
+    REST = "#cfccc3"
+    # in-segment names; status_based is the same category but holds different people per issue
+    def seg_name(issue, party):
+        if party == "status_based":
+            return {"reproductive_rights": "women", "lgbtq": "parents & girls"}.get(issue)
+        return {"vulnerable_situations": "migrants", "characteristics_not_tolerated": "LGBTQ people",
+                "unborn": "the unborn", "public_state": "public/state"}.get(party)
+
+    X0, XW, BH, BGAP, HGAP = 170, 550, 24, 8, 26
+    inner, y = [], 4
+    for issue in ORDER:
+        inner.append(_t(24, y + 13, TITLE[issue], 13.5, PAL["tx"], weight="600"))
+        y += 22
+        for pole in ("left", "right"):
+            comp = cp[issue][pole]
+            inner.append(_t(X0 - 10, y + BH / 2 + 4, f"{pole} outlets", 11.5, PAL["tx2"], anchor="end"))
+            x = X0
+            # key parties by share desc, then everything else pooled
+            keyed = [(p, s) for p, s in comp.items() if p in COLORS]
+            rest = sum(s for p, s in comp.items() if p not in COLORS)
+            for party, sh in keyed + [("_rest", rest)]:
+                w = XW * sh
+                if w < 0.5:
+                    continue
+                if party == "_rest":
+                    inner.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{BH}" fill="{REST}"/>')
+                elif party == "public_state":  # the abstraction: faded + dashed
+                    inner.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{BH}" '
+                                 f'fill="{COLORS[party]}" fill-opacity="0.42"/>')
+                    inner.append(f'<rect x="{x + 0.75:.1f}" y="{y + 0.75}" width="{max(w - 1.5, 0):.1f}" '
+                                 f'height="{BH - 1.5}" fill="none" stroke="{COLORS[party]}" '
+                                 f'stroke-width="1.2" stroke-dasharray="4 3"/>')
+                else:
+                    inner.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{BH}" fill="{COLORS[party]}"/>')
+                # in-segment labels
+                name = seg_name(issue, party)
+                pct = f"{sh:.0%}"
+                dark = party in ("_rest", "public_state")
+                tc = PAL["tx"] if dark else "#fff"
+                if name and sh >= 0.10 and w >= len(name) * 6.2 + 38:
+                    inner.append(_t(x + w / 2, y + BH / 2 + 4, f"{name}  {pct}", 10.5, tc,
+                                    anchor="middle", weight="600"))
+                elif name and sh >= 0.10 and w >= len(name) * 6.2 + 6:
+                    inner.append(_t(x + w / 2, y + BH / 2 + 4, name, 10.5, tc, anchor="middle", weight="600"))
+                elif sh >= 0.06 and w >= 30:
+                    inner.append(_t(x + w / 2, y + BH / 2 + 4, pct, 10, tc, anchor="middle"))
+                x += w
+            y += BH + BGAP
+        y += HGAP - BGAP
+    write_static_svg(
+        "cross_arm_spread.svg",
+        "One main character or a crowd: who each side's coverage is about",
+        "For each issue, the mix of people that left- and right-leaning outlets put at the center of their "
+        "rights coverage (share of paragraphs that make a rights claim). On abortion and LGBTQ rights the "
+        "left's bar is dominated by one group, while the right keeps that group and adds its own: the unborn "
+        "child, and parents & girls. On immigration the two bars look almost identical — the only thing the "
+        "right adds is the public and the state (drawn faded and dashed), which is an abstraction rather "
+        "than a person. That missing human counter-character is why immigration never shows the pattern the "
+        "other two issues do.",
+        [(COLORS["affiliation_based"], "professions & religious groups"),
+         ("#c2bad4", "the public & the state (faded = not a person)"), (REST, "everyone else")],
+        [{"type": "plot", "inner": "".join(inner), "h": y + 2}],
+        "The brown category is the same underlying label (status groups) in both issues; we name each bar's "
+        "segment by who actually fills it there — women in abortion coverage, parents/children/girls in LGBTQ "
+        "coverage (per the evidence words). Who is centered, not who is supported. 6,345 rights-claiming "
+        "paragraphs from the pooled representative slice. Generated by src/build_fig_cross_arm.py from "
+        "outputs/tables/cross_arm_insights.json.")
+
+
+# --------------------------------------------------------------------------- #
 HTML = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cross-arm synthesis — figures</title>
@@ -231,7 +312,7 @@ __FIGS__
 
 def write_html():
     figs = []
-    for name in ("cross_arm_flip", "cross_arm_autonomy", "cross_arm_drift"):
+    for name in ("cross_arm_spread", "cross_arm_flip", "cross_arm_autonomy", "cross_arm_drift"):
         p = FIGURES / f"{name}.svg"
         if p.exists():
             figs.append(f'<div class="fig">{p.read_text()}</div>')
@@ -241,8 +322,10 @@ def write_html():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fig", choices=["flip", "autonomy", "drift", "all"], default="all")
+    ap.add_argument("--fig", choices=["spread", "flip", "autonomy", "drift", "all"], default="all")
     a = ap.parse_args()
+    if a.fig in ("spread", "all"):
+        fig_spread()
     if a.fig in ("flip", "all"):
         fig_flip()
     if a.fig in ("autonomy", "all"):

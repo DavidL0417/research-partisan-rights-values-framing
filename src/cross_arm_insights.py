@@ -366,10 +366,17 @@ def block_counter_protagonist(aff):
         def human_share(pole):
             cell = [a for a in aff if a["issue"] == issue and a["pole"] == pole]
             return sum(1 for a in cell if a["party"] in HUMAN) / len(cell) if cell else float("nan")
+        # full protagonist composition per pole (party -> share of the cell's
+        # rights-positive paragraphs) — feeds the focus-vs-spread stacked-bar figure
+        def composition(pole):
+            cell = [a for a in aff if a["issue"] == issue and a["pole"] == pole]
+            cc = Counter(a["party"] for a in cell)
+            return {p: k / len(cell) for p, k in cc.most_common()} if cell else {}
         rows.append({"issue": issue, "shared": shared, "shared_share_right": c[shared] / n,
                      "counter_party": top_party, "counter_share_right": top_n / n,
                      "counter_is_human": top_party in HUMAN,
-                     "human_share_left": human_share("left"), "human_share_right": human_share("right")})
+                     "human_share_left": human_share("left"), "human_share_right": human_share("right"),
+                     "composition": {"left": composition("left"), "right": composition("right")}})
     return rows
 
 

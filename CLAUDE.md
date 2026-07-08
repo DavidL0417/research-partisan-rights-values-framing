@@ -326,7 +326,15 @@ ideologically different U.S. news outlets frame the same policy controversies th
   freedom convergence = left *choice* / right *free*; security-flip = right *secure/border* / left
   *health/safe*); methodology spelled out plainly (what data, what left/right means, how each of the 3
   measures works + its limits); results narrated with a clear line of reasoning; no z-scores/CIs (those stay
-  in the dense draft, now positioned as the stats/citations companion). No prose em dashes. **David wants to
+  in the dense draft, now positioned as the stats/citations companion). No prose em dashes. **FIGURES
+  EMBEDDED (2026-07-07, David's ask):** 8 figures now sit under the draft's data claims with plain-language
+  captions — reused values_knowngroups / rights_mirror / affected_who / affected_values / cross_arm_{flip,
+  autonomy,drift} + **one NEW figure `cross_arm_spread.svg`** (the §5.2/§5.7 focus-vs-crowd stacked
+  protagonist-composition bars; public_state drawn faded+dashed = "not a person"; status_based segment
+  named per-issue: women / parents & girls). Composition data added to `cross_arm_insights.py`
+  block_counter_protagonist (pure counting — committed z's unchanged, verified deterministic); figure reads
+  only the JSON. The rights honeycomb (`results/rights_word_partisan_lean_lgbtq.html`) linked UNCHANGED per
+  David. **David wants to
   discuss the IMPLICATIONS next (§7 deliberately stops at "what this means" and opens that conversation).**
   **⚠️ salience/endorsement per-arm:
   values HAS a validated endorsement instrument (stance audit κ=0.76) — do NOT say "everything is
