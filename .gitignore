@@ -36,6 +36,7 @@ src/data/
 # Runtime scratch — regenerated each run, NOT deliverables. The committed
 # artifacts are outputs/{reports,tables,figures}/ and results/; logs and per-run
 # diagnostics (blocked_*/thin_* page dumps, watchdog snapshots) are churn.
+tmp/
 outputs/logs/
 outputs/diag/
 
