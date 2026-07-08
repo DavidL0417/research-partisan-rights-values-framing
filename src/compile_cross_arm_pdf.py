@@ -81,11 +81,12 @@ CAPTURES = [
 CSS = r"""
 :root {
   color-scheme: light;
-  --ink: #171717;
-  --muted: #5d5d5d;
-  --faint: #777;
-  --rule: #d6d6d6;
+  --ink: #111;
+  --muted: #333;
+  --faint: #666;
+  --rule: #cfcfcf;
   --paper: #fff;
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
 }
 
 @page {
@@ -105,9 +106,9 @@ body {
 }
 
 body {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 10.8pt;
-  line-height: 1.5;
+  font-family: var(--serif);
+  font-size: 11pt;
+  line-height: 1.43;
   text-rendering: optimizeLegibility;
 }
 
@@ -119,37 +120,41 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--serif);
   color: var(--ink);
   break-after: avoid;
 }
 
 h1 {
-  margin: 0 0 0.28in;
-  font-size: 25pt;
-  line-height: 1.08;
-  font-weight: 650;
+  max-width: 6.8in;
+  margin: 0 auto 0.32in;
+  font-size: 18pt;
+  line-height: 1.22;
+  font-weight: 700;
   letter-spacing: 0;
+  text-align: center;
 }
 
 h2 {
-  margin: 0.3in 0 0.13in;
-  padding-top: 0.06in;
-  font-size: 15pt;
-  line-height: 1.2;
-  font-weight: 650;
-  border-top: 0.5pt solid var(--rule);
+  margin: 0.27in 0 0.11in;
+  padding-top: 0;
+  font-size: 13.2pt;
+  line-height: 1.25;
+  font-weight: 700;
+  border-top: 0;
 }
 
 h3 {
-  margin: 0.22in 0 0.08in;
-  font-size: 12pt;
+  margin: 0.2in 0 0.07in;
+  font-size: 11.4pt;
   line-height: 1.25;
-  font-weight: 650;
+  font-weight: 700;
 }
 
 p {
-  margin: 0 0 0.115in;
+  margin: 0 0 0.105in;
+  text-align: justify;
+  hyphens: auto;
 }
 
 a {
@@ -172,22 +177,23 @@ hr {
 }
 
 figure {
-  margin: 0.22in 0 0.24in;
+  margin: 0.19in 0 0.2in;
   break-inside: avoid;
 }
 
 figure img {
   display: block;
   max-width: 100%;
-  max-height: 6.75in;
+  max-height: 6.45in;
   margin: 0 auto 0.07in;
 }
 
 figcaption {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--serif);
   color: var(--muted);
-  font-size: 8.7pt;
-  line-height: 1.35;
+  font-size: 9pt;
+  line-height: 1.28;
+  text-align: left;
 }
 
 .body-figure figcaption {
@@ -196,9 +202,10 @@ figcaption {
 }
 
 .appendix-note {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--serif);
   color: var(--muted);
-  font-size: 9.3pt;
+  font-size: 9.6pt;
+  text-align: left;
 }
 
 .appendix-figure {
@@ -251,7 +258,7 @@ td {
 
 th {
   text-align: left;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--serif);
 }
 """
 
@@ -307,15 +314,15 @@ async function pdf(htmlPath, pdfPath) {
     headerTemplate: "<div></div>",
     footerTemplate: `
       <div style="width:100%;font-size:8px;color:#777;
-                  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+                  font-family:Palatino,'Palatino Linotype','Book Antiqua',Georgia,serif;
                   text-align:center;">
         <span class="pageNumber"></span>
       </div>`,
     margin: {
-      top: "0.72in",
-      right: "0.72in",
-      bottom: "0.82in",
-      left: "0.72in",
+      top: "0.84in",
+      right: "0.86in",
+      bottom: "0.86in",
+      left: "0.86in",
     },
   });
   console.log(`[pdf] ${pdfPath}`);
