@@ -334,7 +334,12 @@ ideologically different U.S. news outlets frame the same policy controversies th
   named per-issue: women / parents & girls). Composition data added to `cross_arm_insights.py`
   block_counter_protagonist (pure counting — committed z's unchanged, verified deterministic); figure reads
   only the JSON. The rights honeycomb (`results/rights_word_partisan_lean_lgbtq.html`) linked UNCHANGED per
-  David. **David wants to
+  David. **PDF COMPILATION HANDOFF written (2026-07-07):**
+  [7.7 - Cross-Arm Synthesis — PDF Compilation Handoff.md](<paper/7.7 - Cross-Arm Synthesis — PDF Compilation Handoff.md>)
+  — David plans to have GPT compile/organize the PDF; the handoff spells out the source-of-truth file
+  (readable draft), the 8 inline + 6 appendix figures (⚠️ 3 honeycombs are interactive HTML with NO static
+  twin → must be screenshotted for print), the 3 shelved figures, style constraints (keep filename em
+  dashes; prose stays no-em-dash/plain), and how every number regenerates. **David wants to
   discuss the IMPLICATIONS next (§7 deliberately stops at "what this means" and opens that conversation).**
   **⚠️ salience/endorsement per-arm:
   values HAS a validated endorsement instrument (stance audit κ=0.76) — do NOT say "everything is
