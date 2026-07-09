@@ -1,8 +1,8 @@
 # Nisbet Update Packet
 
-Start with `7.7 - Full synthesis (Nisbet).md`. That is the update.
+Start with `7.7 - Full synthesis (Nisbet).md` -- that sums up our entire research, basically.
 
-I kept the packet intentionally small. It contains only:
+This packet contains only:
 
 - the synthesis draft;
 - the figures embedded in that draft;
@@ -11,4 +11,4 @@ I kept the packet intentionally small. It contains only:
   - `figures-html/pvd_word_baseline_flip.html` for issue-by-issue word flips;
   - `figures-html/rights_word_partisan_lean_lgbtq.html` for the LGBTQ rights-language honeycomb.
 
-Not included: codebooks, arm drafts, raw data, classifier outputs, reports, coder pages, or internal scratch files. Those can be shared separately if useful after the meeting.
+Does not include: codebooks, arm drafts, raw data, classifier outputs, reports, coder pages, or general scratch files. The GitHub link for everything: https://github.com/DavidL0417/research-partisan-rights-values-framing
