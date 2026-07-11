@@ -368,9 +368,14 @@ ideologically different U.S. news outlets frame the same policy controversies th
   headers now "FINAL on the slice"; apv04+ext2 moot, blind spot-check waived, outlet-concentration
   answered by `cross_arm_robustness.py`. ③ **Endorsement×protagonist join SKIPPED** — never attempted
   (no failure on record, David had misremembered the rights-stance retraction); skipped because the
-  values arm already quantified that ~¾ of dictionary hits carry no stance (representative n=50, two
-  independent coders) + the κ=0.76 validation is enriched-only + fresh out-of-sample gold would
+  values arm already quantified that ~⅔ of dictionary hits carry no stance (**artifact-verified 7.10**:
+  audit n=1,500 → 32% stance / 49% neutral / 18% false-trigger; human n=50 → 34% any-voice, 26%
+  own-voice — the earlier "~24%/¾" from memory mixed the own-voice cut with pessimistic rounding)
+  + the κ=0.76 validation is enriched-only + fresh out-of-sample gold would
   contradict the "hand-coding done" decision. Salience limitation stays, framed as *measured*.
+  **Ext3 retraction also re-verified from the locked gold (7.10, David's second-eyes request): 44.4% /
+  κ 0.196 / contest P 0.18 / 5.5× (=1/P) all reproduce; confusion matrix matches the documented
+  failure mode; no harness bug — the retraction stands.**
   ④ **Nisbet posture: proceed and revise on feedback** — codebooks v0.3/v0.2 are the operative
   standards (both reversible by design); paper language changed from "pending sign-off" to "working
   standard, revised if review asks". **All three green-lit additions SHIPPED same day:** abstract +
