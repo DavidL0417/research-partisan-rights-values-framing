@@ -63,7 +63,7 @@ NULL (both poles center migrants ~50/49; the divide is whether rights framing is
 ④ family × party cross-tab: pa→women 61%, ep→LGBTQ 59%, rtl→unborn 79% (near-definitional, disclosed),
 justice/pi→migrants, other→public_state 38% (the sovereignty residual found its holder — both
 provisional labels empirically vindicated). Full record:
-`paper/7.6 - Affected-Party Arm — Preliminary Findings (slice).md`; figures
+`paper/7.6 - Affected-Party Arm — Findings (slice).md`; figures
 `outputs/figures/affected_{who,matrix,validation}.svg` (+ `results/affected_prelim_figures.html`) via
 new `src/build_fig_affected.py`.
 

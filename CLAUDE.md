@@ -163,13 +163,13 @@ ideologically different U.S. news outlets frame the same policy controversies th
   (pv05, n=186): justice .85 (n=41), privacy_autonomy .75 (23), pi .68 (30), equal_protection .65 (14),
   empowerment .57 (10), macro-F1 .69**; NEG ≈ 50% of gold. **Escalation tested + REJECTED: gpt-5-mini
   worse everywhere on family sets (ext1 48% vs nano 70%) — nano stands, replicating stance-track.**
-  ext2 gold PENDING David's review (`results/rights_ext2_coder.html`, borderlines #21 #22 #36 #41 #44).
+  ext2 gold reviewed + LOCKED by David 2026-07-10 (`results/rights_ext2_coder.html`, borderlines #21 #22 #36 #41 #44).
   **Numbers package for Nisbet READY (triage doc addendum 4). Stage-1 plan gated on Nisbet Q1–Q2 only.**
 - **RIGHTS STANCE AXIS RETRACTED (2026-07-04, ext3):** the piggybacked 3-way stance field (assert/
   contest/neutral) **failed out-of-sample validation and is withdrawn from all findings.** Two-stage
   stance classifier (`src/rights_stance_llm.py`, mini sv02) scored 88% on the tuned 128-label gold but
   **44% / Cohen κ 0.20 / contest precision 0.18** on ext3 (54 fresh blind-coded slice labels,
-  `rights_ext3_stance_gold.json`, PENDING David review). Failure: model calls "contest" on any
+  `rights_ext3_stance_gold.json`, reviewed + LOCKED by David 2026-07-10). Failure: model calls "contest" on any
   ban/restriction/violation in the *events*, ignoring the paragraph's *voice* → inflated contest ~5.5×.
   **Codebook decision #4 resolved negative: stance does NOT ship.** Everything stance-based retracted
   (the "asymmetric contestation" §3, "left ambient/deliberate", etc.); `rights_contest.svg` pulled from
@@ -255,10 +255,10 @@ ideologically different U.S. news outlets frame the same policy controversies th
   (z 9.5), right recasts onto parents/children/girls (status 36/13, z 9.9); ③ immigration = NULL (both
   poles center migrants ~50%; divide is whether-rights-framing, not whose-story — 3 issues, 3 mechanisms);
   ④ family×party: pa→women 61%, ep→LGBTQ 59%, rtl→unborn 79%, other→public_state 38% (both provisional
-  labels vindicated). Docs/figures: **[7.6 - Affected-Party Arm — Preliminary Findings (slice).md](<paper/7.6 - Affected-Party Arm — Preliminary Findings (slice).md>)**,
+  labels vindicated). Docs/figures: **[7.6 - Affected-Party Arm — Findings (slice).md](<paper/7.6 - Affected-Party Arm — Findings (slice).md>)**,
   `affected_{who,matrix,validation}.svg` (`src/build_fig_affected.py`), `results/affected_prelim_figures.html`.
-  **Next: apv04+ext2 before any full-corpus run; David blind spot-check of slice output; per-outlet
-  concentration check on the unborn cliff; paper-draft integration (the three-arm synthesis).**
+  **Next-to-harden list CLOSED 2026-07-10** by the slice-final decision (see the 7.10 bullet below);
+  paper-draft integration (the three-arm synthesis) happened 7.6–7.7.
 - **AFFECTED-PARTY ARM AUDITED + REPRODUCIBILITY SCAFFOLDING SHIPPED (2026-07-06):** independent
   re-derivation of every number + a 5-dimension verified sweep. **Verdict: all headline numbers reproduce
   exactly** (party-share gaps, outlet-clustered z's, 6/7/10/27 cliff, all 8 matrix cells, validation
@@ -357,9 +357,23 @@ ideologically different U.S. news outlets frame the same policy controversies th
   ingredient, not a different kind of issue. **(3) Security-decomp committed** (§2b, prior commit): pooled
   −0.60 → equal-weighted −0.05 (CI [−0.44,+0.35], n.s.) → drop-imm +0.41 left; fixed the bad "55–67% of
   every bin" stat (L bin is 41%; correct = 53%/59% by pole). Folded into 7.7 §4/§6/§8 + 7.6 doc.
-  **Still open: #3 endorsement×protagonist join needs the (cheap, validated) values stance classifier
-  re-run on the 6,345 rights-positive paragraphs — David decision pending (~$1–2). Then apv04+ext2, David
-  slice spot-check, full-corpus.**
+  **#3 endorsement×protagonist join: SKIPPED by decision 2026-07-10** (see the 7.10 bullet below).
+- **PROJECT DECLARED FINAL ON THE SLICE — four decisions locked (2026-07-10):** all recorded in
+  **[7.10 - Decision — Findings Final on the Slice.md](<progress/7.10 - Decision — Findings Final on the Slice.md>)**.
+  ① The last two pending golds (rights ext2 + ext3-stance) reviewed + **LOCKED** by David (`locked:
+  2026-07-10` in both JSONs) — every gold batch in the project is now locked. ② **Slice findings are
+  FINAL, no full-corpus run**: sampling error (≤~1.6pp/cell) ≪ disclosed measurement error; wave-2
+  already replicated wave 1; "Preliminary" retired — both findings docs **renamed** to `7.4 - Rights
+  Arm — Findings (slice).md` / `7.6 - Affected-Party Arm — Findings (slice).md` (backlinks fixed),
+  headers now "FINAL on the slice"; apv04+ext2 moot, blind spot-check waived, outlet-concentration
+  answered by `cross_arm_robustness.py`. ③ **Endorsement×protagonist join SKIPPED** — never attempted
+  (no failure on record, David had misremembered the rights-stance retraction); skipped because the
+  values arm already quantified that ~¾ of dictionary hits carry no stance (representative n=50, two
+  independent coders) + the κ=0.76 validation is enriched-only + fresh out-of-sample gold would
+  contradict the "hand-coding done" decision. Salience limitation stays, framed as *measured*.
+  ④ **Nisbet posture: proceed and revise on feedback** — codebooks v0.3/v0.2 are the operative
+  standards (both reversible by design); paper language changed from "pending sign-off" to "working
+  standard, revised if review asks". **Green-lit next: implications section + abstract + typeset PDF.**
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).

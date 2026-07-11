@@ -1,5 +1,6 @@
 {
- "_about": "Gold for extension batch 2 (54 enriched items; pi-heavy validation set for prompt pv05 — drawn AFTER pv05 was written, so fully out-of-sample; codebook v0.3). PROVENANCE: LLM-assisted human coding - coded by Claude Fable 5 (claude-fable-5, max reasoning effort) as adjudicating co-coder, 2026-07-04, PENDING David's review. Enriched cells: per-family P/R/F1 only, NOT prevalence.",
+ "_about": "Gold for extension batch 2 (54 enriched items; pi-heavy validation set for prompt pv05 — drawn AFTER pv05 was written, so fully out-of-sample; codebook v0.3). PROVENANCE: LLM-assisted human coding - coded by Claude Fable 5 (claude-fable-5, max reasoning effort) as adjudicating co-coder, 2026-07-04; LOCKED — David approved 2026-07-10. Enriched cells: per-family P/R/F1 only, NOT prevalence.",
+ "locked": "2026-07-10",
  "prefill_version": 1,
  "items": [
   {
