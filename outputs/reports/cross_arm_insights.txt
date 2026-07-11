@@ -62,3 +62,8 @@ All value numbers are mean RES x1000 (salience relative to the corpus mean). Clu
   LGBTQ         characteristics_not_tolerated 44%                status_based 36%     HUMAN
   => repro/lgbtq: right's counter is HUMAN (unborn; parents/girls) -> contests the frame (how).
      immigration: right's counter is ABSTRACT (public/state) -> declines the frame (whether; any-claim 26.2% vs left 30.7%, rights arm).
+
+== 8. TRADITION DILUTION: why pole-level averaging hid tradition (feeds the figure) ==
+  right pole: carriers (unborn + affiliation) = 18% of rights paragraphs | tradition x1000: carriers -0.30, rest -4.00, overall -3.34
+  left  pole: carriers (unborn + affiliation) = 11% of rights paragraphs | tradition x1000: carriers -2.75, rest -4.04, overall -3.90
+  => the overall mean sits next to the big flat pile: the carrier signal is real but diluted.

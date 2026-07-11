@@ -64,31 +64,43 @@ def fig_flip():
     inner.append(_t(X0 + XW, 20 + len(d) * RH + 6, "more on the RIGHT →", 11, PAL["red"], anchor="end"))
     for r in d:
         cy = y + RH / 2
+        # plot toward the side that uses MORE security: diff is L-R, so a bar for a
+        # left lean (diff > 0) points LEFT (blue) and a right lean points RIGHT (red)
+        v = -r["diff"]
+        vlo, vhi = -r["ci"][1], -r["ci"][0]
         col = PAL["blue"] if r["diff"] > 0 else PAL["red"]
         sig = not (r["ci"][0] <= 0 <= r["ci"][1])
         op = "1" if sig else "0.4"
         inner.append(_t(X0 - 14, cy + 4, ISSUE_LABEL[r["issue"]], 12.5, PAL["tx"], anchor="end", weight="600"))
-        # bar from center to diff
-        x1, x2 = min(CX, X(r["diff"])), max(CX, X(r["diff"]))
+        # bar from center toward the heavier side
+        x1, x2 = min(CX, X(v)), max(CX, X(v))
         inner.append(f'<rect x="{x1:.1f}" y="{cy - 9}" width="{x2 - x1:.1f}" height="18" rx="2.5" '
                      f'fill="{col}" opacity="{op}"/>')
-        # CI whisker
-        inner.append(f'<line x1="{X(r["ci"][0]):.1f}" y1="{cy}" x2="{X(r["ci"][1]):.1f}" y2="{cy}" '
+        # CI whisker (same orientation as the bar)
+        inner.append(f'<line x1="{X(vlo):.1f}" y1="{cy}" x2="{X(vhi):.1f}" y2="{cy}" '
                      f'stroke="{PAL["tx"]}" stroke-width="1.3"/>')
-        for e in r["ci"]:
+        for e in (vlo, vhi):
             inner.append(f'<line x1="{X(e):.1f}" y1="{cy - 4}" x2="{X(e):.1f}" y2="{cy + 4}" '
                          f'stroke="{PAL["tx"]}" stroke-width="1.3"/>')
-        # label
-        lx = X(r["diff"]) + (10 if r["diff"] > 0 else -10)
-        anc = "start" if r["diff"] > 0 else "end"
-        tag = f"{r['diff']:+.2f}  (z={r['z']:+.1f})" + ("" if sig else "  n.s.")
-        inner.append(_t(lx, cy - 13, tag, 10.5, col if sig else PAL["tx3"], anchor=anc, weight="600"))
+        # label: name the heavier side in words, magnitude unsigned; long bars get a
+        # centered label above the bar so nothing clips at the plot edge
+        side = "left" if r["diff"] > 0 else "right"
+        tag = (f"{side} uses more, gap {abs(r['diff']):.2f}  (z={r['z']:+.1f})" if sig
+               else "no clear difference")
+        if x2 - x1 > 110:
+            inner.append(_t((x1 + x2) / 2, cy - 13, tag, 10.5, col if sig else PAL["tx3"],
+                            anchor="middle", weight="600"))
+        else:
+            lx = X(v) + (10 if v > 0 else -10)
+            anc = "start" if v > 0 else "end"
+            inner.append(_t(lx, cy - 13, tag, 10.5, col if sig else PAL["tx3"], anchor=anc, weight="600"))
         y += RH
     write_static_svg(
         "cross_arm_flip.svg",
         "Security is not a conservative value — its lean flips by issue",
         "Difference in security-value emphasis (Schwartz RES ×1000) between LEFT (L/LC) and RIGHT (R/RC) "
-        "outlets, computed WITHIN each issue. Whiskers = 95% CI, outlet-clustered bootstrap. The values-arm "
+        "outlets, computed WITHIN each issue. Each bar points toward the side that uses more security words "
+        "and carries that side's color. Whiskers = 95% CI, outlet-clustered bootstrap. The values-arm "
         "known-groups gate reported security as a right-leaning value overall — but that is an "
         "immigration-weighting effect: immigration (a high-security issue, 53% of left-pole and 59% of "
         "right-pole coverage) dominates the pooled average, and equal-weighting the three issues collapses "
@@ -295,6 +307,71 @@ def fig_spread():
 
 
 # --------------------------------------------------------------------------- #
+def fig_dilution():
+    """§5.3's 'averaged away', drawn: the right's tradition signal lives in a small
+    pile of coverage (the unborn + religious/affiliation groups); the big pile is
+    flat, so the pole-level average lands next to the big pile."""
+    d = load()["tradition_dilution"]["right"]
+    sh = d["share_carriers"]
+    pts = [("Stories centering the unborn or religious groups", sh, d["tradition_carriers"]),
+           ("Everything else the right publishes", 1 - sh, d["tradition_rest"])]
+    avg = d["tradition_overall"]
+    vals = [v for _, _, v in pts] + [avg, 0]
+    lo, hi = min(vals), max(vals)
+    pad = (hi - lo) * 0.18
+    X0, XW = 40, 640
+    def X(v): return X0 + (v - (lo - pad)) / ((hi + pad) - (lo - pad)) * XW
+    inner = []
+    ROWY = {0: 66, 1: 136}
+    # axis with zero tick
+    axy = 196
+    inner.append(f'<line x1="{X0}" y1="{axy}" x2="{X0 + XW}" y2="{axy}" stroke="{PAL["bdcard"]}"/>')
+    for v in (0,):
+        inner.append(f'<line x1="{X(v):.1f}" y1="{axy - 4}" x2="{X(v):.1f}" y2="{axy + 4}" '
+                     f'stroke="{PAL["tx3"]}"/>')
+        inner.append(_t(X(v), axy - 8, "corpus average", 10, PAL["tx3"], anchor="end"))
+    inner.append(_t(X0, axy + 16, "← less tradition", 10, PAL["tx3"]))
+    inner.append(_t(X0 + XW, axy + 16, "more tradition →", 10, PAL["tx3"], anchor="end"))
+    # the pole average: dashed line through both rows
+    inner.append(f'<line x1="{X(avg):.1f}" y1="30" x2="{X(avg):.1f}" y2="{axy - 2}" '
+                 f'stroke="{PAL["tx"]}" stroke-width="1.4" stroke-dasharray="5 4"/>')
+    inner.append(_t(X(avg) + 8, 26, "the average the values arm saw", 10.5, PAL["tx"], weight="600"))
+    inner.append(_t(X(avg) + 8, 40, "(lands next to the big pile → reads as 'no tradition lean')",
+                    10, PAL["tx2"]))
+    # the two piles: dot area = share of coverage
+    for i, (label, share, val) in enumerate(pts):
+        cy = ROWY[i]
+        r = (share ** 0.5) * 46
+        col = PAL["red"]
+        inner.append(f'<circle cx="{X(val):.1f}" cy="{cy}" r="{r:.1f}" fill="{col}" '
+                     f'fill-opacity="{0.85 if i == 0 else 0.35}"/>')
+        # the carrier dot sits at the right edge: label it to the LEFT so nothing clips
+        anc = "end" if i == 0 else "middle"
+        lx = X(val) - r - 10 if i == 0 else X(val)
+        ly = cy - 4 if i == 0 else cy - r - 22
+        inner.append(_t(lx, ly, f"{label}", 11.5, PAL["tx"], anchor=anc, weight="600"))
+        inner.append(_t(lx, ly + 15,
+                        f"{share:.0%} of the right's rights coverage · tradition {val:+.1f}",
+                        10.5, PAL["tx2"], anchor=anc))
+    write_static_svg(
+        "cross_arm_dilution.svg",
+        "Tradition was never missing from the right — it was averaged away",
+        "Right-leaning outlets' rights coverage, split into two piles. Dot position = tradition-value "
+        "emphasis (Schwartz RES ×1000, 0 = corpus average); dot area = the pile's share of the right's "
+        "rights-claiming paragraphs. The small pile (stories centering the unborn or religious and "
+        "professional groups) sits far up the tradition scale; the big pile (everything else: migrants, "
+        "women, LGBTQ people, the public) sits at the corpus average. A pole-level average weights the "
+        "piles by size, so it lands next to the big flat pile — which is why the values arm, averaging "
+        "over all right coverage at once, could not confirm a tradition lean.",
+        [(PAL["red"], "the right's coverage (dot area = share)"),
+         (None, "dashed line = pole-level average")],
+        [{"type": "plot", "inner": "".join(inner), "h": 224}],
+        "Slice paragraphs joined to article-level PVD tradition scores; raw pooled shares (population "
+        "weighting moves shares ≤4pp, affected-arm audit). Salience, not endorsement. Generated by "
+        "src/build_fig_cross_arm.py from outputs/tables/cross_arm_insights.json (block 8).")
+
+
+# --------------------------------------------------------------------------- #
 HTML = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cross-arm synthesis — figures</title>
@@ -312,7 +389,8 @@ __FIGS__
 
 def write_html():
     figs = []
-    for name in ("cross_arm_spread", "cross_arm_flip", "cross_arm_autonomy", "cross_arm_drift"):
+    for name in ("cross_arm_spread", "cross_arm_flip", "cross_arm_dilution",
+                 "cross_arm_autonomy", "cross_arm_drift"):
         p = FIGURES / f"{name}.svg"
         if p.exists():
             figs.append(f'<div class="fig">{p.read_text()}</div>')
@@ -322,12 +400,15 @@ def write_html():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fig", choices=["spread", "flip", "autonomy", "drift", "all"], default="all")
+    ap.add_argument("--fig", choices=["spread", "flip", "dilution", "autonomy", "drift", "all"],
+                    default="all")
     a = ap.parse_args()
     if a.fig in ("spread", "all"):
         fig_spread()
     if a.fig in ("flip", "all"):
         fig_flip()
+    if a.fig in ("dilution", "all"):
+        fig_dilution()
     if a.fig in ("autonomy", "all"):
         fig_autonomy()
     if a.fig in ("drift", "all"):

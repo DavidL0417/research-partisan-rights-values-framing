@@ -556,5 +556,21 @@
     }
    }
   }
- ]
+ ],
+ "tradition_dilution": {
+  "right": {
+   "n": 3205,
+   "share_carriers": 0.17753510140405615,
+   "tradition_carriers": -0.2994387064494553,
+   "tradition_rest": -4.000178300643631,
+   "tradition_overall": -3.3431671215183623
+  },
+  "left": {
+   "n": 3140,
+   "share_carriers": 0.11114649681528663,
+   "tradition_carriers": -2.751538209048832,
+   "tradition_rest": -4.038436119739643,
+   "tradition_overall": -3.8954019252074485
+  }
+ }
 }

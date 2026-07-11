@@ -380,6 +380,31 @@ def block_counter_protagonist(aff):
     return rows
 
 
+def block_tradition_dilution(aff, pvd):
+    """§5.3's 'averaged away' made quantitative (feeds cross_arm_dilution.svg).
+    Within the slice's rights-positive paragraphs joined to article PVD (raw pooled,
+    same treatment as the composition block): the tradition-carrying protagonists
+    (the unborn + affiliation groups, which for the right are mostly churches and
+    religious orgs) are a small share of coverage; tradition emphasis is high there
+    and flat everywhere else, so the pole-level average lands next to the big flat
+    pile. Pure counting — no bootstrap, so the seeded z-stream above is unchanged."""
+    CARRIERS = {"unborn", "affiliation_based"}
+    out = {}
+    for pole in ("right", "left"):
+        rows = [(a["party"], pvd[a["uuid"]]["vals"]["tradition"])
+                for a in aff if a["pole"] == pole and a["uuid"] in pvd]
+        car = [v for p, v in rows if p in CARRIERS]
+        rest = [v for p, v in rows if p not in CARRIERS]
+        n = len(rows)
+        out[pole] = {
+            "n": n, "share_carriers": len(car) / n,
+            "tradition_carriers": 1000 * sum(car) / len(car) if car else float("nan"),
+            "tradition_rest": 1000 * sum(rest) / len(rest) if rest else float("nan"),
+            "tradition_overall": 1000 * (sum(car) + sum(rest)) / n if n else float("nan"),
+        }
+    return out
+
+
 def block_cooccur():
     rows = [r for r in load_slice() if not r["rights_negative"]]
     nfam = Counter()
@@ -427,6 +452,7 @@ def main(reps=2000, seed=42):
     sd_ = block_security_decomp(pvd, rng, reps)
     co = block_cooccur()
     cp = block_counter_protagonist(aff)
+    dil = block_tradition_dilution(aff, pvd)
 
     # --- print ---
     P.append("== 1. COHERENCE: value emphasis by protagonist (in-group vs rest, clustered) ==")
@@ -499,11 +525,20 @@ def main(reps=2000, seed=42):
     P.append("     immigration: right's counter is ABSTRACT (public/state) -> declines the frame (whether; "
              "any-claim 26.2% vs left 30.7%, rights arm).")
 
+    P.append("\n== 8. TRADITION DILUTION: why pole-level averaging hid tradition (feeds the figure) ==")
+    for pole in ("right", "left"):
+        r = dil[pole]
+        P.append(f"  {pole:5} pole: carriers (unborn + affiliation) = {r['share_carriers']:.0%} of rights "
+                 f"paragraphs | tradition x1000: carriers {r['tradition_carriers']:+.2f}, "
+                 f"rest {r['tradition_rest']:+.2f}, overall {r['tradition_overall']:+.2f}")
+    P.append("  => the overall mean sits next to the big flat pile: the carrier signal is real but diluted.")
+
     OUT_TXT.parent.mkdir(parents=True, exist_ok=True)
     OUT_TXT.write_text("\n".join(P) + "\n")
     data = {"meta": {"n_articles": len(pvd), "n_affected": len(aff), "reps": reps, "seed": seed},
             "coherence": coh, "security_flip": sf, "security_decomp": sd_, "autonomy": au, "drift": dr,
-            "architecture": arch, "cooccur": co, "counter_protagonist": cp}
+            "architecture": arch, "cooccur": co, "counter_protagonist": cp,
+            "tradition_dilution": dil}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(data, indent=1))
     print("\n".join(P))

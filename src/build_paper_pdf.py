@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DRAFT = ROOT / "paper" / "7.7 - Cross-Arm Synthesis — Readable Paper Draft.md"
+DRAFT = ROOT / "paper" / "7.11 - Same Event, Different Story — Full Paper.md"
 OUT_PDF = ROOT / "paper" / "7.10 - Same Event, Different Story — Paper.pdf"
 PRINT_DIR = ROOT / "outputs" / "figures" / "print"
 
@@ -67,20 +67,56 @@ LINK_MAP = {
 }
 
 REFERENCES = [
+    "Brandle, S. M. (2018). Media coverage of human rights in the USA and UK: The violations "
+    "still will not be televised (or published). Human Rights Review, 19(2), 167-191.",
     "Campbell, D. T., and Fiske, D. W. (1959). Convergent and discriminant validation by the "
     "multitrait-multimethod matrix. Psychological Bulletin, 56(2), 81-105.",
+    "Chong, D., and Druckman, J. N. (2007). Framing theory. Annual Review of Political Science, "
+    "10, 103-126.",
+    "Dueck, J., Guzman, M., and Verstappen, B. (2001). Micro-thesauri: A Tool for Documenting "
+    "Human Rights Violations. Versoix, Switzerland: HURIDOCS.",
     "Entman, R. M. (1993). Framing: Toward clarification of a fractured paradigm. Journal of "
     "Communication, 43(4), 51-58.",
+    "Frimer, J. A. (2020). Do liberals and conservatives use different moral languages? Two "
+    "replications and six extensions of Graham, Haidt, and Nosek's (2009) moral text analysis. "
+    "Journal of Research in Personality, 84, 103906.",
+    "Gentzkow, M., and Shapiro, J. M. (2010). What drives media slant? Evidence from U.S. daily "
+    "newspapers. Econometrica, 78(1), 35-71.",
+    "Graham, J., Haidt, J., and Nosek, B. A. (2009). Liberals and conservatives rely on different "
+    "sets of moral foundations. Journal of Personality and Social Psychology, 96(5), 1029-1046.",
     "Iyengar, S. (1991). Is Anyone Responsible? How Television Frames Political Issues. University "
     "of Chicago Press.",
+    "Mark, S., Cingranelli, D., Filippov, M., and Richards, D. L. (2023). The CIRIGHTS Data "
+    "Project Scoring Manual (V2.11.06.23). SSRN / cirights.com.",
+    "Nelson, T. E., Clawson, R. A., and Oxley, Z. M. (1997). Media framing of a civil liberties "
+    "conflict and its effect on tolerance. American Political Science Review, 91(3), 567-583.",
+    "Petrocik, J. R. (1996). Issue ownership in presidential elections, with a 1980 case study. "
+    "American Journal of Political Science, 40(3), 825-850.",
     "Ponizovskiy, V., Ardag, M., Grigoryan, L., Boyd, R., Dobewall, H., and Holtz, P. (2020). "
     "Development and validation of the Personal Values Dictionary: A theory-driven tool for "
     "investigating references to basic human values in text. European Journal of Personality, "
-    "34(5), 885-902.",
+    "34(5), 885-902. (The 1,068-word refined dictionary is the OSF distribution accompanying "
+    "the paper.)",
+    "Rose, M. (2011). Pro-life, pro-woman? Frame extension in the American antiabortion movement. "
+    "Journal of Women, Politics and Policy, 32(1), 1-27.",
     "Schwartz, S. H. (1992). Universals in the content and structure of values: Theoretical "
     "advances and empirical tests in 20 countries. Advances in Experimental Social Psychology, "
     "25, 1-65.",
+    "Smith, A. H., Kumar, S., Yang, Y., and Goel, P. (2025). Locating the asymmetry in "
+    "information flow between local and national media on transgender discourses. Bulletin of "
+    "Applied Transgender Studies, 4(1-3), 77-119.",
+    "Trifiro, B. M. (2026). 'Sometimes banning abortion doesn't mean fewer abortions or fewer "
+    "babies die, it just means more women die': A thematic analysis of Roe v. Wade partisan "
+    "cable news coverage. Humanities and Social Sciences Communications, 13, 816.",
+    "Verhoeven, E., and Verlooy, R. (2025). Debating transness: A critical investigation into "
+    "trans topics in opinion pieces. Bulletin of Applied Transgender Studies, 4(4), 243-264.",
 ]
+
+MATERIALS_NOTE = (
+    "Supplementary materials. The three codebooks (rights, v0.3; affected party, v0.2; values "
+    "stance, v0.3), all classifier prompts, and every analysis and figure script are versioned "
+    "in the project repository; each figure's footer names the script that generates it, and "
+    "all statistics regenerate from committed, seeded code.")
 
 CSS = """
 @page { size: letter; }
@@ -172,7 +208,7 @@ def build():
 
     refs = ['<div class="refs"><h2>References</h2><ul>']
     refs += [f"<li>{html_mod.escape(r)}</li>" for r in REFERENCES]
-    refs.append("</ul></div>")
+    refs.append(f"</ul><p class='caption'><em>{html_mod.escape(MATERIALS_NOTE)}</em></p></div>")
 
     front = f"""<div class="titleblock">
 <h1>{html_mod.escape(title)}</h1>

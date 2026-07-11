@@ -387,6 +387,29 @@ ideologically different U.S. news outlets frame the same policy controversies th
   (`--capture` = playwright honeycomb screenshots → `outputs/figures/print/`; then md→HTML→Chromium
   print). Handoff doc §7 marked all-resolved. Rebuild: `python src/build_paper_pdf.py --capture &&
   python src/build_paper_pdf.py`.
+- **FULL PAPER (7.11) — margin review addressed, lit engagement + conclusion added (2026-07-10, late):**
+  David margin-annotated the readable draft (26 bracket comments + 2 unclosed); all addressed in a NEW
+  publication source **[7.11 - Same Event, Different Story — Full Paper.md](<paper/7.11 - Same Event, Different Story — Full Paper.md>)**
+  (readable draft 7.7 left untouched as the plain-language sibling with David's annotations in place; PDF
+  builder repointed → 33-pp rebuild). What went in: ① §3 coding-protocol preamble (codebook→AI→answer-key,
+  stated once); ② instruments named + cited (Schwartz 1992, Ponizovskiy 2020+OSF, CIRIGHTS scoring manual
+  Mark et al. 2023, HURIDOCS Micro-thesauri Dueck et al. 2001, Brandle 2018, Graham/Haidt/Nosek 2009 +
+  Frimer 2020); ③ sampling design + corpus-shape paragraph (stratified issue×pole, 1/article, codeable-pool
+  53%, two waves, weighting); ④ **web-verified literature engagement** (background agent checked all 14
+  citations against sources): §1 lineage passage (Entman/Iyengar + closest prior: Trifiro 2026 cable-repro
+  protagonist split, Verhoeven & Verlooy 2025, Smith et al. 2025, Rose 2011 movement-side frame extension),
+  §5.4 Petrocik issue-ownership engagement (with the extended-beyond-home-turf humility clause), §8.2
+  Gentzkow-Shapiro single-scalar point, §8.4 Nelson 1997 + Chong & Druckman 2007; Puglisi/Holian NOT cited
+  (agent couldn't verify this pass); ⑤ **NEW Figure 6 `cross_arm_dilution.svg`** (tradition averaged-away:
+  new pure-counting block 8 in `cross_arm_insights.py`, right pole carriers 18% at −0.30 vs rest 82% at
+  −4.00, overall −3.34; seeded z-stream verified unchanged) + **`cross_arm_flip.svg` REDESIGNED** (bars now
+  point toward the heavier side, David found the old orientation confusing); ⑥ §5.7 pre-emption passage
+  (right's imm status-share 8.8% vs left 9.0%; sovereignty claims small, public_state 14% vs 11% — David's
+  two intuitions tested + answered); ⑦ §6 hardened (nothing vanished + kill-list + single/top-3 protocol +
+  §3.4 cross-pointers) + whole-paper redundancy pass (§7 recap compressed, §8.1/8.2 re-derivations cut);
+  ⑧ **NEW §9 Conclusion** (framework portability: guns/climate/election-integrity/inflation/AI-regulation;
+  cross-partisan-dialogue research basis; center-bin + replication as near extensions). References
+  formalized (18 entries). Stray pre-typeset PDF removed from outputs/reports.
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
