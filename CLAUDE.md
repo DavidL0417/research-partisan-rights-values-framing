@@ -373,7 +373,15 @@ ideologically different U.S. news outlets frame the same policy controversies th
   contradict the "hand-coding done" decision. Salience limitation stays, framed as *measured*.
   ④ **Nisbet posture: proceed and revise on feedback** — codebooks v0.3/v0.2 are the operative
   standards (both reversible by design); paper language changed from "pending sign-off" to "working
-  standard, revised if review asks". **Green-lit next: implications section + abstract + typeset PDF.**
+  standard, revised if review asks". **All three green-lit additions SHIPPED same day:** abstract +
+  **§8 Implications** added to the readable draft (humanizer-passed; §8 covers fact-checking≠framing,
+  bias-measurement traps, the counter-protagonist prediction, the bounded audience hypothesis, the
+  center-bin question, and the strategy-caution) + **TYPESET PDF BUILT** —
+  `paper/7.10 - Same Event, Different Story — Paper.pdf` (29 pp; title block, abstract, 8 inline figs,
+  references, appendix A1–A6 incl. honeycomb PNG captures) via committed `src/build_paper_pdf.py`
+  (`--capture` = playwright honeycomb screenshots → `outputs/figures/print/`; then md→HTML→Chromium
+  print). Handoff doc §7 marked all-resolved. Rebuild: `python src/build_paper_pdf.py --capture &&
+  python src/build_paper_pdf.py`.
 - **Nisbet:** kickoff Zoom **not yet scheduled — date TBD** (corrected 7/3: earlier notes wrongly claimed a
   confirmed Friday/7.3 meeting). One-pager is ready whenever it lands:
   [7.3 - Nisbet Kickoff One-Pager — Rights Arm.md](<7.3 - Nisbet Kickoff One-Pager — Rights Arm.md>).
