@@ -114,9 +114,10 @@ REFERENCES = [
 
 MATERIALS_NOTE = (
     "Supplementary materials. The three codebooks (rights, v0.3; affected party, v0.2; values "
-    "stance, v0.3), all classifier prompts, and every analysis and figure script are versioned "
-    "in the project repository; each figure's footer names the script that generates it, and "
-    "all statistics regenerate from committed, seeded code.")
+    "stance, v0.3), the full issue-screen keyword lists (src/build_corpus.py), all classifier "
+    "prompts, and every analysis and figure script are versioned in the project repository; each "
+    "figure's footer names the script that generates it, and all statistics regenerate from "
+    "committed, seeded code.")
 
 CSS = """
 @page { size: letter; }
